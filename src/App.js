@@ -17,6 +17,8 @@ mongoose.connect(MongoURI)
 })
 .catch(err => console.log(err));
 
+let pharmacyDB = mongoose.connection.useDb("Pharmacy").db;
+
 app.get("/home", async(req, res) => {
     res.status(200).send("Everything is Here");
 });
