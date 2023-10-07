@@ -1,24 +1,41 @@
-const express = require("express");
+
+const express = require('express');
+const cors = require('cors');
+const Pharmacist = require("./Models/Pharmacist");
+const Patient = require("./Models/Patient");
+const {getPharmacist,getPatient} = require("./Routes/Adminstrator");
 const mongoose = require('mongoose');
-mongoose.set('strictQuery', false);
-require("dotenv").config();
-const MongoURI = process.env.MONGO_URI;
+require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || "8000";
+const port = process.env.PORT || 8000;
 
-mongoose.connect(MongoURI)
-.then(()=>{
-  console.log("MongoDB is now connected!")
-// Starting server
- app.listen(PORT, () => {
-    console.log(`Listening to requests on http://localhost:${PORT}`);
-  })
+app.use(cors());
+app.use(express.json()); 
+
+const uri = "mongodb+srv://admin:ACLACL@cluster0.zao4a9b.mongodb.net/Pharmacy?retryWrites=true&w=majority";
+;
+
+mongoose.connect(uri, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true, 
 })
-.catch(err => console.log(err));
+  .then(() => {
+    console.log("Connected to MongoDB Atlas!");
+  })
+  .catch((error) => {
+    console.error("Error connecting to MongoDB Atlas:", error);
+  });
 
-let pharmacyDB = mongoose.connection.useDb("Pharmacy").db;
+app.get('/api', (req, res) => {
+  res.json({ message: 'Welcome to the API!' });
+});
 
-app.get("/home", async(req, res) => {
-    res.status(200).send("Everything is Here");
+
+
+app.get("/api/adminstrator/Pharmacist", getPharmacist);
+app.get("/api/adminstrator/Patient", getPatient);
+
+app.listen(port, () => {
+  console.log('Server is listening on port ${port}');
 });
