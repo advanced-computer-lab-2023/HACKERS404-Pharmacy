@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const Pharmacist = require("./Models/Pharmacist");
 const Patient = require("./Models/Patient");
-const {getPharmacist,getPatient} = require("./Routes/Adminstrator");
+const { getPharmacist, getPatient, createAdmin, removePharmacist, removePatient } = require("./Routes/Adminstrator");
 const mongoose = require('mongoose');
 require('dotenv').config();
 
@@ -35,6 +35,9 @@ app.get('/api', (req, res) => {
 
 app.get("/api/adminstrator/Pharmacist", getPharmacist);
 app.get("/api/adminstrator/Patient", getPatient);
+app.post("/api/adminstrator/createAdmin", createAdmin);
+app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
+app.delete("/api/adminstrator/removePatient/:id", removePatient);
 
 app.listen(port, () => {
   console.log('Server is listening on port ${port}');
