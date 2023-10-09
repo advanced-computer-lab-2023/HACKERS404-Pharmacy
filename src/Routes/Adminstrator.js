@@ -58,7 +58,7 @@ const getPharmacist = async (req, res) => {
       res.status(400).json({error:error.message});
    }
   }
-  const getPatient = async (req, res) => {
+const getPatient = async (req, res) => {
    
     try{
     const filter={};
@@ -68,7 +68,7 @@ const getPharmacist = async (req, res) => {
        res.status(400).json({error:error.message});
     }
    }
-   const getMedicine = async (req, res) => {
+const getMedicine = async (req, res) => {
    
       try{
       const filter={};
