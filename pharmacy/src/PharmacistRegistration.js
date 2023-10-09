@@ -26,7 +26,7 @@
         event.preventDefault();
         try {
           // Replace the URL with your API endpoint
-          const response = await axios.post('http://localhost:5000/api/register-pharmacist', formData);
+          const response = await axios.post('http://localhost:8000/api/register-pharmacist', formData);
           console.log('Data saved:', response.data);
           // Handle success (e.g., display a success message, redirect user, etc.)
         } catch (error) {
