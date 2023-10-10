@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'reac
 
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
+import Administrator from './Administrator';
 
 import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
@@ -35,6 +36,9 @@ function App() {
           <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/patient">
             Patient
           </Button>
+          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/admin">
+            Admin
+          </Button>
         </Toolbar>
       </AppBar>
       <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
@@ -45,6 +49,7 @@ function App() {
           <Route path="/medicine" element={<MedicinesTable />} />
           <Route path="/pharmacist" element={<PharmacistTable />} />
           <Route path="/patient" element={<PatientTable />} />
+          <Route path="/admin" element={<Administrator />} />
         </Routes>
       </Container>
     </Router>
