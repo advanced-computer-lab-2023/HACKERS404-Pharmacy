@@ -26,13 +26,13 @@ const Pharmacisttable = () => {
       <table>
         <thead>
           <tr>
-            <th>username</th>
-            <th>name</th>
-            <th>email</th>
-            <th>dateOfBirth</th>
-            <th>hourlyRate</th>
-            <th>affiliation</th>
-            <th>educationalBackground</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date Of Birth</th>
+            <th>Hourly Rate</th>
+            <th>Affiliation</th>
+            <th>Educational Background</th>
 
           </tr>
         </thead>

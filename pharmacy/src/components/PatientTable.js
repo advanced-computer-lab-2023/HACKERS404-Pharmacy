@@ -26,15 +26,15 @@ const Patienttable = () => {
       <table>
         <thead>
           <tr>
-            <th>username</th>
-            <th>name</th>
-            <th>email</th>
-            <th>dateOfBirth</th>
-            <th>gender</th>
-            <th>mobileNumber</th>
-            <th>emergencyContactName</th>
-            <th>emergencyContactNumber</th>
-            <th>emergencyContactRelation</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date Of Birth</th>
+            <th>Gender</th>
+            <th>MobileNumber</th>
+            <th>Emergency Contact Name</th>
+            <th>Emergency Contact Number</th>
+            <th>Emergency Contact Relation</th>
 
 
 
