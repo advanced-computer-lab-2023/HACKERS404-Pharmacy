@@ -1,56 +1,54 @@
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'react-router-dom';
 
-const express = require('express');
-const cors = require('cors');
-const Pharmacist = require("./Models/Pharmacist");
-const Patient = require("./Models/Patient");
+import PatientRegistration from './PatientRegistration';
+import PharmacistRegistration from './PharmacistRegistration';
 
-const patientRoutes = require('./Routes/Patient');
-const pharmacistRoutes = require('./Routes/Pharmacist');
+import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
+import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient } = require("./Routes/Adminstrator");
-const Medcine = require("./Models/Medicine");
-const mongoose = require('mongoose');
-require('dotenv').config();
+import MedicinesTable from './components/MedicinesTable';
+import PharmacistTable from './components/Pharmacisttable';
+import PatientTable from './components/PatientTable';
+import './Table.css';
 
-const app = express();
-const port = process.env.PORT || 8000;
+function App() {
+  return (
+    <Router>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" style={{ flexGrow: 1 }}>
+            Virtual Pharmacy
+          </Typography>
+          <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-patient">
+            Register Patient
+          </Button>
+          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-pharmacist">
+            Register Pharmacist
+          </Button>
+          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/pharmacist">
+            Pharmacist
+          </Button>
+          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/medicine">
+            Medicine
+          </Button>
+          <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/patient">
+            Patient
+          </Button>
+        </Toolbar>
+      </AppBar>
+      <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
 
-app.use(cors());
-app.use(express.json()); 
+        <Routes>
+          <Route path="/register-patient" element={<PatientRegistration />} />
+          <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
+          <Route path="/medicine" element={<MedicinesTable />} />
+          <Route path="/pharmacist" element={<PharmacistTable />} />
+          <Route path="/patient" element={<PatientTable />} />
+        </Routes>
+      </Container>
+    </Router>
+  );
+}
 
-const uri = "mongodb+srv://admin:ACLACL@cluster0.zao4a9b.mongodb.net/Pharmacy?retryWrites=true&w=majority";
-;
-
-mongoose.connect(uri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true, 
-})
-  .then(() => {
-    console.log("Connected to MongoDB Atlas!");
-  })
-  .catch((error) => {
-    console.error("Error connecting to MongoDB Atlas:", error);
-  });
-
-app.get('/api', (req, res) => {
-  res.json({ message: 'Welcome to the API!' });
-});
-
-
-
-app.get("/api/adminstrator/Pharmacist", getPharmacist);
-app.get("/api/adminstrator/Patient", getPatient);
-
-app.post("/api/adminstrator/createAdmin", createAdmin);
-app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
-app.delete("/api/adminstrator/removePatient/:id", removePatient);
-
-app.get("/api/adminstrator/Medicine", getMedicine);
-
-
-app.use('/', patientRoutes);
-app.use('/', pharmacistRoutes);
-
-app.listen(port, () => {
-  console.log('Server is listening on port ${port}');
-});
+export default App;
