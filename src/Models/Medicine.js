@@ -6,9 +6,11 @@ const MedicineSchema = new Schema({
   Name: { type: String, required: true },
   Price: { type: Number, required: true },
   Description: { type: String, required: true },
+  Details: { type: String, required: true },
   Stock: { type: Number, required: true },
   Sales: { type: Number, required: true },
-  picture: { type: String, required: true },
+  Picture: { type: String, required: true },
+  Use: { type: String, required: true },
 
 }, {
   timestamps: true,
