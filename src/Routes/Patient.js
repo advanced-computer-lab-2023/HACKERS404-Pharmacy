@@ -1,12 +1,31 @@
 const express = require('express');
 const router = express.Router();
-const Patient = require('../Models/Patient');
+const PatientModel = require('../Models/Patient');
+const UserModel = require("../Models/User");
 
 router.post('/api/register-patient', async (req, res) => {
   try {
-    const patient = new Patient(req.body);
-    await patient.save();
-    res.status(201).send(patient);
+    const newUser = await UserModel.create({
+      username: req.body.username,
+      password: req.body.password,
+      userType: "Patient"
+    });
+    const newPatient = await PatientModel.create({
+      userData: newUser._id,
+      username: req.body.username,
+      name: req.body.name,
+      email: req.body.email,
+      password: req.body.password,
+      dateOfBirth: req.body.dateOfBirth,
+      gender: req.body.gender,
+      mobileNumber: req.body.mobileNumber,
+      emergencyContactFullName: req.body.emergencyContactFullName,
+      emergencyContactMobileNumber: req.body.emergencyContactMobileNumber
+    });
+    // const patient = new PatientModel(req.body);
+    // await patient.save();
+    console.log(newPatient);
+    res.status(201).send(newPatient);
   } catch (error) {
     console.error("Error saving patient:", error);
     res.status(400).send(error);
