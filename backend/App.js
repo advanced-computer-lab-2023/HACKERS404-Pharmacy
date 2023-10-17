@@ -4,6 +4,7 @@ const cors = require('cors');
 
 const patientRoutes = require('./Routes/Patient');
 const pharmacistRoutes = require('./Routes/Pharmacist');
+const loginRoute = require('./Routes/login');
 
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient } = require("./Routes/Adminstrator");
 const mongoose = require('mongoose');
@@ -47,6 +48,7 @@ app.get("/api/adminstrator/Medicine", getMedicine);
 
 app.use('/', patientRoutes);
 app.use('/', pharmacistRoutes);
+app.use('/login', loginRoute);
 
 
 app.listen(port, () => {
