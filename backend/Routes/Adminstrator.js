@@ -2,14 +2,16 @@
 const PharmacistModel = require('../Models/Pharmacist.js');
 const PatientModel = require('../Models/Patient.js');
 const MedicineModel = require('../Models/Medicine.js');
+const userModel = require('../Models/User.js');
 const { default: mongoose } = require('mongoose');
-const AdminstratorModel = require('../Models/Adminstrator.js');
+const AdminstratorModel = require('../Models/Admin.js');
 
 const createAdmin = async (req, res) => {
    const { username, password } = req.body; // Extract the username and password from the request body
    try {
       // Create a new adminstrator with the provided username and password
-      const admin = await AdminstratorModel.create({ username, password });
+      const newUser = await userModel.create({username, password, userType: "Admin"});
+      const admin = await AdminstratorModel.create({   userData: newUser._id,    username, password });
       res.status(200).json(admin);
    } catch (error) {
       res.status(400).json({ error: error.message });

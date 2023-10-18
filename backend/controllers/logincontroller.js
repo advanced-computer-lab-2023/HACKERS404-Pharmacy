@@ -1,6 +1,6 @@
-const Admin = require('../Models/Admin');
-const Pharmacist = require('../Models/Pharmacist');
-const PatientModel = require('../Models/Patient'); 
+const AdminModel = require('../Models/Admin');
+const PharmacistModel = require('../Models/Pharmacist');
+const PatientModel = require('../Models/Patient');
 const UserModel = require('../Models/User');
 
 const checkLogin = async (req, res) => {
@@ -8,28 +8,31 @@ const checkLogin = async (req, res) => {
 
     try {
         let userType = null;
-        let user = await Admin.findOne({ username });
+        user = await UserModel.findOne({ username });
+        userType = user.userType;
+        
+        
 
         if (user) {
-            userType = 'Admin';
-        } else {
-            user = await UserModel.findOne({username});
-            userType = user.userType;
-        }
-
-        if (user) {
-            var id;
-            if(userType === "Patient"){
-                const patient = await PatientModel.findOne({userData: user._id});
+            let id;
+            if (userType === "Patient") {
+                const patient = await PatientModel.findOne({ userData: user._id });
                 id = patient._id;
-            }else if(userType === "Pharmacist"){
-                const Pharmacist = await Pharmacist.findOne({userData: user._id});
-                id = Pharmacist._id;
+            } else if (userType === "Pharmacist") {
+                const pharmacist = await PharmacistModel.findOne({ userData: user._id });
+                if (pharmacist) {
+                    id = pharmacist._id;
+                }
+            }else if (userType === "Admin") {
+                    const admin = await AdminModel.findOne({ userData: user._id });
+                    if (admin) {
+                        id = admin._id;
+                    }
+                
             }
 
-            console.log(id);
-            if (password === user.password) { 
-                res.status(200).json({ message: 'Login successful', userType: userType, ID: id });
+            if (id !== undefined && password === user.password ) {
+                res.status(200).json({ message: 'Login successful', userType, ID: id });
             } else {
                 res.status(401).json({ message: 'Invalid credentials' });
             }

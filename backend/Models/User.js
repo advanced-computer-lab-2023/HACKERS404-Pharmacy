@@ -14,7 +14,7 @@ const userSchema = new Schema({
     userType: {
         type: String,
         required: true,
-        enum: ["Pharmacist", "Patient"]
+        enum: ["Pharmacist", "Patient", "Admin"]
     }
 });
 

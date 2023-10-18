@@ -17,10 +17,8 @@ router.post('/api/register-patient', async (req, res) => {
       email: req.body.email,
       password: req.body.password,
       dateOfBirth: req.body.dateOfBirth,
-      gender: req.body.gender,
-      mobileNumber: req.body.mobileNumber,
-      emergencyContactFullName: req.body.emergencyContactFullName,
-      emergencyContactMobileNumber: req.body.emergencyContactMobileNumber
+      gender: req.body.gender
+      
     });
     // const patient = new PatientModel(req.body);
     // await patient.save();

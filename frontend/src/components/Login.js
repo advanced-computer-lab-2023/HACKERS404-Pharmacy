@@ -30,11 +30,11 @@ function Login() {
                   case 'Admin':
                       navigate('/admin-dashboard');
                       break;
-                  case 'Doctor':
-                      navigate(`/pharmacist-dashboard/${response.data.ID}`);
+                  case 'Pharmacist':
+                      navigate(`/pharmacist-dashboard`);
                       break;
                   case 'Patient':
-                      navigate(`/patient-dashboard/${response.data.ID}`);
+                      navigate(`/patient-dashboard`);
                       break;
                   default:
                       console.error('Unknown user type');
@@ -58,7 +58,7 @@ function Login() {
                         Login
                     </Typography>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-pharmacist">
-                        Register Doctor
+                        Register Pharmacist
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient">
                         Register Patient 
