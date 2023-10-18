@@ -26,7 +26,7 @@ const MedicinesTable = () => {
   }, []);
 
   const handleSearch = () => {
-    const filtered = medicines.filter((medicine) => medicine.Name.includes(searchText));
+    const filtered = medicines.filter((medicine) => medicine.Name && medicine.Name.includes(searchText));
     setFilteredMedicines(filtered);
   };
 
