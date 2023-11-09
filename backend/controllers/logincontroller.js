@@ -10,11 +10,8 @@ const checkLogin = async (req, res) => {
         let userType = null;
         user = await UserModel.findOne({ username });
         userType = user.userType;
-        
-        
-
         if (user) {
-            let id;
+            var id;
             if (userType === "Patient") {
                 const patient = await PatientModel.findOne({ userData: user._id });
                 id = patient._id;
