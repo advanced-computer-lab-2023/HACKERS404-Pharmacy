@@ -4,7 +4,7 @@ import {Link as RouterLink, useParams} from 'react-router-dom';
 import axios from 'axios';
 
 
-function DoctorDashboard() {
+function PharmacistDashboard() {
     const {userid} = useParams();
     const Medicine = `/pharmacist-dashboard/medicine`;
     const ChangeMyPassword = `/pharmacist-dashboard/chnageMyPassword/${userid}`;
@@ -48,4 +48,4 @@ function DoctorDashboard() {
     );
 }
 
-export default DoctorDashboard;
+export default PharmacistDashboard;

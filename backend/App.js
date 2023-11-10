@@ -4,7 +4,7 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 
 
-const {registerPatient} = require('./Routes/Patient');
+const {registerPatient, getCart} = require('./Routes/Patient');
 const {registerPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -56,10 +56,9 @@ app.get("/api/adminstrator/Patient", getPatient);
 app.post("/api/adminstrator/createAdmin", createAdmin);
 app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
 app.delete("/api/adminstrator/removePatient/:id", removePatient);
-app.get("/api/adminstrator/Medicine",getMedicine );
+app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
 
-app.get("/api/pharmacist/Medicine",getMedicine );
-app.get("/api/patient/Medicine",getMedicine );
+app.get("/api/patient/Cart",getCart );
 
 app.put("/api/adminstrator/changeMyPassword/:id", changeMyPassword );
 

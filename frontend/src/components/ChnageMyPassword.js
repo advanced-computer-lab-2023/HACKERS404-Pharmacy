@@ -38,7 +38,7 @@ function ChangeMyPassword() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Typography variant="h4" gutterBottom>Patient Registration</Typography>
+      <Typography variant="h4" gutterBottom>Change your password</Typography>
       <Grid container spacing={3} direction="column">
         <Grid item>
           <TextField label="Current Password" name="oldPassword" type="password" required onChange={handleChange} fullWidth />

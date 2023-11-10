@@ -2,6 +2,7 @@ const PatientModel = require('../Models/Patient');
 const UserModel = require("../Models/User");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
+const CartModel = require('../Models/Cart');
 
 
 const registerPatient = async (req, res) => {
@@ -33,4 +34,16 @@ const registerPatient = async (req, res) => {
   }
 }
 
-module.exports = {registerPatient};
+const getCart = async (req,res) =>{
+   
+    try{
+    const filter={};
+    const all=await CartModel.find(filter);
+    res.status(200).json(all);
+    }catch(error){
+       res.status(400).json({error:error.message});
+    }
+   
+}
+
+module.exports = {registerPatient, getCart};

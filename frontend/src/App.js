@@ -17,6 +17,7 @@ import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
 import  ChangeMyPassword  from './components/ChnageMyPassword';
+import Cart from './components/CartsTable';
 import './Table.css';
 
 function App() {
@@ -41,6 +42,7 @@ function App() {
           <Route path="/admin-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
           <Route path="/pharmacist-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
           <Route path="/patient-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
+          <Route path="/patient-dashboard/cart" element={<Cart />} />
 
 
         </Routes>

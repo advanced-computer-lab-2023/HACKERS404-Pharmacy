@@ -25,7 +25,7 @@ const checkLogin = async (req, res) => {
         
        
 
-        const token = createToken(user.userType);
+        const token = createToken(user.username);
 
         res.cookie('session-token', token, {
             httpOnly: true,
