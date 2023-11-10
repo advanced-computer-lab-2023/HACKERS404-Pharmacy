@@ -5,18 +5,81 @@ const MedicineModel = require('../Models/Medicine.js');
 const userModel = require('../Models/User.js');
 const { default: mongoose } = require('mongoose');
 const AdminstratorModel = require('../Models/Admin.js');
+const bcrypt = require('bcrypt');
 
 const createAdmin = async (req, res) => {
-   const { username, password } = req.body; // Extract the username and password from the request body
    try {
+
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(req.body.password, salt);
       // Create a new adminstrator with the provided username and password
-      const newUser = await userModel.create({username, password, userType: "Admin"});
-      const admin = await AdminstratorModel.create({   userData: newUser._id,    username, password });
+      const newUser = await userModel.create({ username: req.body.username, password: hashedPassword,  userType: "Admin"});
+      const admin = await AdminstratorModel.create({   userData: newUser._id,    username: req.body.username, password: hashedPassword });
+      console.log(admin);
       res.status(200).json(admin);
    } catch (error) {
       res.status(400).json({ error: error.message });
    }
 }
+
+const changeMyPassword = async (req, res) => {
+   try {
+     const userId = req.params.id;
+     const { oldPassword, newPassword } = req.body;
+ 
+     const user = await userModel.findById(userId);
+     const isMatch = await bcrypt.compare(oldPassword, user.password);
+ 
+     if (!isMatch) {
+       return res.status(400).json({ error: 'Old password does not match' });
+     }
+ 
+     const isStrongPassword = checkPasswordStrength(newPassword);
+     if (!isStrongPassword) {
+       return res.status(400).json({ error: 'New password is not strong enough' });
+     }
+ 
+     const salt = await bcrypt.genSalt();
+     const hashedPassword = await bcrypt.hash(newPassword, salt);
+     switch(user.userType){
+      case "Admin":
+         const admin = await AdminstratorModel.findOne({ username: user.username });
+         admin.password = hashedPassword;
+         await admin.save();
+         break;
+      case "Patient": 
+         const patient = await PatientModel.findOne({ username: user.username });
+         patient.password = hashedPassword;
+         await patient.save();
+         break;
+      case "Pharmacist": 
+         const pharmacist = await PharmacistModel.findOne({ username: user.username });
+         pharmacist.password = hashedPassword;
+         await pharmacist.save();
+         break;
+     }
+     user.password = hashedPassword;
+     await user.save();
+ 
+     res.status(200).json({ message: 'Password changed successfully' });
+   } catch (error) {
+     res.status(500).json({ error: error.message });
+   }
+ };
+
+function checkPasswordStrength(password) {
+   const hasUppercase = /[A-Z]/.test(password);
+   const hasLowercase = /[a-z]/.test(password);
+   const hasNumber = /\d/.test(password);
+   const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+   const hasValidLength = password.length >= 8;
+ 
+   return hasUppercase && hasLowercase && hasNumber && hasSpecialChar && hasValidLength;
+ }
+
+
+
+
 
 const removePharmacist = async (req, res) => {
    try {
@@ -82,5 +145,5 @@ const getMedicine = async (req, res) => {
      }
 
 
-module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient};
+module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword};
 

@@ -1,19 +1,22 @@
 
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
-const patientRoutes = require('./Routes/Patient');
-const pharmacistRoutes = require('./Routes/Pharmacist');
-const loginRoute = require('./Routes/login');
 
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient } = require("./Routes/Adminstrator");
+const {registerPatient} = require('./Routes/Patient');
+const {registerPharmacist} = require('./Routes/Pharmacist');
+const {checkLogin, logout} = require('./controllers/logincontroller');
+const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
+const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword } = require("./Routes/Adminstrator");
+
 const mongoose = require('mongoose');
 require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 8000;
 
-app.use(cors());
+app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
 
 const uri = "mongodb+srv://admin:ACLACL@cluster0.zao4a9b.mongodb.net/Pharmacy?retryWrites=true&w=majority";
@@ -35,20 +38,36 @@ app.get('/api', (req, res) => {
 });
 
 
+app.use(cookieParser());
+
+app.post("/api/login", checkLogin);
+app.get("/api/logout", logout);
+
+
+app.post("/api/register-patient", registerPatient);
+app.post("/api/register-pharmacist", registerPharmacist);
+
+
+
 
 app.get("/api/adminstrator/Pharmacist", getPharmacist);
+app.delete("/api/adminstrator/removePatient/:id", removePatient);
 app.get("/api/adminstrator/Patient", getPatient);
-
 app.post("/api/adminstrator/createAdmin", createAdmin);
 app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
 app.delete("/api/adminstrator/removePatient/:id", removePatient);
+app.get("/api/adminstrator/Medicine",getMedicine );
 
-app.get("/api/adminstrator/Medicine", getMedicine);
+app.get("/api/pharmacist/Medicine",getMedicine );
+app.get("/api/patient/Medicine",getMedicine );
+
+app.put("/api/adminstrator/changeMyPassword/:id", changeMyPassword );
 
 
-app.use('/', patientRoutes);
-app.use('/', pharmacistRoutes);
-app.use('/login', loginRoute);
+
+
+
+
 
 
 app.listen(port, () => {
