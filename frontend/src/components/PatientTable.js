@@ -8,7 +8,7 @@ const Patienttable = () => {
   useEffect(() => {
     const fetchPatient = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Patient');
+        const response = await axios.get('http://localhost:8000/api/adminstrator/Patient', { withCredentials: true });
         setPatient(response.data);
       } catch (err) {
         setError('Error fetching Patient data');

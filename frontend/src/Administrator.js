@@ -23,10 +23,12 @@ function Administrator() {
     }
 
     try {
-      await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, email, password });
+
+      const response = await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, email,password }, { withCredentials: true });
       setUsername(''); // Clear form fields
       setEmail('');
       setPassword('');
+      console.log(response.data);
     } catch (error) {
       setErrorMessage('Failed to add administrator. Please try again.');
     } finally {
@@ -38,7 +40,7 @@ function Administrator() {
 
   const handleRemovePharmacist = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`);
+      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`, { withCredentials: true });
       console.log(response.data);
     } catch (error) {
       console.error(error);
@@ -47,7 +49,7 @@ function Administrator() {
 
   const handleRemovePatient = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`);
+      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`, { withCredentials: true });
       console.log(response.data);
     } catch (error) {
       console.error(error);

@@ -3,7 +3,45 @@ const UserModel = require("../Models/User");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
 
+const getUnapprovedPharmacists = async (req, res) => {
+  try {
+    const pharmacists = await PharmacistModel.find({ status: 'pending' });
+    res.json(pharmacists);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
+const approvePharmacist = async (req, res) => {
+  try {
+    const pharmacist = await PharmacistModel.findById(req.params.id);
+    if (!pharmacist) {
+      return res.status(404).json({ error: 'Pharmacist not found' });
+    }
+    pharmacist.status = 'approved';
+    await pharmacist.save();
+    res.json({ message: 'Pharmacist approved', pharmacist });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+const rejectPharmacist = async (req, res) => {
+  try {
+    const pharmacist = await PharmacistModel.findById(req.params.id);
+    if (!pharmacist) {
+      return res.status(404).json({ error: 'Pharmacist not found' });
+    }
+    pharmacist.status = 'rejected';
+    await pharmacist.save();
+    res.json({ message: 'Pharmacist rejected', pharmacist });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
 const registerPharmacist = async (req, res) => {
   try {
@@ -37,4 +75,4 @@ const registerPharmacist = async (req, res) => {
   }
 };
 
-module.exports = {registerPharmacist};
+module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist};

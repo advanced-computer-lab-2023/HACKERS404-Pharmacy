@@ -12,17 +12,20 @@ function Login() {
     const [error, setError] = useState(null);
     const navigate = useNavigate(); 
 
+
+    
+
     const handleLogin = async (event) => {
         event.preventDefault(); 
-
+    
         if (!username || !password) {
             setError('Username and password are required');
             return;
         }
-
+    
         setLoading(true);
         setError(null);
-
+    
         try {
             const response = await axios.post('http://localhost:8000/login', { username, password });
             if (response.data.message === 'Login successful') {
@@ -102,5 +105,7 @@ function Login() {
         </div>
     );
 }
+
+
 
 export default Login;

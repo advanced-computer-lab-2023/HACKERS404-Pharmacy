@@ -7,7 +7,7 @@ const PharmacistSchema = new Schema({
     type: mongoose.Types.ObjectId,
     required: true,
     ref: "User"
-},
+  },
   username: { type: String, required: true },
   name: { type: String, required: true },
   email: { type: String, required: true },
@@ -16,7 +16,11 @@ const PharmacistSchema = new Schema({
   hourlyRate: { type: Number, required: true },
   affiliation: { type: String, required: true },
   educationalBackground: { type: String, required: true },
-
+  status: {
+    type: String,
+    enum: ['pending', 'approved', 'rejected'],
+    default: 'pending',
+  }
 }, {
   timestamps: true,
 });
