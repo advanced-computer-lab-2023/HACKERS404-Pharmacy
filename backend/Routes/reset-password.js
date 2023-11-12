@@ -5,6 +5,7 @@ const router = express.Router();
 const Patient = require('../Models/Patient');
 const Admin = require('../Models/Admin');
 const Pharmacist = require('../Models/Pharmacist');
+const bcrypt = require('bcrypt');
 
 const generateInsecureToken = () => {
   const crypto = require('crypto');
@@ -41,8 +42,6 @@ router.post('/reset-password', async (req, res) => {
   const lowerCaseEmail = email.toLowerCase();
 
   try {
-    
-
     await OTP.deleteOne({ email: lowerCaseEmail });
 
     const PharmacistAccount = await Pharmacist.findOne({ email: lowerCaseEmail });
@@ -51,22 +50,25 @@ router.post('/reset-password', async (req, res) => {
     let userType;
     let userId;
 
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(password, salt);
+
     if (adminAccount) {
-      await Admin.updateOne({ email: lowerCaseEmail }, { password: password });
+      await Admin.updateOne({ email: lowerCaseEmail }, { password: hashedPassword });
 
       // Update password in User model for Admin
-      await User.updateOne({ _id: adminAccount.userData }, { password: password });
+      await User.updateOne({ _id: adminAccount.userData }, { password: hashedPassword });
 
       userType = 'Admin';
       userId = adminAccount._id;
-    } else if (pharmacistAccount || patientAccount) {
-      const roleAccount = pharmacistAccount || patientAccount;
+    } else if (PharmacistAccount || patientAccount) {
+      const roleAccount = PharmacistAccount || patientAccount;
       const roleUpdate = roleAccount instanceof Pharmacist ?
-        Pharmacist.updateOne({ email: lowerCaseEmail }, { password: password }) :
-        Patient.updateOne({ email: lowerCaseEmail }, { password: password });
+        Pharmacist.updateOne({ email: lowerCaseEmail }, { password: hashedPassword }) :
+        Patient.updateOne({ email: lowerCaseEmail }, { password: hashedPassword });
 
       await roleUpdate;
-      await User.updateOne({ username: roleAccount.username }, { password: password });
+      await User.updateOne({ username: roleAccount.username }, { password: hashedPassword });
 
       userType = roleAccount instanceof Pharmacist ? 'Pharmacist' : 'Patient';
       userId = roleAccount._id;
