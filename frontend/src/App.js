@@ -58,9 +58,9 @@ function App() {
           <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/cart"element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
-          <Route path="/ForgotPassword" element={sessionStorage.getItem('jwt') ?<ForgotPassword />: <Navigate to="/" />} />
-          <Route path="/resetPassword" element={sessionStorage.getItem('jwt') ?<ResetPassword />: <Navigate to="/" />} />
-          <Route path="/confirmation" element={sessionStorage.getItem('jwt') ?<Confirmation />: <Navigate to="/" />} />
+          <Route path="/ForgotPassword" element={<ForgotPassword />} />
+          <Route path="/resetPassword" element={<ResetPassword />} />
+          <Route path="/confirmation" element={<Confirmation />} />
 
         </Routes>
       </Container>
