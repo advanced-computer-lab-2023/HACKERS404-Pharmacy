@@ -16,9 +16,14 @@ import PharmacistTable from './components/Pharmacisttable';
 import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
+
 import ResetPassword from './components/ResetPassword';
 import Confirmation from './components/Confirmation';
 import ForgotPassword from './components/ForgotPassword';
+
+
+import  ChangeMyPassword  from './components/ChnageMyPassword';
+import Cart from './components/CartsTable';
 
 import './Table.css';
 

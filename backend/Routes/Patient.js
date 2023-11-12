@@ -1,13 +1,17 @@
-const express = require('express');
-const router = express.Router();
 const PatientModel = require('../Models/Patient');
 const UserModel = require("../Models/User");
+const bcrypt = require('bcrypt');
+const { default: mongoose } = require('mongoose');
+const CartModel = require('../Models/Cart');
 
-router.post('/api/register-patient', async (req, res) => {
+
+const registerPatient = async (req, res) => {
   try {
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(req.body.password, salt);
     const newUser = await UserModel.create({
       username: req.body.username,
-      password: req.body.password,
+      password: hashedPassword,
       userType: "Patient"
     });
     const newPatient = await PatientModel.create({
@@ -15,7 +19,7 @@ router.post('/api/register-patient', async (req, res) => {
       username: req.body.username,
       name: req.body.name,
       email: req.body.email,
-      password: req.body.password,
+      password: hashedPassword,
       dateOfBirth: req.body.dateOfBirth,
       gender: req.body.gender
       
@@ -28,6 +32,18 @@ router.post('/api/register-patient', async (req, res) => {
     console.error("Error saving patient:", error);
     res.status(400).send(error);
   }
-});
+}
 
-module.exports = router;
+const getCart = async (req,res) =>{
+   
+    try{
+    const filter={};
+    const all=await CartModel.find(filter);
+    res.status(200).json(all);
+    }catch(error){
+       res.status(400).json({error:error.message});
+    }
+   
+}
+
+module.exports = {registerPatient, getCart};

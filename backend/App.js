@@ -1,19 +1,22 @@
 
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
-const patientRoutes = require('./Routes/Patient');
-const pharmacistRoutes = require('./Routes/Pharmacist');
-const loginRoute = require('./Routes/login');
 
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient } = require("./Routes/Adminstrator");
+const {registerPatient, getCart} = require('./Routes/Patient');
+const {registerPharmacist} = require('./Routes/Pharmacist');
+const {checkLogin, logout} = require('./controllers/logincontroller');
+const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
+const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword } = require("./Routes/Adminstrator");
+
 const mongoose = require('mongoose');
 require('dotenv').config();
 
 const app = express();
 const port = process.env.PORT || 8000;
 
-app.use(cors());
+app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
 
 const uri = process.env.MONGO_URI;
@@ -35,20 +38,35 @@ app.get('/api', (req, res) => {
 });
 
 
+app.use(cookieParser());
+
+app.post("/api/login", checkLogin);
+app.get("/api/logout", logout);
+
+
+app.post("/api/register-patient", registerPatient);
+app.post("/api/register-pharmacist", registerPharmacist);
+
+
+
 
 app.get("/api/adminstrator/Pharmacist", getPharmacist);
+app.delete("/api/adminstrator/removePatient/:id", removePatient);
 app.get("/api/adminstrator/Patient", getPatient);
-
 app.post("/api/adminstrator/createAdmin", createAdmin);
 app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
 app.delete("/api/adminstrator/removePatient/:id", removePatient);
+app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
 
-app.get("/api/adminstrator/Medicine", getMedicine);
+app.get("/api/patient/Cart",getCart );
+
+app.put("/api/adminstrator/changeMyPassword/:id", changeMyPassword );
 
 
-app.use('/', patientRoutes);
-app.use('/', pharmacistRoutes);
-app.use('/login', loginRoute);
+
+
+
+
 
 
 const otpRoutes = require('./Routes/request-otp');

@@ -1,13 +1,19 @@
-const express = require('express');
-const router = express.Router();
 const PharmacistModel = require('../Models/Pharmacist');
 const UserModel = require("../Models/User");
+const bcrypt = require('bcrypt');
+const { default: mongoose } = require('mongoose');
 
-router.post('/api/register-pharmacist', async (req, res) => {
+
+
+const registerPharmacist = async (req, res) => {
   try {
+
+    const salt = await bcrypt.genSalt();
+    const hashedPassword = await bcrypt.hash(req.body.password, salt);
+
     const newUser = await UserModel.create({
       username: req.body.username,
-      password: req.body.password,
+      password: hashedPassword,
       userType: "Pharmacist"
     });
     const newPharmacist = await PharmacistModel.create({
@@ -15,7 +21,7 @@ router.post('/api/register-pharmacist', async (req, res) => {
       username: req.body.username,
       name: req.body.name,
       email: req.body.email,
-      password: req.body.password,
+      password: hashedPassword,
       dateOfBirth: req.body.dateOfBirth,
       hourlyRate: req.body.hourlyRate,
       affiliation: req.body.affiliation,
@@ -29,6 +35,6 @@ router.post('/api/register-pharmacist', async (req, res) => {
     console.error("Error saving pharmacist:", error);
     res.status(400).send(error);
   }
-});
+};
 
-module.exports = router;
+module.exports = {registerPharmacist};

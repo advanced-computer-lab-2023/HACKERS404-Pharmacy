@@ -3,10 +3,12 @@ import { AddCircleOutline, Accessibility } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 
 function AdmenDashboard() {
+    const {userid} = useParams();
     const Medicine = `/admin-dashboard/medicine`;
     const Admin = `/admin-dashboard/admin`;
     const Patient = `/admin-dashboard/patient`;
     const Pharmacist = `/admin-dashboard/pharmacist`;
+    const ChangeMyPassword = `/admin-dashboard/chnageMyPassword/${userid}`;
 
     const Login = `/`;
 
@@ -29,6 +31,9 @@ function AdmenDashboard() {
                     </Button>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Patient}>
                         view Patient
+                    </Button>
+                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
+                        Change Password
                     </Button>
                     
                   
