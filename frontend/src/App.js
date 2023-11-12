@@ -61,6 +61,7 @@ function App() {
           <Route path="/ForgotPassword" element={sessionStorage.getItem('jwt') ?<ForgotPassword />: <Navigate to="/" />} />
           <Route path="/resetPassword" element={sessionStorage.getItem('jwt') ?<ResetPassword />: <Navigate to="/" />} />
           <Route path="/confirmation" element={sessionStorage.getItem('jwt') ?<Confirmation />: <Navigate to="/" />} />
+
         </Routes>
       </Container>
     </Router>

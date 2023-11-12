@@ -23,11 +23,12 @@ function Administrator() {
     }
 
     try {
-      const response = await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, password }, { withCredentials: true });
-      console.log(response.data);
+
+      const response = await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, email,password }, { withCredentials: true });
       setUsername(''); // Clear form fields
       setEmail('');
       setPassword('');
+      console.log(response.data);
     } catch (error) {
       setErrorMessage('Failed to add administrator. Please try again.');
     } finally {
