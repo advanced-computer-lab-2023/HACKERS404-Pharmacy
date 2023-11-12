@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AppBar, Typography, Button, Toolbar, Container, Paper, TableContainer, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
-import { AddCircleOutline, Accessibility } from '@mui/icons-material';
+import { AddCircleOutline } from '@mui/icons-material';
 import axios from 'axios';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
@@ -36,7 +36,7 @@ function AdmenDashboard() {
     useEffect(() => {
         const fetchUnapprovedPharmacists = async () => {
           try {
-            const response = await axios.get('http://localhost:8000/api/adminstrator/unapproved-pharmacists');
+            const response = await axios.get('http://localhost:8000/api/adminstrator/unapproved-pharmacists', { withCredentials: true });
             console.log('Unapproved Pharmacists:', response.data);
             setPharmacists(response.data);
           } catch (error) {
@@ -49,7 +49,7 @@ function AdmenDashboard() {
     
       const handleApprove = (id) => {
         axios
-          .put(`http://localhost:8000/api/adminstrator/approve-pharmacist/${id}`)
+          .put(`http://localhost:8000/api/adminstrator/approve-pharmacist/${id}`, { withCredentials: true })
           .then((res) => {
             setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));
           })
@@ -60,7 +60,7 @@ function AdmenDashboard() {
     
       const handleReject = async (id) => {
         try {
-          await axios.put(`http://localhost:8000/api/adminstrator/reject-pharmacist/${id}`);
+          await axios.put(`http://localhost:8000/api/adminstrator/reject-pharmacist/${id}`, { withCredentials: true });
           console.log('Pharmacist rejected successfully');
           // Remove the rejected pharmacist from the pharmacists array
           setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));
