@@ -20,8 +20,15 @@ import PharmacistTable from './components/Pharmacisttable';
 import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
+
+import ResetPassword from './components/ResetPassword';
+import Confirmation from './components/Confirmation';
+import ForgotPassword from './components/ForgotPassword';
+
+
 import  ChangeMyPassword  from './components/ChnageMyPassword';
 import Cart from './components/CartsTable';
+
 import './Table.css';
 
 
@@ -51,6 +58,9 @@ function App() {
           <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/cart"element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
+          <Route path="/ForgotPassword" element={sessionStorage.getItem('jwt') ?<ForgotPassword />: <Navigate to="/" />} />
+          <Route path="/resetPassword" element={sessionStorage.getItem('jwt') ?<ResetPassword />: <Navigate to="/" />} />
+          <Route path="/confirmation" element={sessionStorage.getItem('jwt') ?<Confirmation />: <Navigate to="/" />} />
         </Routes>
       </Container>
     </Router>

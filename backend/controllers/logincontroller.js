@@ -17,17 +17,21 @@ const checkLogin = async (req, res) => {
     const { username, password } = req.body;
 
     try {
+
         const user = await UserModel.findOne({ username });
 
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }
+        let userType = user.userType;
+
 
         const isPasswordCorrect = await bcrypt.compare(password, user.password);
 
         if (!isPasswordCorrect) {
             return res.status(401).json({ message: 'Invalid credentials' });
         }
+
 
         const token = createToken(user.username);
 
@@ -38,21 +42,25 @@ const checkLogin = async (req, res) => {
             maxAge: maxAge * 1000 // this sets the cookie to expire after 1 hour
         });
 
-        let id;
-        if (user.userType === "Patient") {
-            const patient = await PatientModel.findOne({ userData: user._id });
-            id = patient._id;
-        } else if (user.userType === "Pharmacist") {
-            const pharmacist = await PharmacistModel.findOne({ userData: user._id });
-            if (pharmacist) {
-                id = pharmacist._id;
+
+        if (user) {
+            var id;
+            if (userType === "Patient") {
+                const patient = await PatientModel.findOne({ userData: user._id });
+                id = patient._id;
+            } else if (userType === "Pharmacist") {
+                const pharmacist = await PharmacistModel.findOne({ userData: user._id });
+                if (pharmacist) {
+                    id = pharmacist._id;
+                }
+            }else if (userType === "Admin") {
+                    const admin = await AdminModel.findOne({ userData: user._id });
+                    if (admin) {
+                        id = admin._id;
+                    }
             }
-        } else if (user.userType === "Admin") {
-            const admin = await AdminModel.findOne({ userData: user._id });
-            if (admin) {
-                id = admin._id;
-            }
-        }
+        } 
+        
 
         console.log(user, token);
         res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id, token: token });
@@ -62,9 +70,11 @@ const checkLogin = async (req, res) => {
     }
 };
 
+
 const logout = async (req, res) => {
     res.clearCookie('jwt');
     res.status(200).json({message:"Logged Out Successfully"})
 };
 
 module.exports = {checkLogin, logout};
+

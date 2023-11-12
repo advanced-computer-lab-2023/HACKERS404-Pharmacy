@@ -46,6 +46,7 @@ function Login() {
                         break;
                     case 'Patient':
                         navigate(`/patient-dashboard/${userid}`);
+
                         break;
                     default:
                         console.error('Unknown user type');
@@ -61,6 +62,8 @@ function Login() {
         }
     };
 
+  
+
     return (
         <div>
             <AppBar>
@@ -70,6 +73,7 @@ function Login() {
                     </Typography>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-pharmacist">
                         Register Pharmacist
+                     
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient">
                         Register Patient 
@@ -99,8 +103,14 @@ function Login() {
                     <button type="submit" disabled={loading}>
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
-                </form>
-            </Container>
+                    </form>
+                     <p style={{ marginTop: '10px' }}>  {/* You can adjust the style as you see fit */}
+                     <RouterLink to="/ForgotPassword">Forgot password?</RouterLink>
+                     </p>
+                
+               
+               </Container>
+            
             {error && <p>{error}</p>}
         </div>
     );

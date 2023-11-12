@@ -8,19 +8,34 @@ const AdminstratorModel = require('../Models/Admin.js');
 const bcrypt = require('bcrypt');
 
 const createAdmin = async (req, res) => {
-   try {
+   const { username, email, password } = req.body;
 
-      const salt = await bcrypt.genSalt();
-      const hashedPassword = await bcrypt.hash(req.body.password, salt);
-      // Create a new adminstrator with the provided username and password
-      const newUser = await userModel.create({ username: req.body.username, password: hashedPassword,  userType: "Admin"});
-      const admin = await AdminstratorModel.create({   userData: newUser._id,    username: req.body.username, password: hashedPassword });
-      console.log(admin);
-      res.status(200).json(admin);
+   try {
+       // Generate a salt and hash the password
+       const salt = await bcrypt.genSalt();
+       const hashedPassword = await bcrypt.hash(password, salt);
+
+       // Create a new user with the hashed password
+       const newUser = await userModel.create({ 
+           username, 
+           password: hashedPassword, 
+           userType: "Admin" 
+       });
+
+       // Create a new administrator record with the user's data
+       const admin = await AdministratorModel.create({ 
+           userData: newUser._id, 
+           username, 
+           email
+           // No need to store the password again in the AdminstratorModel
+       });
+
+       console.log(admin);
+       res.status(200).json(admin);
    } catch (error) {
-      res.status(400).json({ error: error.message });
+       res.status(400).json({ error: error.message });
    }
-}
+};
 
 const changeMyPassword = async (req, res) => {
    try {
@@ -85,7 +100,7 @@ function checkPasswordStrength(password) {
 
 const removePharmacist = async (req, res) => {
    try {
-      const pharmacistId = req.params.id; // Extract the pharmacist ID from the request parameters
+      const pharmacistId = req.params.id; 
       const deletedPharmacist = await PharmacistModel.findByIdAndDelete(pharmacistId);
 
       if (!deletedPharmacist) {
@@ -148,4 +163,3 @@ const getMedicine = async (req, res) => {
 
 
 module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword};
-

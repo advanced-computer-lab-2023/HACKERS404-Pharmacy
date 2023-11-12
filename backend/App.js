@@ -19,8 +19,8 @@ const port = process.env.PORT || 8000;
 app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
 
-const uri = "mongodb+srv://admin:ACLACL@cluster0.zao4a9b.mongodb.net/Pharmacy?retryWrites=true&w=majority";
-;
+const uri = process.env.MONGO_URI;
+
 
 mongoose.connect(uri, {
   useNewUrlParser: true,
@@ -72,6 +72,14 @@ app.put("/api/adminstrator/changeMyPassword/:userid",requireAuth, changeMyPasswo
 
 
 
+
+const otpRoutes = require('./Routes/request-otp');
+const resetRoutes = require('./Routes/reset-password'); 
+
+
+app.use('/request-otp', otpRoutes);
+app.use('/verify-otp', resetRoutes); 
+app.use('/reset-password', resetRoutes); 
 
 app.listen(port, () => {
   console.log(`Server is listening on port ${port}`);
