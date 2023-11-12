@@ -4,6 +4,10 @@ import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'reac
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
 import Administrator from './Administrator';
+import { Outlet, Navigate } from 'react-router-dom';
+import Cookies from 'js-cookie';
+
+
 
 import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
@@ -20,8 +24,12 @@ import  ChangeMyPassword  from './components/ChnageMyPassword';
 import Cart from './components/CartsTable';
 import './Table.css';
 
+
+
+
 function App() {
   return (
+    
     <Router>
       
       <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
@@ -30,21 +38,19 @@ function App() {
           <Route path="/" element={<Login />} />
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
-          <Route path="/pharmacist-dashboard" element={<PharmacistDashboard />} />
-          <Route path="/patient-dashboard" element={<PatientDashboard />} />
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
-          <Route path="/patient-dashboard/medicine" element={<MedicinesTable />} />
-          <Route path="/admin-dashboard/medicine" element={<MedicinesTable />} />
-          <Route path="/pharmacist-dashboard/medicine" element={<MedicinesTableNormal />} />
-          <Route path="/admin-dashboard/pharmacist" element={<PharmacistTable />} />
-          <Route path="/admin-dashboard/patient" element={<PatientTable />} />
-          <Route path="/admin-dashboard/admin" element={<Administrator />} />
-          <Route path="/admin-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
-          <Route path="/pharmacist-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
-          <Route path="/patient-dashboard/chnageMyPassword/:userid" element={<ChangeMyPassword />} />
-          <Route path="/patient-dashboard/cart" element={<Cart />} />
-
-
+          <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
+          <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
+          <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicinesTable />: <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />}/>
+          <Route path="/admin-dashboard/pharmacist"element={sessionStorage.getItem('jwt') ?  <PharmacistTable /> : <Navigate to="/" />}/>
+          <Route path="/admin-dashboard/patient"element={sessionStorage.getItem('jwt') ? <PatientTable /> : <Navigate to="/" />}/>
+          <Route path="/admin-dashboard/admin"element={sessionStorage.getItem('jwt') ? <Administrator /> : <Navigate to="/" />}/>
+          <Route path="/admin-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />}/>
+          <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/cart"element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
         </Routes>
       </Container>
     </Router>

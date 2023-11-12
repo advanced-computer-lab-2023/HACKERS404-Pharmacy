@@ -24,23 +24,25 @@ const createAdmin = async (req, res) => {
 
 const changeMyPassword = async (req, res) => {
    try {
-     const userId = req.params.id;
+     const { userid } = req.params;
      const { oldPassword, newPassword } = req.body;
  
-     const user = await userModel.findById(userId);
+     const user = await userModel.findById(userid);
+     
      const isMatch = await bcrypt.compare(oldPassword, user.password);
  
-     if (!isMatch) {
-       return res.status(400).json({ error: 'Old password does not match' });
-     }
+   if (!isMatch) {
+      return res.status(200).json({ message: 'Old password does not match' });
+    }
  
-     const isStrongPassword = checkPasswordStrength(newPassword);
-     if (!isStrongPassword) {
-       return res.status(400).json({ error: 'New password is not strong enough' });
-     }
+   const isStrongPassword = checkPasswordStrength(newPassword);
+    if (!isStrongPassword) {
+      return res.status(200).json({ message: 'New password is not strong enough' });
+    }
  
      const salt = await bcrypt.genSalt();
      const hashedPassword = await bcrypt.hash(newPassword, salt);
+
      switch(user.userType){
       case "Admin":
          const admin = await AdminstratorModel.findOne({ username: user.username });

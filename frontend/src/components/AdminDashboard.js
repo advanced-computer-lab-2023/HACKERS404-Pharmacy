@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { AppBar, Typography, Button, Toolbar, Container, Paper, TableContainer, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
-import { Link as RouterLink, useParams } from 'react-router-dom';
 import axios from 'axios';
+import {Link as RouterLink, useParams} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+
+
+
 
 function AdmenDashboard() {
     const {userid} = useParams();
@@ -10,9 +14,24 @@ function AdmenDashboard() {
     const Admin = `/admin-dashboard/admin`;
     const Patient = `/admin-dashboard/patient`;
     const Pharmacist = `/admin-dashboard/pharmacist`;
-    const ChangeMyPassword = `/admin-dashboard/chnageMyPassword/${userid}`;
+    const ChangeMyPassword = `/admin-dashboard/${userid}/chnageMyPassword`;
+    const navigate = useNavigate(); 
+
+
+
     const Login = `/`;
     const [pharmacists, setPharmacists] = useState([]);
+
+    const handleLogout = async (event) => {
+        event.preventDefault(); 
+
+        await axios.get('http://localhost:8000/api/logout');
+        
+        // Clear the token from sessionStorage
+        sessionStorage.removeItem('jwt');
+        navigate('/');
+
+    }
 
     useEffect(() => {
         const fetchUnapprovedPharmacists = async () => {
@@ -54,8 +73,8 @@ function AdmenDashboard() {
         <div>
             <AppBar>
                 <Toolbar>
-                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 830 }} component={RouterLink} to={Login}>
-                        Login
+                    <Button onClick={handleLogout} variant="h1" style={{ flexGrow: 1, marginRight: 830 }} component={RouterLink} to={Login}>
+                        Logout
                     </Button>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Medicine}>
                         view Medicine

@@ -10,7 +10,7 @@ function Administrator() {
 
   const handleAddAdmin = async () => {
     try {
-      const response = await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, password });
+      const response = await axios.post('http://localhost:8000/api/adminstrator/createAdmin', { username, password }, { withCredentials: true });
       console.log(response.data);
     } catch (error) {
       console.error(error);
@@ -19,7 +19,7 @@ function Administrator() {
 
   const handleRemovePharmacist = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`);
+      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`, { withCredentials: true });
       console.log(response.data);
     } catch (error) {
       console.error(error);
@@ -28,7 +28,7 @@ function Administrator() {
 
   const handleRemovePatient = async () => {
     try {
-      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`);
+      const response = await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`, { withCredentials: true });
       console.log(response.data);
     } catch (error) {
       console.error(error);

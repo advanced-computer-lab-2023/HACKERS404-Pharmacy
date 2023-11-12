@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
 
 const Pharmacisttable = () => {
   const [pharmacist, setPharmacist] = useState([]);
@@ -8,7 +10,7 @@ const Pharmacisttable = () => {
   useEffect(() => {
     const fetchPharmacist = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Pharmacist');
+        const response = await axios.get('http://localhost:8000/api/adminstrator/Pharmacist', { withCredentials: true });
         setPharmacist(response.data);
       } catch (err) {
         setError('Error fetching pharmacist data');

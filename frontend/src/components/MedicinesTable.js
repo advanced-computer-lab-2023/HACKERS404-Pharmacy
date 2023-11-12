@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import image from './Medicine.jpg';
+import Cookies from 'js-cookie';
+
 
 const MedicinesTable = () => {
   const [medicines, setMedicines] = useState([]);
@@ -14,7 +16,7 @@ const MedicinesTable = () => {
   useEffect(() => {
     const fetchMedicines = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine');
+        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine', { withCredentials: true });
         setMedicines(response.data);
       } catch (err) {
         setError('Error fetching medicines data');

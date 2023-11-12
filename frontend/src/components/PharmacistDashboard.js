@@ -2,32 +2,39 @@ import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
 
 
 function PharmacistDashboard() {
     const {userid} = useParams();
+    const navigate = useNavigate(); 
+
     const Medicine = `/pharmacist-dashboard/medicine`;
-    const ChangeMyPassword = `/pharmacist-dashboard/chnageMyPassword/${userid}`;
+    const ChangeMyPassword = `/pharmacist-dashboard/${userid}/chnageMyPassword`;
 
     const Login = `/`;
 
     const handleLogout = async (event) => {
         event.preventDefault(); 
 
-        const response = await axios.get('http://localhost:8000/api/logout');
-         
-      
+        await axios.get('http://localhost:8000/api/logout');
+        
+        // Clear the token from sessionStorage
+        sessionStorage.removeItem('jwt');
+        navigate('/');
+
     }
     
     return (
         <div>
             <AppBar>
                 <Toolbar>
-                <form onSubmit={handleLogout}>
-                    <Button  variant="h1" style={{ flexGrow: 1, marginRight: 1200 }} component={RouterLink} to={Login}>
+                
+                    <Button onClick={handleLogout}  variant="h1" style={{ flexGrow: 1, marginRight: 1200 }} component={RouterLink} to={Login}>
                         Logout
                     </Button>
-                </form>
+               
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Medicine}>
                         View Medicine
                     </Button>

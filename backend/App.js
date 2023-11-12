@@ -50,21 +50,23 @@ app.post("/api/register-pharmacist", registerPharmacist);
 
 
 
-app.get("/api/adminstrator/Pharmacist", getPharmacist);
-app.delete("/api/adminstrator/removePatient/:id", removePatient);
-app.get("/api/adminstrator/Patient", getPatient);
-app.post("/api/adminstrator/createAdmin", createAdmin);
-app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
-app.delete("/api/adminstrator/removePatient/:id", removePatient);
+app.get("/api/adminstrator/Pharmacist",requireAuth, getPharmacist);
+app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
+app.get("/api/adminstrator/Patient",requireAuth, getPatient);
+app.post("/api/adminstrator/createAdmin",requireAuth, createAdmin);
+app.delete("/api/adminstrator/removePharmacist/:id",requireAuth, removePharmacist);
+app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
 app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
 
-app.get("/api/patient/Cart",getCart );
+app.get("/api/patient/Cart",requireAuth, getCart );
 
-app.put("/api/adminstrator/changeMyPassword/:id", changeMyPassword );
+app.get('/api/adminstrator/unapproved-pharmacists',requireAuth, getUnapprovedPharmacists);
+app.put('/api/adminstrator/approve-pharmacist/:id',requireAuth, approvePharmacist);
+app.put('/api/adminstrator/reject-pharmacist/:id',requireAuth, rejectPharmacist);
 
-app.get('/api/adminstrator/unapproved-pharmacists', getUnapprovedPharmacists);
-app.put('/api/adminstrator/approve-pharmacist/:id', approvePharmacist);
-app.put('/api/adminstrator/reject-pharmacist/:id', rejectPharmacist);
+app.put("/api/adminstrator/changeMyPassword/:userid",requireAuth, changeMyPassword );
+
+
 
 
 
@@ -72,5 +74,5 @@ app.put('/api/adminstrator/reject-pharmacist/:id', rejectPharmacist);
 
 
 app.listen(port, () => {
-  console.log('Server is listening on port ${port}');
+  console.log(`Server is listening on port ${port}`);
 });

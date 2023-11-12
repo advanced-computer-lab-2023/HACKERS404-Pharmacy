@@ -10,7 +10,7 @@ const Cartstable = () => {
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/patient/Cart');
+        const response = await axios.get('http://localhost:8000/api/patient/Cart', { withCredentials: true });
         setCart(response.data);
       } catch (err) {
         setError('Error fetching Cart data');

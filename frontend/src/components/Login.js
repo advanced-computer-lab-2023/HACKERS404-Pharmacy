@@ -12,44 +12,54 @@ function Login() {
     const [error, setError] = useState(null);
     const navigate = useNavigate(); 
 
+
+    
+
     const handleLogin = async (event) => {
         event.preventDefault(); 
-
+    
         if (!username || !password) {
             setError('Username and password are required');
             return;
         }
-
+    
         setLoading(true);
         setError(null);
-
+    
         try {
-            
-        const response = await axios.post('http://localhost:8000/api/login', { username, password },{ withCredentials: true });
-          if (response.data.message === 'Login successful') {
-              switch(response.data.userType) {
-                  case 'Admin':
-                      navigate('/admin-dashboard');
-                      break;
-                  case 'Pharmacist':
-                      navigate(`/pharmacist-dashboard`);
-                      break;
-                  case 'Patient':
-                      navigate(`/patient-dashboard`);
-                      break;
-                  default:
-                      console.error('Unknown user type');
-              }
-          } else {
-              setError('Login failed');
-          }
-      } catch (error) {
-          console.error('Login error', error);
-          setError('An error occurred during login. Please try again.');
-      } finally {
-          setLoading(false);
-      }
-  };
+            const response = await axios.post('http://localhost:8000/api/login', { username, password },{ withCredentials: true });
+            console.log('Server Response:', response.data);
+                if (response.data.message === 'Login successful') {
+                // Set an item in session storage
+                sessionStorage.setItem('jwt', response.data.token);
+
+                // Get the item from session storage
+                const token = sessionStorage.getItem('jwt');                
+                console.log('Token:', token);
+                const userid = response.data.ID;
+                switch(response.data.userType) {
+                    case 'Admin':
+                        navigate(`/admin-dashboard/${userid}`);
+                        break;
+                    case 'Pharmacist':
+                        navigate(`/pharmacist-dashboard/${userid}`);
+                        break;
+                    case 'Patient':
+                        navigate(`/patient-dashboard/${userid}`);
+                        break;
+                    default:
+                        console.error('Unknown user type');
+                }
+            } else {
+                setError('Login failed');
+            }
+        } catch (error) {
+            console.error('Login error', error);
+            setError('An error occurred during login. Please try again.');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div>
@@ -95,5 +105,7 @@ function Login() {
         </div>
     );
 }
+
+
 
 export default Login;

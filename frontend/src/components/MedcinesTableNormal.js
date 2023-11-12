@@ -14,7 +14,7 @@ const MedicinesTable = () => {
   useEffect(() => {
     const fetchMedicines = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine');
+        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine', { withCredentials: true });
         setMedicines(response.data);
       } catch (err) {
         setError('Error fetching medicines data');
