@@ -5,7 +5,7 @@ const cookieParser = require('cookie-parser');
 
 
 const {registerPatient, getCart} = require('./Routes/Patient');
-const {registerPharmacist} = require('./Routes/Pharmacist');
+const {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword } = require("./Routes/Adminstrator");
@@ -62,7 +62,9 @@ app.get("/api/patient/Cart",getCart );
 
 app.put("/api/adminstrator/changeMyPassword/:id", changeMyPassword );
 
-
+app.get('/api/adminstrator/unapproved-pharmacists', getUnapprovedPharmacists);
+app.put('/api/adminstrator/approve-pharmacist/:id', approvePharmacist);
+app.put('/api/adminstrator/reject-pharmacist/:id', rejectPharmacist);
 
 
 

@@ -1,6 +1,8 @@
-import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import { AppBar, Typography, Button, Toolbar, Container, Paper, TableContainer, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
-import {Link as RouterLink, useParams} from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router-dom';
+import axios from 'axios';
 
 function AdmenDashboard() {
     const {userid} = useParams();
@@ -9,10 +11,45 @@ function AdmenDashboard() {
     const Patient = `/admin-dashboard/patient`;
     const Pharmacist = `/admin-dashboard/pharmacist`;
     const ChangeMyPassword = `/admin-dashboard/chnageMyPassword/${userid}`;
-
     const Login = `/`;
+    const [pharmacists, setPharmacists] = useState([]);
 
+    useEffect(() => {
+        const fetchUnapprovedPharmacists = async () => {
+          try {
+            const response = await axios.get('http://localhost:8000/api/adminstrator/unapproved-pharmacists');
+            console.log('Unapproved Pharmacists:', response.data);
+            setPharmacists(response.data);
+          } catch (error) {
+            console.error('Error fetching unapproved pharmacists:', error);
+          }
+        };
     
+        fetchUnapprovedPharmacists();
+      }, []);
+    
+      const handleApprove = (id) => {
+        axios
+          .put(`http://localhost:8000/api/adminstrator/approve-pharmacist/${id}`)
+          .then((res) => {
+            setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));
+          })
+          .catch((error) => {
+            console.error('Error approving pharmacist:', error);
+          });
+      };
+    
+      const handleReject = async (id) => {
+        try {
+          await axios.put(`http://localhost:8000/api/adminstrator/reject-pharmacist/${id}`);
+          console.log('Pharmacist rejected successfully');
+          // Remove the rejected pharmacist from the pharmacists array
+          setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));
+        } catch (error) {
+          console.error('Error rejecting pharmacist:', error);
+        }
+      };
+
     return (
         <div>
             <AppBar>
@@ -40,9 +77,44 @@ function AdmenDashboard() {
                     
                 </Toolbar>
             </AppBar>
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                
-            </Container>
+            <Container style={{ textAlign: 'center' }}>
+  <Typography variant="h3" style={{ marginTop: 20 }}>Unapproved Pharmacists</Typography>
+  <TableContainer component={Paper}>
+    <Table>
+            <TableHead>
+        <TableRow>
+            <TableCell>Username</TableCell>
+            <TableCell>Name</TableCell>
+            <TableCell>Email</TableCell>
+            <TableCell>Date of Birth</TableCell>
+            <TableCell>Hourly Rate</TableCell>
+            <TableCell>Affiliation</TableCell>
+            <TableCell>Actions</TableCell>
+        </TableRow>
+        </TableHead>
+            <TableBody>
+        {pharmacists.map((pharmacist) => (
+            <TableRow key={pharmacist._id}>
+            <TableCell>{pharmacist.username}</TableCell>
+            <TableCell>{pharmacist.name}</TableCell>
+            <TableCell>{pharmacist.email}</TableCell>
+            <TableCell>{pharmacist.dateOfBirth}</TableCell>
+            <TableCell>{pharmacist.hourlyRate}</TableCell>
+            <TableCell>{pharmacist.affiliation}</TableCell>
+            <TableCell>
+                <Button variant="contained" color="primary" onClick={() => handleApprove(pharmacist._id)}>
+                Approve
+                </Button>
+                <Button variant="contained" color="secondary" onClick={() => handleReject(pharmacist._id)}>
+                Reject
+                </Button>
+            </TableCell>
+            </TableRow>
+        ))}
+        </TableBody>
+    </Table>
+  </TableContainer>
+</Container>
         </div>
     );
 }
