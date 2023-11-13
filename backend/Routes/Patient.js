@@ -46,4 +46,53 @@ const getCart = async (req,res) =>{
    
 }
 
-module.exports = {registerPatient, getCart};
+/*const removeItemFromCart = async (req, res) => {
+  try {
+    const itemId = req.params.itemId;
+    const cartId = req.params.cartId;
+    const cart = await CartModel.findById(cartId);
+    if (!cart) {
+      return res.status(404).send("Cart not found");
+    }
+    const itemIndex = cart.items.findIndex((item) => item._id == itemId);
+    if (itemIndex === -1) {
+      return res.status(404).send("Item not found in cart");
+    }
+    const item = cart.items[itemIndex];
+    cart.items.splice(itemIndex, 1);
+    await cart.save();
+    res.status(200).send(item);
+  } catch (error) {
+    console.error("Error removing item from cart:", error);
+    res.status(400).send(error);
+  }
+};
+
+
+const decrementItemQuantity = async (req, res) => {
+  try {
+    const itemId = req.params.itemId;
+    const cartId = req.params.cartId;
+    const cart = await CartModel.findById(cartId);
+    if (!cart) {
+      return res.status(404).send("Cart not found");
+    }
+    const itemIndex = cart.items.findIndex((item) => item._id == itemId);
+    if (itemIndex === -1) {
+      return res.status(404).send("Item not found in cart");
+    }
+    const item = cart.items[itemIndex];
+    if (item.quantity === 1) {
+      cart.items.splice(itemIndex, 1);
+    } else {
+      item.quantity -= 1;
+    }
+    await cart.save();
+    res.status(200).send(item);
+  } catch (error) {
+    console.error("Error decrementing item quantity:", error);
+    res.status(400).send(error);
+  }
+};*/
+
+module.exports = {registerPatient, getCart, removeItemFromCart, decrementItemQuantity};

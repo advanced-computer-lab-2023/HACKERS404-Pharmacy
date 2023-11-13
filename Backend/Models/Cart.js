@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const Patient = require('./Patient');
 
 const Schema = mongoose.Schema;
 
@@ -12,6 +13,7 @@ const CartSchema = new Schema({
   Picture: { type: String, required: true },
   Use: { type: String, required: true },
   Amount: {type: Number, required: true},
+  PatientId: {type: PatientId, required: true},
 
 }, {
   timestamps: true,
