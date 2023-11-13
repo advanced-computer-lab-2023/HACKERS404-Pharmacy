@@ -46,7 +46,7 @@ const getCart = async (req,res) =>{
    
 }
 
-/*const removeItemFromCart = async (req, res) => {
+const removeItemFromCart = async (req, res) => {
   try {
     const itemId = req.params.itemId;
     const cartId = req.params.cartId;
@@ -93,6 +93,6 @@ const decrementItemQuantity = async (req, res) => {
     console.error("Error decrementing item quantity:", error);
     res.status(400).send(error);
   }
-};*/
+};
 
 module.exports = {registerPatient, getCart, removeItemFromCart, decrementItemQuantity};
