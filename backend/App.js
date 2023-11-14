@@ -8,7 +8,7 @@ const {registerPatient, getCart} = require('./Routes/Patient');
 const {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword } = require("./Routes/Adminstrator");
+const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword , addMedicine, updateMedicine} = require("./Routes/Adminstrator");
 
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -54,6 +54,8 @@ app.get("/api/adminstrator/Pharmacist",requireAuth, getPharmacist);
 app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
 app.get("/api/adminstrator/Patient",requireAuth, getPatient);
 app.post("/api/adminstrator/createAdmin",requireAuth, createAdmin);
+app.post("/api/adminstrator/addMedicine",requireAuth, addMedicine);
+app.put("/api/administrator/updateMedicine/:id", updateMedicine);
 app.delete("/api/adminstrator/removePharmacist/:id",requireAuth, removePharmacist);
 app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
 app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );

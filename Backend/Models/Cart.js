@@ -13,7 +13,7 @@ const CartSchema = new Schema({
   Picture: { type: String, required: true },
   Use: { type: String, required: true },
   Amount: {type: Number, required: true},
-  PatientId: {type: PatientId, required: true},
+  PatientId: {type: Number, required: true},
 
 }, {
   timestamps: true,
