@@ -36,7 +36,13 @@ const orderSchema = new mongoose.Schema({
   deliveryAddress: {
     type: String,
     required: true
-  }
+  },
+Status: {
+  type: String,
+  enum: ['requested', 'working on it', 'out for delivery', 'delivered'],
+  required: true,
+  default: "requested"
+}
 });
 
 module.exports = mongoose.model('Order', orderSchema);
