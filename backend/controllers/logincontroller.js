@@ -56,7 +56,7 @@ const checkLogin = async (req, res) => {
                   } else if (pharmacist.status === 'rejected') {
                     return res.status(401).json({ message: 'Your application to join the platform has been rejected' });
                   }
-                  user = pharmacist;
+                  id = pharmacist.id;
                 }
               }else if (userType === "Admin") {
                     const admin = await AdminModel.findOne({ userData: user._id });
