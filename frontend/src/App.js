@@ -14,11 +14,13 @@ import {Container } from '@mui/material';
 import MedicinesTable from './components/MedicinesTable';
 import MedicinesTableNormal from './components/MedcinesTableNormal';
 import PharmacistDashboard from './components/PharmacistDashboard';
+import AddMedicine from './components/AddMedicine';
 import PatientDashboard from './components/PatientDashboard';
 import PharmacistTable from './components/Pharmacisttable';
 import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
+import EditMedicine  from './components/editMedicine';
 
 import ResetPassword from './components/ResetPassword';
 import Confirmation from './components/Confirmation';
@@ -44,10 +46,12 @@ function App() {
           <Route path="/" element={<Login />} />
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
+          <Route path="/api/adminstrator/addMedicine" element={sessionStorage.getItem('jwt') ? <AddMedicine/> : <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
+          <Route path="/AdminDashboard/Medicines/edit/:MedicineID" element={<EditMedicine/>} />
           <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicinesTable />: <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/pharmacist"element={sessionStorage.getItem('jwt') ?  <PharmacistTable /> : <Navigate to="/" />}/>

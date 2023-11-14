@@ -6,6 +6,7 @@ const userModel = require('../Models/User.js');
 const { default: mongoose } = require('mongoose');
 const AdminstratorModel = require('../Models/Admin.js');
 const bcrypt = require('bcrypt');
+const Medicine = require('../Models/Medicine.js');
 
 
 const createAdmin = async (req, res) => {
@@ -139,7 +140,41 @@ const getMedicine = async (req, res) => {
          res.status(400).json({error:error.message});
       }
      }
+     const addMedicine = async (req, res) => {
+      try {
+          
+
+          const Medicine = await MedicineModel.create({...req.body})
+          res.status(201).json({ message: 'Medicine added', Medicine });
+      } catch (error) {
+          res.status(400).json({ error: error.message });
+      }
+  };
+  const updateMedicine = async (req, res) => {
+   try {
+      console.log("entered");
+      debugger;
+       const { id } = req.params;
+       const { Name, Price, Description, Details, Stock, Sales, Picture, Use } = req.body;
+       console.log(req.body);
+       const medicine = await Medicine.findByIdAndUpdate(id, {
+           Name,
+           Price,
+           Description,
+           Details,
+           Stock,
+           Sales,
+           Picture,
+           Use,
+       }, { new: true });
+       res.status(200).json({ message: 'Medicine updated successfully', medicine });
+   } catch (error) {
+      console.log(error.message);
+
+       res.status(400).json({ error: error.message });
+   }
+};
 
 
-module.exports = {changeMyPassword, getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient};
+module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword, addMedicine, updateMedicine};
 
