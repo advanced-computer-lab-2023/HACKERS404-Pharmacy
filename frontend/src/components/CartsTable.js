@@ -24,6 +24,59 @@ const Cartstable = () => {
     fetchCart();
   }, []);
 
+
+  const incrementCartAmount = async (id) => {
+    const updatedCart = Cart.map((item) => {
+      if (item._id === id) {
+        const updatedItem = {
+          ...item,
+          amount: item.amount + 1,
+        };
+        axios.put(`http://localhost:8000/api/patient/Cart/${id}`, updatedItem, { withCredentials: true })
+          .then(response => {
+            console.log(response.data);
+          })
+          .catch(error => {
+            console.error(error);
+          });
+        return updatedItem;
+      }
+      return item;
+    });
+    setCart(updatedCart);
+  }
+
+
+  const decrementCartAmount = async (id) => {
+    const updatedCart = Cart.map((item) => {
+      if (item._id === id) {
+        const updatedItem = {
+          ...item,
+          amount: item.amount - 1,
+        };
+        axios.put(`http://localhost:8000/api/patient/Cart/${id}`, updatedItem, { withCredentials: true })
+          .then(response => {
+            console.log(response.data);
+          })
+          .catch(error => {
+            console.error(error);
+          });
+        return updatedItem;
+      }
+      return item;
+    });
+    setCart(updatedCart);
+  }
+
+  const removeFromCart = async (id) => {
+    try {
+      await axios.delete(`http://localhost:8000/api/patient/Cart/${id}`, { withCredentials: true });
+      setCart(Cart.filter(item => item._id !== id));
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
   return (
     <div>
       <h1>Carts Information</h1>
@@ -56,6 +109,23 @@ const Cartstable = () => {
               </td>
               <td>{Cart.use}</td>
               <td>{Cart.amount}</td>
+              <td>
+                <Button color="inherit" style={{ marginLeft: 10 }} onClick={incrementCartAmount}>
+                +
+               </Button>
+              </td>
+
+              <td>
+                <Button color="inherit" style={{ marginLeft: 10 }} onClick={decrementCartAmount}>
+                -
+               </Button>
+              </td>
+
+              <td>
+                <Button color="inherit" style={{ marginLeft: 10 }} onClick={removeFromCart} >
+                Remove
+               </Button>
+              </td>
 
               
             </tr>
