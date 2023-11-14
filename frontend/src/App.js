@@ -1,16 +1,15 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
 import Administrator from './Administrator';
-import { Outlet, Navigate } from 'react-router-dom';
-import Cookies from 'js-cookie';
+import {  Navigate } from 'react-router-dom';
 
 
 
-import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+import {Container } from '@mui/material';
+
 
 import MedicinesTable from './components/MedicinesTable';
 import MedicinesTableNormal from './components/MedcinesTableNormal';
@@ -63,8 +62,6 @@ function App() {
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
-          <Route path="/checkout" element={<CheckoutOrder />} />
-
         </Routes>
       </Container>
     </Router>

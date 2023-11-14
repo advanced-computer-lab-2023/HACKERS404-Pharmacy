@@ -20,7 +20,18 @@ const PharmacistSchema = new Schema({
     type: String,
     enum: ['pending', 'approved', 'rejected'],
     default: 'pending',
-  }
+  },idDocument: {
+    type: String,  
+    required: true,
+ },
+ medicalLicense: {
+    type: String,
+    required: true,
+ },
+ medicalDegree: {
+    type: String,
+    required: true,
+ }
 }, {
   timestamps: true,
 });

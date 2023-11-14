@@ -2,7 +2,7 @@ const AdminModel = require('../Models/Admin');
 const PharmacistModel = require('../Models/Pharmacist');
 const PatientModel = require('../Models/Patient');
 const UserModel = require('../Models/User');
-const bcrypt = require('bcrypt')
+const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 // create json web token

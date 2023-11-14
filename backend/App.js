@@ -2,10 +2,12 @@
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const multer = require('multer');
+const path = require('path');
 
 
 const {registerPatient, getCart} = require('./Routes/Patient');
-const {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
+const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword } = require("./Routes/Adminstrator");
@@ -20,6 +22,7 @@ app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
 
 const uri = process.env.MONGO_URI;
+
 
 
 mongoose.connect(uri, {
@@ -40,12 +43,15 @@ app.get('/api', (req, res) => {
 
 app.use(cookieParser());
 
+const pharmacistRoute = require('./Routes/PharmacistRoutes');
+app.use('/api/pharmacist', pharmacistRoute);
+
+
 app.post("/api/login", checkLogin);
 app.get("/api/logout", logout);
 
 
 app.post("/api/register-patient", registerPatient);
-app.post("/api/register-pharmacist", registerPharmacist);
 
 
 

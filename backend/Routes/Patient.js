@@ -2,10 +2,8 @@ const PatientModel = require('../Models/Patient');
 const UserModel = require("../Models/User");
 const OrderModel = require("../Models/Order");
 const CartModel = require("../Models/Cart");
-
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
-const CartModel = require('../Models/Cart');
 
 
 const registerPatient = async (req, res) => {

@@ -16,7 +16,7 @@ const orderSchema = new mongoose.Schema({
     required: true
   },
   cart: {
-    type: [Cart],
+    type: Object,
     required: true,
     default: 
     async function fillCart(patientId) {

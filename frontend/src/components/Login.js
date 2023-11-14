@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
@@ -10,11 +10,12 @@ function Login() {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
+    
+    
     const navigate = useNavigate(); 
 
-
     
-
+   
     const handleLogin = async (event) => {
         event.preventDefault(); 
     
@@ -32,7 +33,6 @@ function Login() {
                 if (response.data.message === 'Login successful') {
                 // Set an item in session storage
                 sessionStorage.setItem('jwt', response.data.token);
-
                 // Get the item from session storage
                 const token = sessionStorage.getItem('jwt');                
                 console.log('Token:', token);
@@ -46,7 +46,6 @@ function Login() {
                         break;
                     case 'Patient':
                         navigate(`/patient-dashboard/${userid}`);
-
                         break;
                     default:
                         console.error('Unknown user type');
@@ -62,9 +61,6 @@ function Login() {
         }
     };
 
-
-  
-
     return (
         <div>
             <AppBar>
@@ -74,7 +70,6 @@ function Login() {
                     </Typography>
                     <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to="/register-pharmacist">
                         Register Pharmacist
-                     
                     </Button>
                     <Button color="inherit" startIcon={<LocalPharmacy />} component={RouterLink} to="/register-patient">
                         Register Patient 
@@ -116,7 +111,5 @@ function Login() {
         </div>
     );
 }
-
-
 
 export default Login;
