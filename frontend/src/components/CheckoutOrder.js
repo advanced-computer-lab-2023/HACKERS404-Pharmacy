@@ -31,29 +31,24 @@ const CheckoutOrder = () => {
       <table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Description</th>
-            <th>Stock</th>
-            <th>Sales</th>
-            <th>Picture</th>
-            <th>Use</th>
-            <th>Amount</th>
+            <th>Order Number</th>
+            <th>Date & Time</th>
+            <th>Cart</th>
+            <th>Total price</th>
+            <th>Delivery Address</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
-          {Cart.map((Cart) => (
-            <tr key={Cart._id}>
-              <td>{Cart.name}</td>
-              <td>{Cart.price}</td>
-              <td>{Cart.description}</td>
-              <td>{Cart.stock}</td>
-              <td>{Cart.sales}</td>
-              <td>
-                <img src = {image} alt="Picture of paracetamol 500mg tablet" width="100" height="100" />
-              </td>
-              <td>{Cart.use}</td>
-              <td>{Cart.amount}</td>
+          {Order.map((Cart) => (
+            <tr key={Order._id}>
+              <td>{Order.orderNumber}</td>
+              <td>{Order.dateTime}</td>
+              <td>{Order.cart}</td>
+              <td>{Order.totalPrice}</td>
+              <td>{Order.deliveryAddress}</td>
+              <td>{Order.status}</td>
+              
             </tr>
           ))}
         </tbody>

@@ -8,6 +8,7 @@ function PatientDashboard() {
     const {userid} = useParams();
     const Medicine = `/patient-dashboard/medicine`;
     const Cart = `/patient-dashboard/cart`;
+    const CheckoutOrder = `/patient-dashboard/${userid}/checkoutOrder`;
     const ChangeMyPassword = `/patient-dashboard/${userid}/chnageMyPassword`;
     const navigate = useNavigate(); 
 
@@ -36,6 +37,9 @@ function PatientDashboard() {
                     </Button>
                     <Button color="inherit"   style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={Cart}>
                         Cart
+                    </Button>
+                    <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={CheckoutOrder}>
+                        View Order Status
                     </Button>
                     <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
                         Change Password
