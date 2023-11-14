@@ -25,6 +25,8 @@ import ResetPassword from './components/ResetPassword';
 import Confirmation from './components/Confirmation';
 import ForgotPassword from './components/ForgotPassword';
 
+import CheckoutOrder from './components/CheckoutOrder';
+
 
 import  ChangeMyPassword  from './components/ChnageMyPassword';
 import Cart from './components/CartsTable';
@@ -61,6 +63,7 @@ function App() {
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
+          <Route path="/checkout" element={<CheckoutOrder />} />
 
         </Routes>
       </Container>

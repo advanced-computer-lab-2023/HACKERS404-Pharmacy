@@ -59,6 +59,9 @@ const Cartstable = () => {
           ))}
         </tbody>
       </table>
+      <Button color="inherit" style={{ marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to="/checkout">
+        Checkout Order
+      </Button>
     </div>
   );
 };
