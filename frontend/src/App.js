@@ -46,6 +46,7 @@ function App() {
           <Route path="/" element={<Login />} />
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
+          <Route path="/api/adminstrator/addMedicine" element={sessionStorage.getItem('jwt') ? <AddMedicine/> : <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
