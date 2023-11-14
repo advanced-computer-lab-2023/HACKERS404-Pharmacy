@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import {Link as RouterLink} from 'react-router-dom';
-import { makeStyles } from '@material-ui/core/styles';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 
 
 const CheckoutOrder = () => {

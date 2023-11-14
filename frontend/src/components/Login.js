@@ -36,7 +36,8 @@ function Login() {
                 // Get the item from session storage
                 const token = sessionStorage.getItem('jwt');                
                 console.log('Token:', token);
-                const userid = response.data.ID;
+                const Id = response.data.ID;
+                const userid = response.data.userId;                
                 switch(response.data.userType) {
                     case 'Admin':
                         navigate(`/admin-dashboard/${userid}`);
@@ -45,7 +46,7 @@ function Login() {
                         navigate(`/pharmacist-dashboard/${userid}`);
                         break;
                     case 'Patient':
-                        navigate(`/patient-dashboard/${userid}`);
+                        navigate(`/patient-dashboard/${userid}/${Id}`);
                         break;
                     default:
                         console.error('Unknown user type');

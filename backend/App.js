@@ -6,7 +6,7 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient, getCart, createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses} = require('./Routes/Patient');
+const {registerPatient, getCart, createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses, getOrder,addDeliveryAddress} = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -64,7 +64,7 @@ app.delete("/api/adminstrator/removePharmacist/:id",requireAuth, removePharmacis
 app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
 app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
 
-app.get("/api/patient/Cart",requireAuth, getCart );
+app.get("/api/patient/Cart/:patientid",requireAuth, getCart );
 
 app.get('/api/adminstrator/unapproved-pharmacists',requireAuth, getUnapprovedPharmacists);
 app.put('/api/adminstrator/approve-pharmacist/:id',requireAuth, approvePharmacist);
@@ -72,10 +72,12 @@ app.put('/api/adminstrator/reject-pharmacist/:id',requireAuth, rejectPharmacist)
 
 app.put("/api/adminstrator/changeMyPassword/:userid",requireAuth, changeMyPassword );
 
-app.post("api/patient/Order", requireAuth, createOrder);
-app.post("api/patient", requireAuth,  incrementCartAmount, decrementCartAmount);
-app.delete("api/patient", requireAuth, removeItemFromCart);
-app.get("api/patient/Order", requireAuth, getOrder);
+app.post("/api/patient/Order", requireAuth, createOrder);
+app.put("/api/patient/increment/cart/:cartid",  incrementCartAmount);
+app.put("/api/patient/decrement/cart/:cartid", decrementCartAmount);
+
+app.delete("/api/patient/remove/cart/:cartid", requireAuth, removeItemFromCart);
+app.get("/api/patient/Order", requireAuth, getOrder);
 
 app.get("/api/patient",requireAuth, getDeliveryAddresses);
 app.post("/api/patient",requireAuth, addDeliveryAddress);

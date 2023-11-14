@@ -24,8 +24,6 @@ import ResetPassword from './components/ResetPassword';
 import Confirmation from './components/Confirmation';
 import ForgotPassword from './components/ForgotPassword';
 
-import CheckoutOrder from './components/CheckoutOrder';
-
 
 import  ChangeMyPassword  from './components/ChnageMyPassword';
 import Cart from './components/CartsTable';
@@ -47,7 +45,7 @@ function App() {
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
           <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
-          <Route path="/patient-dashboard/:userid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicinesTable />: <Navigate to="/" />} />
@@ -57,8 +55,8 @@ function App() {
           <Route path="/admin-dashboard/admin"element={sessionStorage.getItem('jwt') ? <Administrator /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />}/>
           <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
-          <Route path="/patient-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
-          <Route path="/patient-dashboard/cart"element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/cart"  element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
