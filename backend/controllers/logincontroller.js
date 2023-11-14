@@ -51,9 +51,14 @@ const checkLogin = async (req, res) => {
             } else if (userType === "Pharmacist") {
                 const pharmacist = await PharmacistModel.findOne({ userData: user._id });
                 if (pharmacist) {
-                    id = pharmacist._id;
+                  if (pharmacist.status === 'pending') {
+                    return res.status(401).json({ message: 'Your application to join the platform is pending' });
+                  } else if (pharmacist.status === 'rejected') {
+                    return res.status(401).json({ message: 'Your application to join the platform has been rejected' });
+                  }
+                  user = pharmacist;
                 }
-            }else if (userType === "Admin") {
+              }else if (userType === "Admin") {
                     const admin = await AdminModel.findOne({ userData: user._id });
                     if (admin) {
                         id = admin._id;
