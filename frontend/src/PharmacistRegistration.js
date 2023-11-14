@@ -3,7 +3,7 @@
     import { Button, TextField, Typography, Grid } from '@mui/material';
 
     function PharmacistRegistration() {
-    const [formData, setFormData] = useState({
+      const [formData, setFormData] = useState({
         username: '',
         name: '',
         email: '',
@@ -12,28 +12,38 @@
         hourlyRate: '',
         affiliation: '',
         educationalBackground: '',
-    });
-
-    const handleChange = (event) => {
-        const { name, value } = event.target;
-        setFormData({
-          ...formData,
-          [name]: value,
-        });
-      };
+       
+      });
     
-      const handleSubmit = async (event) => {
-        event.preventDefault();
-        try {
-          // Replace the URL with your API endpoint
-          const response = await axios.post('http://localhost:8000/api/register-pharmacist', formData);
-          console.log('Data saved:', response.data);
-          // Handle success (e.g., display a success message, redirect user, etc.)
-        } catch (error) {
-          console.error('Error saving data:', error);
-          // Handle error (e.g., display an error message, etc.)
+      const handleChange = (event) => {
+        const { name, type, value, files } = event.target;
+        if (type === 'file') {
+            setFormData(prevState => ({ ...prevState, [name]: files[0] }));
+        } else {
+            setFormData(prevState => ({ ...prevState, [name]: value }));
         }
-      };
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        
+        const data = new FormData();
+        for (const key in formData) {
+            if (formData[key] instanceof File || typeof formData[key] === 'string') {
+                data.append(key, formData[key]);
+            }
+        }
+        for (let [key, value] of data.entries()) {
+            console.log(key, value);
+        }
+        try {
+            console.log(data);
+            const response = await axios.post('http://localhost:8000/api/pharmacist/register', data);
+            console.log('Data saved:', response.data);
+        } catch (error) {
+            console.error('Error saving data:', error.response ? error.response.data : error.message);
+        }
+    };
 
     return (
         <form onSubmit={handleSubmit}>
@@ -62,6 +72,15 @@
             </Grid>
             <Grid item>
             <TextField label="Educational Background" name="educationalBackground" required onChange={handleChange} fullWidth />
+            </Grid>
+            <Grid item>
+            <TextField type="file" label="ID Document" name="idDocument" required onChange={handleChange} fullWidth />
+            </Grid>
+            <Grid item>
+            <TextField type="file" label="Medical License" name="medicalLicense" required onChange={handleChange} fullWidth />  
+            </Grid>
+            <Grid item>
+            <TextField type="file" label="Medical Degree" name="medicalDegree" required onChange={handleChange} fullWidth />
             </Grid>
             <Grid item>
             <Button type="submit" variant="contained" color="primary">Submit Request</Button>

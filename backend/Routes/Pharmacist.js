@@ -45,15 +45,31 @@ const rejectPharmacist = async (req, res) => {
 
 const registerPharmacist = async (req, res) => {
   try {
+    // Check if username and password are provided in the request body
+    if (!req.body.username || !req.body.password) {
+      return res.status(400).json({ error: 'Username and password are required' });
+    }
 
+    // Generate a salt for password hashing
     const salt = await bcrypt.genSalt();
+
+    // Hash the password using the generated salt
     const hashedPassword = await bcrypt.hash(req.body.password, salt);
 
+    // Check if the username already exists
+    const existingEntity = await PharmacistModel.findOne({ username: req.body.username });
+    if (existingEntity) {
+      return res.status(409).json({ error: 'Username already exists' });
+    }
+
+    // Create a new user with the hashed password and pharmacist details
     const newUser = await UserModel.create({
       username: req.body.username,
       password: hashedPassword,
       userType: "Pharmacist"
     });
+
+    // Create a new pharmacist with user data and additional pharmacist details
     const newPharmacist = await PharmacistModel.create({
       userData: newUser._id,
       username: req.body.username,
@@ -63,16 +79,22 @@ const registerPharmacist = async (req, res) => {
       dateOfBirth: req.body.dateOfBirth,
       hourlyRate: req.body.hourlyRate,
       affiliation: req.body.affiliation,
-      educationalBackground: req.body.educationalBackground
+      educationalBackground: req.body.educationalBackground,
+      idDocument: req.files.idDocument[0].path,
+      medicalLicense: req.files.medicalLicense[0].path,
+      medicalDegree: req.files.medicalDegree[0].path
     });
-    // const Pharmacist = new PharmacistModel(req.body);
-    // await Pharmacist.save();
+
     console.log(newPharmacist);
+    
+    // Send the newly created pharmacist as a response
     res.status(201).send(newPharmacist);
   } catch (error) {
     console.error("Error saving pharmacist:", error);
     res.status(400).send(error);
   }
 };
+
+
 
 module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist};

@@ -8,57 +8,41 @@ const AdminstratorModel = require('../Models/Admin.js');
 const bcrypt = require('bcrypt');
 const Medicine = require('../Models/Medicine.js');
 
+
 const createAdmin = async (req, res) => {
-   const { username, email, password } = req.body;
-
    try {
-       // Generate a salt and hash the password
-       const salt = await bcrypt.genSalt();
-       const hashedPassword = await bcrypt.hash(password, salt);
 
-       // Create a new user with the hashed password
-       const newUser = await userModel.create({ 
-           username, 
-           password: hashedPassword, 
-           userType: "Admin" 
-       });
-
-       // Create a new administrator record with the user's data
-       const admin = await AdministratorModel.create({ 
-           userData: newUser._id, 
-           username, 
-           email
-           // No need to store the password again in the AdminstratorModel
-       });
-
-       console.log(admin);
-       res.status(200).json(admin);
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(req.body.password, salt);
+      // Create a new adminstrator with the provided username and password
+      const newUser = await userModel.create({ username: req.body.username, password: hashedPassword,  userType: "Admin"});
+      const admin = await AdminstratorModel.create({   userData: newUser._id,    username: req.body.username, password: hashedPassword });
+      console.log(admin);
+      res.status(200).json(admin);
    } catch (error) {
-       res.status(400).json({ error: error.message });
+      res.status(400).json({ error: error.message });
    }
-};
+}
 
 const changeMyPassword = async (req, res) => {
    try {
-     const { userid } = req.params;
+     const userId = req.params.userid;
      const { oldPassword, newPassword } = req.body;
  
-     const user = await userModel.findById(userid);
-     
+     const user = await userModel.findById(userId);
      const isMatch = await bcrypt.compare(oldPassword, user.password);
  
-   if (!isMatch) {
-      return res.status(200).json({ message: 'Old password does not match' });
-    }
+     if (!isMatch) {
+       return res.status(200).json({ message: 'Old password does not match' });
+     }
  
-   const isStrongPassword = checkPasswordStrength(newPassword);
-    if (!isStrongPassword) {
-      return res.status(200).json({ message: 'New password is not strong enough' });
-    }
+     const isStrongPassword = checkPasswordStrength(newPassword);
+     if (!isStrongPassword) {
+       return res.status(200).json({ message: 'New password is not strong enough' });
+     }
  
      const salt = await bcrypt.genSalt();
      const hashedPassword = await bcrypt.hash(newPassword, salt);
-
      switch(user.userType){
       case "Admin":
          const admin = await AdminstratorModel.findOne({ username: user.username });
@@ -84,7 +68,6 @@ const changeMyPassword = async (req, res) => {
      res.status(500).json({ error: error.message });
    }
  };
-
 function checkPasswordStrength(password) {
    const hasUppercase = /[A-Z]/.test(password);
    const hasLowercase = /[a-z]/.test(password);
@@ -95,13 +78,9 @@ function checkPasswordStrength(password) {
    return hasUppercase && hasLowercase && hasNumber && hasSpecialChar && hasValidLength;
  }
 
-
-
-
-
 const removePharmacist = async (req, res) => {
    try {
-      const pharmacistId = req.params.id; 
+      const pharmacistId = req.params.id; // Extract the pharmacist ID from the request parameters
       const deletedPharmacist = await PharmacistModel.findByIdAndDelete(pharmacistId);
 
       if (!deletedPharmacist) {
@@ -198,3 +177,4 @@ const getMedicine = async (req, res) => {
 
 
 module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword, addMedicine, updateMedicine};
+

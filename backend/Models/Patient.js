@@ -18,6 +18,8 @@ const PatientSchema = new Schema({
   emergencyContactName: { type: String, required: false },
   emergencyContactNumber: { type: String, required: false },
   emergencyContactRelation: { type: String, required: false },
+  deliveryAddresses: { type: [String], required: false },
+  Wallet: { type: Number, required: false },
 }, {
   timestamps: true,
 });

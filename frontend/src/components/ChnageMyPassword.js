@@ -33,7 +33,7 @@ function ChangeMyPassword() {
       if (response.data.message === 'Password changed successfully') {
         setSuccess(true);
         setError(null);
-      } else if(response.data.message === 'Old password does not match') {
+      } else if(response.data.message === "Old password does not match") {
         setSuccess(false);
         setError( 'Old password does not match');
       }else{

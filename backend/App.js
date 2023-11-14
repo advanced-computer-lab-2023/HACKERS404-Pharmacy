@@ -2,10 +2,12 @@
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const multer = require('multer');
+const path = require('path');
 
 
-const {registerPatient, getCart} = require('./Routes/Patient');
-const {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
+const {registerPatient, getCart, createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses, getOrder,addDeliveryAddress} = require('./Routes/Patient');
+const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword , addMedicine, updateMedicine} = require("./Routes/Adminstrator");
@@ -20,6 +22,7 @@ app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
 
 const uri = process.env.MONGO_URI;
+
 
 
 mongoose.connect(uri, {
@@ -40,12 +43,15 @@ app.get('/api', (req, res) => {
 
 app.use(cookieParser());
 
+const pharmacistRoute = require('./Routes/PharmacistRoutes');
+app.use('/api/pharmacist', pharmacistRoute);
+
+
 app.post("/api/login", checkLogin);
 app.get("/api/logout", logout);
 
 
 app.post("/api/register-patient", registerPatient);
-app.post("/api/register-pharmacist", registerPharmacist);
 
 
 
@@ -60,7 +66,7 @@ app.delete("/api/adminstrator/removePharmacist/:id",requireAuth, removePharmacis
 app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
 app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
 
-app.get("/api/patient/Cart",requireAuth, getCart );
+app.get("/api/patient/Cart/:patientid",requireAuth, getCart );
 
 app.get('/api/adminstrator/unapproved-pharmacists',requireAuth, getUnapprovedPharmacists);
 app.put('/api/adminstrator/approve-pharmacist/:id',requireAuth, approvePharmacist);
@@ -68,7 +74,15 @@ app.put('/api/adminstrator/reject-pharmacist/:id',requireAuth, rejectPharmacist)
 
 app.put("/api/adminstrator/changeMyPassword/:userid",requireAuth, changeMyPassword );
 
+app.post("/api/patient/Order", requireAuth, createOrder);
+app.put("/api/patient/increment/cart/:cartid",  incrementCartAmount);
+app.put("/api/patient/decrement/cart/:cartid", decrementCartAmount);
 
+app.delete("/api/patient/remove/cart/:cartid", requireAuth, removeItemFromCart);
+app.get("/api/patient/Order", requireAuth, getOrder);
+
+app.get("/api/patient",requireAuth, getDeliveryAddresses);
+app.post("/api/patient",requireAuth, addDeliveryAddress);
 
 
 

@@ -2,7 +2,7 @@ const AdminModel = require('../Models/Admin');
 const PharmacistModel = require('../Models/Pharmacist');
 const PatientModel = require('../Models/Patient');
 const UserModel = require('../Models/User');
-const bcrypt = require('bcrypt')
+const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
 // create json web token
@@ -42,9 +42,9 @@ const checkLogin = async (req, res) => {
             maxAge: maxAge * 1000 // this sets the cookie to expire after 1 hour
         });
 
-
+        var id;
         if (user) {
-            var id;
+           
             if (userType === "Patient") {
                 const patient = await PatientModel.findOne({ userData: user._id });
                 id = patient._id;
@@ -63,7 +63,7 @@ const checkLogin = async (req, res) => {
         
 
         console.log(user, token);
-        res.status(200).json({ message: 'Login successful', userType: user.userType, ID: user._id, token: token });
+        res.status(200).json({ message: 'Login successful', userType: user.userType, ID:id, userId: user._id, token: token });
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Server error' });
