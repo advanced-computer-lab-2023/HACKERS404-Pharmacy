@@ -77,6 +77,18 @@ const Cartstable = () => {
     }
   }
 
+  const getDeliveryaddresses = async () => {
+    try {
+      const response = await axios.get('http://localhost:8000/api/patient/deliveryaddresses', { withCredentials: true });
+      return response.data;
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+
+
+
   return (
     <div>
       <h1>Carts Information</h1>
@@ -132,10 +144,15 @@ const Cartstable = () => {
           ))}
         </tbody>
       </table>
-      <Button color="inherit" style={{ marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to="/checkout">
-        Checkout Order
-      </Button>
+
+      <div> 
+
+
+        
+      </div>
     </div>
+
+    
   );
 };
 
