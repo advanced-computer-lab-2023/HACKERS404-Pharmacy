@@ -1,15 +1,16 @@
 import React from 'react';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'react-router-dom';
 
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
 import Administrator from './Administrator';
-import {  Navigate } from 'react-router-dom';
+import { Outlet, Navigate } from 'react-router-dom';
+import Cookies from 'js-cookie';
 
 
 
-import {Container } from '@mui/material';
-
+import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
+import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 
 import MedicinesTable from './components/MedicinesTable';
 import MedicinesTableNormal from './components/MedcinesTableNormal';
@@ -19,10 +20,14 @@ import PharmacistTable from './components/Pharmacisttable';
 import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
+import ViewAddress from './components/ViewAddress';
+
 
 import ResetPassword from './components/ResetPassword';
 import Confirmation from './components/Confirmation';
 import ForgotPassword from './components/ForgotPassword';
+
+import AddAddress from './components/AddAddress'; 
 
 
 import  ChangeMyPassword  from './components/ChnageMyPassword';
@@ -50,7 +55,7 @@ function App() {
           <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
-          <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicinesTable />: <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/pharmacist"element={sessionStorage.getItem('jwt') ?  <PharmacistTable /> : <Navigate to="/" />}/>
@@ -66,6 +71,8 @@ function App() {
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
+          <Route path="/:userid/AddAddress" element={<AddAddress />} />
+          <Route path="/patient-dashboard/:userid/ViewAddress" element={sessionStorage.getItem('jwt') ? <ViewAddress /> : <Navigate to="/" />} />
         </Routes>
       </Container>
     </Router>

@@ -278,22 +278,5 @@ const payOrder = async (req, res) => {
 };
 
 
-const addDeliveryAddress = async (req, res) => {
-  try {
-    const patientId = req.params.patientId;
-    const patient = await PatientModel.findById(patientId);
-    if (!patient) {
-      return res.status(404).send("Patient not found");
-    }
-    const newAddress = req.body.address;
-    patient.deliveryAddresses.push(newAddress);
-    await patient.save();
-    res.status(200).send(patient.deliveryAddresses);
-  } catch (error) {
-    console.error("Error adding delivery address:", error);
-    res.status(400).send(error);
-  }
-};
 
-
-module.exports = {createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,  getDeliveryAddresses, createOrder, payOrder, addDeliveryAddress};
+module.exports = {createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,createOrder, payOrder,};

@@ -1,16 +1,20 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, Accessibility } from '@mui/icons-material';
-import {Link as RouterLink, useParams} from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
+
+
 import axios from 'axios';
 
 function PatientDashboard() {
     const {userid, patientid} = useParams();
     const Medicine = `/patient-dashboard/medicine`;
+
     const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
     const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
     const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
     
+    const ViewAddress = `/patient-dashboard/${userid}/ViewAddress`;     
+
     const navigate = useNavigate(); 
 
     const Login = `/`;
@@ -20,7 +24,6 @@ function PatientDashboard() {
 
         await axios.get('http://localhost:8000/api/logout');
         
-        // Clear the token from sessionStorage
         sessionStorage.removeItem('jwt');
         navigate('/');
 
@@ -45,6 +48,11 @@ function PatientDashboard() {
                     <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
                         Change Password
                     </Button>
+                    <Button 
+                     color="inherit"   style={{ marginLeft: 10 }} startIcon={<AddCircleOutline />}  component={RouterLink} to={ViewAddress}>
+                        View Address
+                     </Button>
+
                 </Toolbar>
             </AppBar>
             <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>

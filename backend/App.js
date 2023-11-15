@@ -1,4 +1,5 @@
 
+
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
@@ -54,8 +55,6 @@ app.get("/api/logout", logout);
 app.post("/api/register-patient", registerPatient);
 
 
-
-
 app.get("/api/adminstrator/Pharmacist", getPharmacist);
 app.delete("/api/adminstrator/removePatient/:id", removePatient);
 app.get("/api/adminstrator/Patient", getPatient);
@@ -86,22 +85,13 @@ app.delete("/api/patient/order/remove/:id", removeOrder);
 app.post("/api/patient/order/add", createOrder);
 app.post("/api/patient/cart/add", createCart);
 
-
-
-
-
-
-
-
-
-
+const addressRoutes = require('./Routes/Address');
+app.use('/api/address', addressRoutes);
 
 
 
 const otpRoutes = require('./Routes/request-otp');
 const resetRoutes = require('./Routes/reset-password'); 
-
-
 app.use('/request-otp', otpRoutes);
 app.use('/verify-otp', resetRoutes); 
 app.use('/reset-password', resetRoutes); 
