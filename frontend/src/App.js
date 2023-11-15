@@ -30,7 +30,8 @@ import Cart from './components/CartsTable';
 
 import './Table.css';
 import EditMedicine from './components/editMedicine';
-import AddMedicine from './components/AddMedicine'
+import AddMedicine from './components/AddMedicine';
+import OrderTable from './components/OrderTable';
 
 
 
@@ -61,6 +62,7 @@ function App() {
           <Route path="/patient-dashboard/:userid/:patientid/cart"  element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine/edit/:medicineid" element={sessionStorage.getItem('jwt') ? <EditMedicine /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine/add" element={sessionStorage.getItem('jwt') ? <AddMedicine /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/order" element={sessionStorage.getItem('jwt') ? <OrderTable /> : <Navigate to="/" />} />
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />

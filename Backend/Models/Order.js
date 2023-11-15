@@ -1,48 +1,40 @@
 const mongoose = require('mongoose');
-const Cart = require('./Cart');
-
 const orderSchema = new mongoose.Schema({
-  Patient:{
-    type: mongoose.Types.ObjectId,
-    required: true,
-    ref: "Patient"
-  },
   orderNumber: {
     type: Number,
-    required: true
-  },
-  dateTime: {
-    type: Date,
-    required: true
-  },
-  cart: {
-    type: Object,
     required: true,
-    default: 
-    async function fillCart(patientId) {
-      const carts = await Cart.find({ patient: patientId });
-      return carts;
-    }
   },
-  totalPrice: {
+  name: { type: String, required: true },
+      cartid: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Cart', // Reference to the Product model
+        required: true,
+      },
+      amount: {
+        type: Number,
+        required: true,
+      },
+      price: {
+        type: Number,
+        required: true,
+      },
+  patientid: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Patient', // Reference to the Customer model
+    required: true,
+  },
+  status: {
+    type: String,
+    enum: ['Pending', 'Processing', 'Shipped', 'Delivered'],
+    default: 'Pending',
+  },
+  totalAmount: {
     type: Number,
     required: true,
-    default: function() {
-      return this.cart.reduce((total, cartItem) => {
-        return total + cartItem.amount * cartItem.price;
-      }, 0);
-    }
-  },
-  deliveryAddress: {
-    type: String,
-    required: true
-  },
-Status: {
-  type: String,
-  enum: ['requested', 'working on it', 'out for delivery', 'delivered'],
-  required: true,
-  default: "requested"
-}
+  }
+  
 });
 
-module.exports = mongoose.model('Order', orderSchema);
+const Order = mongoose.model('Order', orderSchema,'Order');
+
+module.exports = Order;

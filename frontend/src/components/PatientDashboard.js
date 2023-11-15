@@ -6,10 +6,11 @@ import axios from 'axios';
 
 function PatientDashboard() {
     const {userid, patientid} = useParams();
-    const Medicine = `/patient-dashboard/${patientid}/medicine`;
+    const Medicine = `/patient-dashboard/medicine`;
     const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
-    const CheckoutOrder = `/patient-dashboard/${userid}/${patientid}/checkoutOrder`;
+    const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
     const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
+    
     const navigate = useNavigate(); 
 
     const Login = `/`;
@@ -38,7 +39,7 @@ function PatientDashboard() {
                     <Button color="inherit"   style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={Cart}>
                         Cart
                     </Button>
-                    <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={CheckoutOrder}>
+                    <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={OrderTable}>
                         View Order Status
                     </Button>
                     <Button color="inherit" style={{  marginLeft: 10 }} startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>

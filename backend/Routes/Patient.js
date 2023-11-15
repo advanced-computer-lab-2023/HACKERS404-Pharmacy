@@ -4,6 +4,7 @@ const OrderModel = require("../Models/Order");
 const CartModel = require("../Models/Cart");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
+const Order = require('../Models/Order');
 
 
 const registerPatient = async (req, res) => {
@@ -67,6 +68,7 @@ const removeItemFromCart = async (req, res) => {
 
 
 
+
 const incrementCartAmount = async (req, res) => {
   try {
     const cartId = req.params.id;
@@ -114,44 +116,122 @@ const getDeliveryAddresses = async (req, res) => {
   }
 };
 
+
+
+
+
+const getOrdersByPatientId = async (req, res) => {
+  try {
+    const patientid = req.params.id;
+    const orders = await Order.find({ patientid: patientid });
+    res.status(200).send(orders);
+  } catch (error) {
+    console.error('Error getting orders by patient ID:', error.message);
+    throw error;
+  }
+};
+const removeOrder = async (req, res) => {
+  try {
+    const orderId = req.params.id;
+
+    // Find and remove the order by ID
+    const removedOrder = await Order.findByIdAndDelete(orderId);
+
+    if (removedOrder) {
+      return res.status(200).json({ message: 'Order removed successfully' });
+    } else {
+      // If the order with the given ID is not found, return a 404 status
+      return res.status(404).json({ error: 'Order not found' });
+    }
+  } catch (error) {
+    console.error(error);
+
+    // Handle different types of errors and return appropriate responses
+    if (error.name === 'CastError') {
+      // Handle invalid ObjectId in the request
+      return res.status(400).json({ error: 'Invalid Order ID' });
+    }
+
+    // For other errors, return a generic 500 status
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
 const createOrder = async (req, res) => {
   try {
-    const { totalPrice, status } = req.body;
-    const patientId = req.params.patientId;
-    const patient = await PatientModel.findById(patientId);
-    if (!patient) {
-      return res.status(404).send("Patient not found");
+    const { orderNumber, name, cartid, amount, price, patientid, totalAmount } = req.body;
+
+    // Validate that required fields are provided
+    if (!orderNumber || !name || !cartid || !amount || !price || !patientid || !totalAmount) {
+      return res.status(400).json({ error: 'All fields are required' });
     }
-    const order = new OrderModel({
-      patient: patientId,
-      totalPrice: totalPrice,
-      status: status,
-      items: [],
+
+    // Create the order
+    const order = await Order.create({
+      orderNumber,
+      name,
+      cartid,
+      amount,
+      price,
+      patientid,
+      totalAmount,
+      status: 'Pending', // Default status
     });
-    await order.save();
-    res.status(201).send(order);
+
+    res.status(201).json({ message: 'Order created successfully', order });
   } catch (error) {
-    console.error("Error creating order:", error);
-    res.status(400).send(error);
-  }
-};
+    console.error(error);
 
-
-
-const getOrder = async (req, res) => {
-  try {
-    const orderId = req.params.orderId;
-    const order = await OrderModel.findById(orderId);
-    if (!order) {
-      return res.status(404).send("Order not found");
+    // Handle different types of errors and return appropriate responses
+    if (error.name === 'ValidationError') {
+      // Handle validation errors
+      const validationErrors = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: validationErrors });
     }
-    res.status(200).send(order);
-  } catch (error) {
-    console.error("Error getting order:", error);
-    res.status(400).send(error);
+
+    // For other errors, return a generic 500 status
+    return res.status(500).json({ error: 'Internal Server Error' });
   }
 };
 
+const createCart = async (req, res) => {
+  try {
+    const { name, price, description, details, stock, sales, picture, use, amount, patientid } = req.body;
+
+    // Validate that required fields are provided
+    if (!name || !price || !description || !details || !stock || !sales || !picture || !use || !amount || !patientid) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Create the cart item
+    const cartItem = await Cart.create({
+      name,
+      price,
+      description,
+      details,
+      stock,
+      sales,
+      picture,
+      use,
+      amount,
+      patientid,
+    });
+
+    res.status(201).json({ message: 'Cart item created successfully', cartItem });
+  } catch (error) {
+    console.error(error);
+
+    // Handle different types of errors and return appropriate responses
+    if (error.name === 'ValidationError') {
+      // Handle validation errors
+      const validationErrors = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: validationErrors });
+    }
+
+    // For other errors, return a generic 500 status
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
 
 const stripe = require('stripe')('your_secret_key_here');
@@ -216,4 +296,4 @@ const addDeliveryAddress = async (req, res) => {
 };
 
 
-module.exports = {registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,  getDeliveryAddresses,  getOrder, createOrder, payOrder, addDeliveryAddress};
+module.exports = {createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,  getDeliveryAddresses, createOrder, payOrder, addDeliveryAddress};
