@@ -4,7 +4,6 @@ const OrderModel = require("../Models/Order");
 const CartModel = require("../Models/Cart");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
-const Cart = require('../Models/Cart');
 
 
 const registerPatient = async (req, res) => {
@@ -39,7 +38,7 @@ const registerPatient = async (req, res) => {
 const getCart = async (req,res) =>{
    
     try{
-    const {patientid} = req.params;
+    const patientid = req.params.id;
     const all=await CartModel.find({patientid});
     res.status(200).json(all);
     }catch(error){
@@ -70,30 +69,23 @@ const removeItemFromCart = async (req, res) => {
 
 const incrementCartAmount = async (req, res) => {
   try {
-    const cartId = req.params.cartid;
-
+    const cartId = req.params.id;
     const cart = await CartModel.findById(cartId);
-
     if (!cart) {
       return res.status(404).send("Cart not found");
     }
-
     cart.amount += 1;
     await cart.save();
-
-    // Sending the updated cart in the response
     res.status(200).send(cart);
   } catch (error) {
     console.error("Error incrementing cart amount:", error);
-    res.status(500).send("Internal Server Error");
+    res.status(400).send(error);
   }
 };
 
-
-
 const decrementCartAmount = async (req, res) => {
   try {
-    const cartId = req.params.cartid;
+    const cartId = req.params.id;
     const cart = await CartModel.findById(cartId);
     if (!cart) {
       return res.status(404).send("Cart not found");

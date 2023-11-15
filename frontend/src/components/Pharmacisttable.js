@@ -1,24 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
-
 const Pharmacisttable = () => {
-  const [pharmacist, setPharmacist] = useState([]);
+  const [pharmacists, setPharmacists] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPharmacist = async () => {
+    const fetchPharmacists = async () => {
       try {
         const response = await axios.get('http://localhost:8000/api/adminstrator/Pharmacist', { withCredentials: true });
-        setPharmacist(response.data);
+        setPharmacists(response.data);
       } catch (err) {
         setError('Error fetching pharmacist data');
         console.error(err);
       }
     };
 
-    fetchPharmacist();
+    fetchPharmacists();
   }, []);
+
+  const handleDeletePharmacist = async (pharmacistId) => {
+    try {
+      await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`, { withCredentials: true });
+      setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== pharmacistId));
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   return (
     <div>
@@ -34,11 +42,11 @@ const Pharmacisttable = () => {
             <th>Hourly Rate</th>
             <th>Affiliation</th>
             <th>Educational Background</th>
-
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
-          {pharmacist.map((pharmacist) => (
+          {pharmacists.map((pharmacist) => (
             <tr key={pharmacist._id}>
               <td>{pharmacist.username}</td>
               <td>{pharmacist.name}</td>
@@ -47,6 +55,9 @@ const Pharmacisttable = () => {
               <td>{pharmacist.hourlyRate}</td>
               <td>{pharmacist.affiliation}</td>
               <td>{pharmacist.educationalBackground}</td>
+              <td>
+                <button onClick={() => handleDeletePharmacist(pharmacist._id)}>Delete</button>
+              </td>
             </tr>
           ))}
         </tbody>

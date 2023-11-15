@@ -15,7 +15,6 @@ const MedicinesTable = () => {
   const [medicineToShow, setMedicineToShow] = useState([]);
   // const [medicinePictureUrl, setMedicinePictureUrl] = useState('/Users/youssefossama/Desktop/semester 7/ACL/ACL Project/HACKERS404-Pharmacy/pharmacy/public/paracetamolpic.png');
   const [medicinePictureUrl, setMedicinePictureUrl] = useState(image);
-  const pathToEditMedicine = `/AdminDashboard/Medicines/edit/:MedicineID`
 
   useEffect(() => {
     const fetchMedicines = async () => {
@@ -74,7 +73,7 @@ const MedicinesTable = () => {
       <button id="AllButton" type="button" onClick={handleViewAll}>
         View All
       </button>
-      <Link to="/api/adminstrator/addMedicine">
+      <Link to="/patient-dashboard/medicine/add">
         <button>Add Medicine</button>
       </Link>
       
@@ -104,9 +103,7 @@ const MedicinesTable = () => {
                 <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
               </td>
               <td>
-              <Button color='primary' variant='contained' size='large'  component={Link} to={`/AdminDashboard/Medicines/edit/${medicine._id}`}>
-                    edit
-                </Button>
+                <Link to={"/patient-dashboard/medicine/edit/"+medicine._id}>edit</Link> 
               </td>
               <td>
               <button id="AllButton" type="button" onClick={handleShowMedicine}>

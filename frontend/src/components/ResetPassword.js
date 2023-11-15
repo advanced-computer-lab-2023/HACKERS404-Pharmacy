@@ -46,6 +46,7 @@ function ResetPassword() {
         console.log(response.data);
         const userType = response.data.userType;
         const userid = response.data.ID;
+        const patientId = response.data.PatientId;
         console.log(userType);
         switch(userType) {
             case 'Admin':
@@ -55,7 +56,7 @@ function ResetPassword() {
                 navigate(`/pharmacist-dashboard/${userid}`);
                 break;
             case 'Patient':
-                navigate(`/patient-dashboard/${userid}`);
+                navigate(`/patient-dashboard/${userid}/${patientId}`);
                 break;
             default:
                 console.error('Unknown user type');

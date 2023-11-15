@@ -51,8 +51,11 @@ function Login() {
                     default:
                         console.error('Unknown user type');
                 }
-            } else {
-                setError('Login failed');
+            } else if(response.data.message === 'Your application to join the platform is pending') {
+                setError(response.data.message);
+            }else{
+                setError(response.data.message);
+
             }
         } catch (error) {
             console.error('Login error', error);

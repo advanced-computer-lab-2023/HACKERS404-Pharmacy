@@ -49,6 +49,7 @@ router.post('/reset-password', async (req, res) => {
     const adminAccount = await Admin.findOne({ email: lowerCaseEmail });
     let userType;
     let userId;
+    let id ;
 
     const salt = await bcrypt.genSalt();
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -72,6 +73,10 @@ router.post('/reset-password', async (req, res) => {
 
       userType = roleAccount instanceof Pharmacist ? 'Pharmacist' : 'Patient';
       userId = roleAccount._id;
+      const user = await User.findOne({username: roleAccount.username });
+      id = user._id;
+
+
     } else {
       return res.status(400).json({ success: false, message: 'No corresponding account found' });
     }
@@ -80,7 +85,8 @@ router.post('/reset-password', async (req, res) => {
       success: true,
       message: 'Password updated successfully',
       userType: userType,
-      ID: userId
+      ID: id,
+      PatientId: userId
     });
 
   } catch (error) {

@@ -52,9 +52,9 @@ const checkLogin = async (req, res) => {
                 const pharmacist = await PharmacistModel.findOne({ userData: user._id });
                 if (pharmacist) {
                   if (pharmacist.status === 'pending') {
-                    return res.status(401).json({ message: 'Your application to join the platform is pending' });
+                    return res.status(200).json({ message: 'Your application to join the platform is pending' });
                   } else if (pharmacist.status === 'rejected') {
-                    return res.status(401).json({ message: 'Your application to join the platform has been rejected' });
+                    return res.status(200).json({ message: 'Your application to join the platform has been rejected' });
                   }
                   id = pharmacist.id;
                 }

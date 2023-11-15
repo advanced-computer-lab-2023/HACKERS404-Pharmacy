@@ -3,19 +3,19 @@ import axios from 'axios';
 import image from './Medicine.jpg';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
-import {Link as RouterLink, useParams} from 'react-router-dom';
-
-
+import { Link as RouterLink, useParams } from 'react-router-dom';
 
 const Cartstable = () => {
-  const {patientid} = useParams();
-  const [Cart, setCart] = useState([]);
+  const { patientid } = useParams();
+  const [cart, setCart] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, { withCredentials: true });
+        const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+          withCredentials: true,
+        });
         setCart(response.data);
       } catch (err) {
         setError('Error fetching Cart data');
@@ -24,58 +24,58 @@ const Cartstable = () => {
     };
 
     fetchCart();
-  }, []);
+  }, [patientid]);
 
   const incrementCartAmount = async (id) => {
     try {
-      console.log(id);
-      await axios.put(`http://localhost:8000/api/patient/increment/cart/${id}`, {
+      await axios.post(`http://localhost:8000/api/patient/increment/cart/${id}`, {
         withCredentials: true,
       });
+      // Refresh cart after incrementing
+      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+        withCredentials: true,
+      });
+      setCart(response.data);
     } catch (error) {
       console.error(error);
     }
   };
-  
+
   const decrementCartAmount = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/patient/decrement/cart/${id}`, {
+      await axios.post(`http://localhost:8000/api/patient/decrement/cart/${id}`, {
         withCredentials: true,
       });
+      // Refresh cart after decrementing
+      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+        withCredentials: true,
+      });
+      setCart(response.data);
     } catch (err) {
       console.error(err);
     }
   };
-  
-    
-  
 
   const removeFromCart = async (id) => {
     try {
-      await axios.delete(`http://localhost:8000/api/patient/remove/cart/${id}`, { withCredentials: true });
-      setCart(Cart.filter(item => item._id !== id));
+      await axios.delete(`http://localhost:8000/api/patient/remove/cart/${id}`, {
+        withCredentials: true,
+      });
+      // Refresh cart after removing
+      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+        withCredentials: true,
+      });
+      setCart(response.data);
     } catch (err) {
       console.error(err);
     }
-  }
-
-  const getDeliveryaddresses = async () => {
-    try {
-      const response = await axios.get('http://localhost:8000/api/patient/deliveryaddresses', { withCredentials: true });
-      return response.data;
-    } catch (err) {
-      console.error(err);
-    }
-  }
-
-
-
+  };
 
   return (
     <div>
       <h1>Carts Information</h1>
       {error && <p>{error}</p>}
-    
+
       <table>
         <thead>
           <tr>
@@ -89,55 +89,47 @@ const Cartstable = () => {
             <th>Amount</th>
             <th>Increment</th>
             <th>Decrement</th>
-            <th>Remove</th>4
+            <th>Remove</th>
             {/* Add other relevant headers */}
           </tr>
         </thead>
         <tbody>
-          {Cart.map((Cart) => (
-            <tr key={Cart._id}>
-              <td>{Cart.name}</td>
-              <td>{Cart.price}</td>
-              <td>{Cart.description}</td>
-              <td>{Cart.stock}</td>
-              <td>{Cart.sales}</td>
+          {cart.map((cartItem) => (
+            <tr key={cartItem._id}>
+              <td>{cartItem.name}</td>
+              <td>{cartItem.price}</td>
+              <td>{cartItem.description}</td>
+              <td>{cartItem.stock}</td>
+              <td>{cartItem.sales}</td>
               <td>
-                <img src={image} alt={`Picture of ${Cart.name}`} width="100" height="100" />
+                <img src={image} alt={`Picture of ${cartItem.name}`} width="100" height="100" />
               </td>
-              <td>{Cart.use}</td>
-              <td>{Cart.amount}</td>
+              <td>{cartItem.use}</td>
+              <td>{cartItem.amount}</td>
               <td>
-               
-               <a href="#" onClick={(e) => { e.preventDefault(); incrementCartAmount(Cart._id)}}>+</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); incrementCartAmount(cartItem._id); }}>
+                  +
+                </a>
               </td>
-
               <td>
-               
-               <a href="#" onClick={(e) => { e.preventDefault(); decrementCartAmount(Cart._id)}}>-</a>
-
+                <a href="#" onClick={(e) => { e.preventDefault(); decrementCartAmount(cartItem._id); }}>
+                  -
+                </a>
               </td>
-
               <td>
-                
-               <a href="#" onClick={(e) => { e.preventDefault(); removeFromCart(Cart._id)}}>Remove</a>
-
+                <a href="#" onClick={(e) => { e.preventDefault(); removeFromCart(cartItem._id); }}>
+                  Remove
+                </a>
               </td>
-
-
-              
             </tr>
           ))}
         </tbody>
       </table>
 
-      <div> 
-
-
-        
+      <div>
+        {/* Additional content if needed */}
       </div>
     </div>
-
-    
   );
 };
 

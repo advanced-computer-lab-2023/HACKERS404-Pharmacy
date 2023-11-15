@@ -3,7 +3,7 @@ import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
 
 function AddMedicine() {
-const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     Name: '',
     Price: '',
     Description: '',
@@ -11,64 +11,84 @@ const [formData, setFormData] = useState({
     Stock: '',
     Sales: '',
     Picture: '',
-    use: '',
-});
+    Use: '',
+  });
 
-const handleChange = (event) => {
-    const { Name, value } = event.target;
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
     setFormData({
       ...formData,
-      [Name]: value,
+      [name]: value,
     });
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
+      setLoading(true);
+
       // Replace the URL with your API endpoint
-      const response = await axios.post('http://localhost:8000/api/adminstrator/addMedicine', formData);
+      const response = await axios.post('http://localhost:8000/api/add/medicine', formData);
       console.log('Data saved:', response.data);
       // Handle success (e.g., display a success message, redirect user, etc.)
     } catch (error) {
       console.error('Error saving data:', error);
-      // Handle error (e.g., display an error message, etc.)
+      setError('Error submitting the form. Please try again.'); // Set an appropriate error message
+    } finally {
+      setLoading(false);
     }
   };
 
-return (
+  return (
     <form onSubmit={handleSubmit}>
-    <Typography variant="h4" gutterBottom>Add Medicine</Typography>
-    <Grid container spacing={3} direction="column">
+      <Typography variant="h4" gutterBottom>
+        Add Medicine
+      </Typography>
+      {error && <Typography color="error">{error}</Typography>}
+      <Grid container spacing={3} direction="column">
         <Grid item>
-        <TextField label="Name" name="Name" required onChange={handleChange} fullWidth />
+          <TextField label="Name" name="Name" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Price" name="Price" required onChange={handleChange} fullWidth />
+          <TextField label="Price" name="Price" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Description" name="Description"  required onChange={handleChange} fullWidth />
+          <TextField label="Description" name="Description" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Details" name="Details"  required onChange={handleChange} fullWidth />
+          <TextField label="Details" name="Details" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Stock" name="stock" type="number" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField
+            label="Stock"
+            name="Stock"
+            type="number"
+            required
+            onChange={handleChange}
+            fullWidth
+            InputLabelProps={{ shrink: true }}
+          />
         </Grid>
         <Grid item>
-        <TextField label="Sales" name="Sales" type="number" required onChange={handleChange} fullWidth />
+          <TextField label="Sales" name="Sales" type="number" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Picture" name="Picture" required onChange={handleChange} fullWidth />
+          <TextField label="Picture" name="Picture" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <TextField label="Use" name="Use" required onChange={handleChange} fullWidth />
+          <TextField label="Use" name="Use" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-        <Button type="submit" variant="contained" color="primary">Submit</Button>
+          <Button type="submit" variant="contained" color="primary" disabled={loading}>
+            {loading ? 'Submitting...' : 'Submit'}
+          </Button>
         </Grid>
-    </Grid>
+      </Grid>
     </form>
-);
+  );
 }
 
 export default AddMedicine;

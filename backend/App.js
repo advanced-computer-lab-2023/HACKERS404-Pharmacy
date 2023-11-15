@@ -6,11 +6,11 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient, getCart, createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses, getOrder,addDeliveryAddress} = require('./Routes/Patient');
+const {registerPatient, getCart, createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses} = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword , addMedicine, updateMedicine} = require("./Routes/Adminstrator");
+const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword, updateMedicine, addMedicine } = require("./Routes/Adminstrator");
 
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -56,33 +56,32 @@ app.post("/api/register-patient", registerPatient);
 
 
 
-app.get("/api/adminstrator/Pharmacist",requireAuth, getPharmacist);
-app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
-app.get("/api/adminstrator/Patient",requireAuth, getPatient);
-app.post("/api/adminstrator/createAdmin",requireAuth, createAdmin);
-app.post("/api/adminstrator/addMedicine",requireAuth, addMedicine);
-app.put("/api/administrator/updateMedicine/:id", updateMedicine);
-app.delete("/api/adminstrator/removePharmacist/:id",requireAuth, removePharmacist);
-app.delete("/api/adminstrator/removePatient/:id",requireAuth, removePatient);
-app.get("/api/adminstrator/Medicine",requireAuth, getMedicine );
+app.get("/api/adminstrator/Pharmacist", getPharmacist);
+app.delete("/api/adminstrator/removePatient/:id", removePatient);
+app.get("/api/adminstrator/Patient", getPatient);
+app.post("/api/adminstrator/createAdmin", createAdmin);
+app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
+app.delete("/api/adminstrator/removePatient/:id", removePatient);
+app.get("/api/adminstrator/Medicine", getMedicine );
 
-app.get("/api/patient/Cart/:patientid",requireAuth, getCart );
+app.get("/api/patient/Cart/:id", getCart );
+
+app.post("/api/add/medicine",addMedicine );
+app.put("/api/edit/medicine/:id",updateMedicine );
+
 
 app.get('/api/adminstrator/unapproved-pharmacists', getUnapprovedPharmacists);
 app.put('/api/adminstrator/approve-pharmacist/:id', approvePharmacist);
 app.put('/api/adminstrator/reject-pharmacist/:id', rejectPharmacist);
 
-app.put("/api/adminstrator/changeMyPassword/:userid",requireAuth, changeMyPassword );
+app.put("/api/adminstrator/changeMyPassword/:userid", changeMyPassword );
 
-app.post("/api/patient/Order", requireAuth, createOrder);
-app.put("/api/patient/increment/cart/:cartid",  incrementCartAmount);
-app.put("/api/patient/decrement/cart/:cartid", decrementCartAmount);
+app.post("/api/patient/increment/cart/:id",  incrementCartAmount);
+app.post("/api/patient/decrement/cart/:id", decrementCartAmount);
 
-app.delete("/api/patient/remove/cart/:cartid", requireAuth, removeItemFromCart);
-app.get("/api/patient/Order", requireAuth, getOrder);
+app.delete("/api/patient/remove/cart/:cartid", removeItemFromCart);
 
-app.get("/api/patient",requireAuth, getDeliveryAddresses);
-app.post("/api/patient",requireAuth, addDeliveryAddress);
+app.get("/api/patient", getDeliveryAddresses);
 
 
 

@@ -2,22 +2,31 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
 const Patienttable = () => {
-  const [Patient, setPatient] = useState([]);
+  const [patients, setPatients] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchPatient = async () => {
+    const fetchPatients = async () => {
       try {
         const response = await axios.get('http://localhost:8000/api/adminstrator/Patient', { withCredentials: true });
-        setPatient(response.data);
+        setPatients(response.data);
       } catch (err) {
         setError('Error fetching Patient data');
         console.error(err);
       }
     };
 
-    fetchPatient();
+    fetchPatients();
   }, []);
+
+  const handleDeletePatient = async (patientId) => {
+    try {
+      await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`, { withCredentials: true });
+      setPatients(patients.filter((patient) => patient._id !== patientId));
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   return (
     <div>
@@ -35,24 +44,24 @@ const Patienttable = () => {
             <th>Emergency Contact Name</th>
             <th>Emergency Contact Number</th>
             <th>Emergency Contact Relation</th>
-
-
-
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
-          {Patient.map((Patient) => (
-            <tr key={Patient._id}>
-              <td>{Patient.username}</td>
-              <td>{Patient.name}</td>
-              <td>{Patient.email}</td>
-              <td>{Patient.dateOfBirth}</td>
-              <td>{Patient.gender}</td>
-              <td>{Patient.mobileNumber}</td>
-              <td>{Patient.emergencyContactName}</td>
-              <td>{Patient.emergencyContactNumber}</td>
-              <td>{Patient.emergencyContactRelation}</td>
-
+          {patients.map((patient) => (
+            <tr key={patient._id}>
+              <td>{patient.username}</td>
+              <td>{patient.name}</td>
+              <td>{patient.email}</td>
+              <td>{patient.dateOfBirth}</td>
+              <td>{patient.gender}</td>
+              <td>{patient.mobileNumber}</td>
+              <td>{patient.emergencyContactName}</td>
+              <td>{patient.emergencyContactNumber}</td>
+              <td>{patient.emergencyContactRelation}</td>
+              <td>
+                <button onClick={() => handleDeletePatient(patient._id)}>Delete</button>
+              </td>
             </tr>
           ))}
         </tbody>

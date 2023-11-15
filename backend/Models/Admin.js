@@ -12,7 +12,7 @@ const adminSchema = new Schema({
         required: true
     },email: {
         type: String,
-        required: true,
+        required: false,
         unique: true,
         match: [/.+@.+\..+/, "Please enter a valid email address"], 
     },

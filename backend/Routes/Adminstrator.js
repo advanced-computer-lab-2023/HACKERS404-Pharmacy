@@ -7,22 +7,71 @@ const { default: mongoose } = require('mongoose');
 const AdminstratorModel = require('../Models/Admin.js');
 const bcrypt = require('bcrypt');
 const Medicine = require('../Models/Medicine.js');
-
-
-const createAdmin = async (req, res) => {
+const createUser = async (username, password, userType) => {
    try {
-
-      const salt = await bcrypt.genSalt();
-      const hashedPassword = await bcrypt.hash(req.body.password, salt);
-      // Create a new adminstrator with the provided username and password
-      const newUser = await userModel.create({ username: req.body.username, password: hashedPassword,  userType: "Admin"});
-      const admin = await AdminstratorModel.create({   userData: newUser._id,    username: req.body.username, password: hashedPassword });
-      console.log(admin);
-      res.status(200).json(admin);
+     const salt = await bcrypt.genSalt();
+     const hashedPassword = await bcrypt.hash(password, salt);
+     return userModel.create({
+       username: username,
+       password: hashedPassword,
+       userType: userType,
+     });
    } catch (error) {
-      res.status(400).json({ error: error.message });
+     console.error('Error creating user:', error);
+     throw error; // Re-throw the error to be caught by the caller
    }
-}
+ };
+ 
+ const createAdmin1 = async (username, password, email, userDataId) => {
+   try {
+     const salt = await bcrypt.genSalt();
+     const hashedPassword = await bcrypt.hash(password, salt);
+     return AdminstratorModel.create({
+       username: username,
+       password: hashedPassword,
+       email: email,
+       userData: userDataId,
+     });
+   } catch (error) {
+     console.error('Error creating admin:', error);
+     throw error; // Re-throw the error to be caught by the caller
+   }
+ };
+ 
+ const createAdmin = async (req, res) => {
+   try {
+     const { username, password, email } = req.body;
+ 
+     // Check for existing username or email
+     const existingAdmin = await AdminstratorModel.findOne({ $or: [{ username }, { email }] });
+     if (existingAdmin) {
+       if (existingAdmin.username === username) {
+         return res.status(400).json({ message: 'Username already exists' });
+       } else if (existingAdmin.email === email) {
+         return res.status(400).json({ message: 'Email already exists' });
+       }
+     }
+ 
+     // Create a new user with userType set to 'Admin'
+     const newUser = await createUser(username, password, 'Admin');
+ 
+     // Create a new admin with the user's ID and other data
+     await createAdmin1(username, password, email, newUser._id);
+ 
+     res.status(201).json({ message: 'Admin added' });
+   } catch (error) {
+     console.error('Error creating admin:', error);
+     res.status(500).json({ message: 'Internal server error. Try again later.' });
+   }
+ };
+ 
+ 
+
+
+
+
+
+
 
 const changeMyPassword = async (req, res) => {
    try {
@@ -142,38 +191,61 @@ const getMedicine = async (req, res) => {
      }
      const addMedicine = async (req, res) => {
       try {
-          
-
-          const Medicine = await MedicineModel.create({...req.body})
-          res.status(201).json({ message: 'Medicine added', Medicine });
+        const { Name, Price, Description, Details, Stock, Sales, Picture, Use } = req.body;
+    
+        // Perform validation checks here if needed
+    
+        const medicine = await MedicineModel.create({
+          Name,
+          Price,
+          Description,
+          Details,
+          Stock,
+          Sales,
+          Picture,
+          Use,
+        });
+    
+        res.status(201).json({ message: 'Medicine added', medicine });
       } catch (error) {
-          res.status(400).json({ error: error.message });
+        res.status(400).json({ error: error.message });
       }
-  };
-  const updateMedicine = async (req, res) => {
-   try {
-      console.log("entered");
-      debugger;
-       const { id } = req.params;
-       const { Name, Price, Description, Details, Stock, Sales, Picture, Use } = req.body;
-       console.log(req.body);
-       const medicine = await Medicine.findByIdAndUpdate(id, {
-           Name,
-           Price,
-           Description,
-           Details,
-           Stock,
-           Sales,
-           Picture,
-           Use,
-       }, { new: true });
-       res.status(200).json({ message: 'Medicine updated successfully', medicine });
-   } catch (error) {
-      console.log(error.message);
-
-       res.status(400).json({ error: error.message });
-   }
-};
+    };
+    
+    const updateMedicine = async (req, res) => {
+      try {
+        const { id } = req.params;
+        const { Name, Price, Description, Details, Stock, Sales, Picture, Use } = req.body;
+    
+        // Perform validation checks here if needed
+    
+        const medicine = await Medicine.findByIdAndUpdate(
+          id,
+          {
+            Name,
+            Price,
+            Description,
+            Details,
+            Stock,
+            Sales,
+            Picture,
+            Use,
+          },
+          { new: true }
+        );
+    
+        if (!medicine) {
+          return res.status(404).json({ error: 'Medicine not found' });
+        }
+    
+        res.status(200).json({ message: 'Medicine updated successfully', medicine });
+      } catch (error) {
+        console.error(error.message);
+        res.status(400).json({ error: error.message });
+      }
+    };
+    
+    
 
 
 module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword, addMedicine, updateMedicine};
