@@ -80,6 +80,7 @@ const registerPharmacist = async (req, res) => {
       hourlyRate: req.body.hourlyRate,
       affiliation: req.body.affiliation,
       educationalBackground: req.body.educationalBackground,
+      status: "pending",
       idDocument: req.files.idDocument[0].path,
       medicalLicense: req.files.medicalLicense[0].path,
       medicalDegree: req.files.medicalDegree[0].path
