@@ -244,9 +244,71 @@ const getMedicine = async (req, res) => {
         res.status(400).json({ error: error.message });
       }
     };
+
+    const archiveMedicine = async (req, res) => {
+      try {
+        const  medicineId = req.params.id; // Assuming you pass the medicineId in the request parameters
+    
+        // Check if the medicine with the given ID exists
+        const existingMedicine = await Medicine.findById(medicineId);
+        if (!existingMedicine) {
+          return res.status(404).json({ message: 'Medicine not found' });
+        }
+    
+        // Update the status to 'Inactive'
+        const updatedMedicine = await Medicine.updateOne(
+          { _id: medicineId },
+           { Status: 'Inactive' } 
+        );
+    
+        // Check if the update was successful
+        if (updatedMedicine) {
+          return res.status(200).json({ message: 'Medicine archived successfully' });
+        } else {
+          return res.status(500).json({ message: 'Failed to archive medicine' });
+        }
+      } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Internal server error' });
+      }
+    };
+
+    const unArchiveMedicine = async (req, res) => {
+      try {
+        const  medicineId = req.params.id; // Assuming you pass the medicineId in the request parameters
+    
+        // Check if the medicine with the given ID exists
+        const existingMedicine = await Medicine.findById(medicineId);
+        if (!existingMedicine) {
+          return res.status(404).json({ message: 'Medicine not found' });
+        }
+    
+        // Update the status to 'Inactive'
+        const updatedMedicine = await Medicine.updateOne(
+          { _id: medicineId },
+           { Status: 'Active' } 
+        );
+    
+        // Check if the update was successful
+        if (updatedMedicine) {
+          return res.status(200).json({ message: 'Medicine archived successfully' });
+        } else {
+          return res.status(500).json({ message: 'Failed to archive medicine' });
+        }
+      } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Internal server error' });
+      }
+    };
+
+
+
+
+
+
     
     
 
 
-module.exports = {getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword, addMedicine, updateMedicine};
+module.exports = {unArchiveMedicine, archiveMedicine, getMedicine,getPatient, getPharmacist, createAdmin, removePharmacist, removePatient, changeMyPassword, addMedicine, updateMedicine};
 

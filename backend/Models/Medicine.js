@@ -11,6 +11,13 @@ const MedicineSchema = new Schema({
   Sales: { type: Number, required: false },
   Picture: { type: String, required: false },
   Use: { type: String, required: false },
+  Status: {  
+    type: String,
+    required: false,
+    enum: ["Active", "Inactive"],
+    default: "Active", // Assuming 'Active' is the default status
+  },
+
 
 }, {
   timestamps: true,

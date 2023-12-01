@@ -13,6 +13,7 @@ import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
 
 import MedicinesTable from './components/MedicinesTable';
+import MedicineTableAdmin from './components/MedicineTableAdmin';
 import MedicinesTableNormal from './components/MedcinesTableNormal';
 import PharmacistDashboard from './components/PharmacistDashboard';
 import PatientDashboard from './components/PatientDashboard';
@@ -56,7 +57,7 @@ function App() {
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
-          <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicinesTable />: <Navigate to="/" />} />
+          <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicineTableAdmin />: <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/pharmacist"element={sessionStorage.getItem('jwt') ?  <PharmacistTable /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/patient"element={sessionStorage.getItem('jwt') ? <PatientTable /> : <Navigate to="/" />}/>

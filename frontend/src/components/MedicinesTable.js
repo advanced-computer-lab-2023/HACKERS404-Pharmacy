@@ -16,7 +16,7 @@ const MedicinesTable = () => {
   useEffect(() => {
     const fetchMedicines = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine', { withCredentials: true });
+        const response = await axios.get('http://localhost:8000/api/Patient/Medicine', { withCredentials: true });
         setMedicines(response.data);
       } catch (err) {
         setError('Error fetching medicines data');
@@ -29,6 +29,11 @@ const MedicinesTable = () => {
 
   const handleSearch = () => {
     const filtered = medicines.filter((medicine) => medicine.Name && medicine.Name.includes(searchText));
+    setFilteredMedicines(filtered);
+  };
+
+  const handleSearchUse = () => {
+    const filtered = medicines.filter((medicine) => medicine.Use && medicine.Use.includes(searchText));
     setFilteredMedicines(filtered);
   };
 
@@ -54,6 +59,10 @@ const MedicinesTable = () => {
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)}
       />
+
+      <button id="SearchButton" type="button" onClick={handleSearchUse}>
+        Search by use
+      </button>
       <button id="SearchButton" type="button" onClick={handleSearch}>
         Search
       </button>
@@ -68,6 +77,7 @@ const MedicinesTable = () => {
             <th>Price</th>
             <th>Description</th>
             <th>Picture</th>
+            <th>Use</th>
             <th>Show</th>
             {/* Add other relevant headers */}
           </tr>
@@ -82,6 +92,8 @@ const MedicinesTable = () => {
               <td>
                 <img src = {image} alt="Picture of paracetamol 500mg tablet" width="100" height="100" />
               </td>
+              <td>{medicine.Use}</td>
+
               <td>
                 <button onClick={() => handleShowMedicine(medicine)}>Show</button>
               </td>

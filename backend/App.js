@@ -7,11 +7,11 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient,removeOrder,createCart, getCart,createOrder, getOrdersByPatientId, removeItemFromCart, incrementCartAmount, decrementCartAmount, getDeliveryAddresses} = require('./Routes/Patient');
+const {registerPatient,removeOrder,createCart, getCart,createOrder, getOrdersByPatientId, removeItemFromCart, incrementCartAmount, decrementCartAmount, getPatientMedicine} = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
-const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword, updateMedicine, addMedicine } = require("./Routes/Adminstrator");
+const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword, updateMedicine, addMedicine ,archiveMedicine, unArchiveMedicine } = require("./Routes/Adminstrator");
 
 const mongoose = require('mongoose');
 require('dotenv').config();
@@ -62,6 +62,8 @@ app.post("/api/adminstrator/createAdmin", createAdmin);
 app.delete("/api/adminstrator/removePharmacist/:id", removePharmacist);
 app.delete("/api/adminstrator/removePatient/:id", removePatient);
 app.get("/api/adminstrator/Medicine", getMedicine );
+app.get("/api/Patient/Medicine", getPatientMedicine );
+
 
 app.get("/api/patient/Cart/:id", getCart );
 
@@ -84,6 +86,10 @@ app.get("/api/patient/order/:id", getOrdersByPatientId);
 app.delete("/api/patient/order/remove/:id", removeOrder);
 app.post("/api/patient/order/add", createOrder);
 app.post("/api/patient/cart/add", createCart);
+
+app.put("/api/adminstrator/medicine/archive/:id", archiveMedicine);
+app.put("/api/adminstrator/medicine/unarchive/:id", unArchiveMedicine);
+
 
 const addressRoutes = require('./Routes/Address');
 app.use('/api/address', addressRoutes);

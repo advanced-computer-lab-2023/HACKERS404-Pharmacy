@@ -2,6 +2,7 @@ const PatientModel = require('../Models/Patient');
 const UserModel = require("../Models/User");
 const OrderModel = require("../Models/Order");
 const CartModel = require("../Models/Cart");
+const MedicineModel = require("../Models/Medicine");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
 const Order = require('../Models/Order');
@@ -277,6 +278,15 @@ const payOrder = async (req, res) => {
   }
 };
 
+const getPatientMedicine = async (req, res) => {
+  try {
+    const filter = { Status: 'Active' }; // Assuming 'Active' is the value for active medicines
+    const activeMedicines = await MedicineModel.find(filter);
+    res.status(200).json(activeMedicines);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
 
 
-module.exports = {createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,createOrder, payOrder,};
+module.exports = {getPatientMedicine,createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,createOrder, payOrder,};
