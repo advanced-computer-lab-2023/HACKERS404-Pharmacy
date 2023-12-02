@@ -42,26 +42,31 @@ const createCart = async (req, res) => {
   try {
     const { name, price, description, details, stock, sales, picture, use, amount, patientid } = req.body;
 
-    // Validate that required fields are provided
-    if (!name || !price || !description || !details || !stock || !sales || !picture || !use || !amount || !patientid) {
-      return res.status(400).json({ error: 'All fields are required' });
+    // Check if a cart item with the same name and patientid already exists
+    const existingCartItem = await CartModel.findOne({ name: name, patientid: patientid });
+
+    if (existingCartItem) {
+      // If the item exists, update the amount by incrementing it by 1
+      existingCartItem.amount += 1;
+      await existingCartItem.save();
+      res.status(200).json({ message: 'Cart item updated successfully', cartItem: existingCartItem });
+    } else {
+      // If the item doesn't exist, create a new cart item
+      const cartItem = await CartModel.create({
+        name,
+        price,
+        description,
+        details,
+        stock,
+        sales,
+        picture,
+        use,
+        amount,
+        patientid,
+      });
+
+      res.status(201).json({ message: 'Cart item created successfully', cartItem });
     }
-
-    // Create the cart item
-    const cartItem = await Cart.create({
-      name,
-      price,
-      description,
-      details,
-      stock,
-      sales,
-      picture,
-      use,
-      amount,
-      patientid,
-    });
-
-    res.status(201).json({ message: 'Cart item created successfully', cartItem });
   } catch (error) {
     console.error(error);
 
@@ -77,6 +82,7 @@ const createCart = async (req, res) => {
   }
 };
 
+
 const getCart = async (req,res) =>{
    
     try{
@@ -91,7 +97,7 @@ const getCart = async (req,res) =>{
 
 const removeItemFromCart = async (req, res) => {
   try {
-    const cartId = req.params.id;
+    const cartId = req.params.cartid;
     const cart = await CartModel.findById(cartId);
     if (!cart) {
       return res.status(404).send("Cart not found");
@@ -349,7 +355,7 @@ const payOrderWithCashOnDelivery = async (req, res) => {
   }
 };
 
-/*const getPatientMedicine = async (req, res) => {
+const getPatientMedicine = async (req, res) => {
   try {
     const filter = { Status: 'Active' }; // Assuming 'Active' is the value for active medicines
     const activeMedicines = await MedicineModel.find(filter);
@@ -357,7 +363,7 @@ const payOrderWithCashOnDelivery = async (req, res) => {
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
-};*/
+};
 
 const checkoutOrder = async (req, res) => {
   try{
@@ -416,4 +422,4 @@ const getOrderbyId = async (req, res) => {
 module.exports = {registerPatient
   , createCart , getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount
   ,createOrder, getOrders,removeOrder,  getOrderbyId,  getCurrentOrders, checkoutOrder
-, payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery };
+, payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery, getPatientMedicine };

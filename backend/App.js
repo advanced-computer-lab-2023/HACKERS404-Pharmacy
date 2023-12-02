@@ -7,7 +7,7 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder } = require('./Routes/Patient');
+const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine } = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -84,7 +84,7 @@ app.put("/api/patient/increment/cart/:id",  incrementCartAmount);
 app.put("/api/patient/decrement/cart/:id", decrementCartAmount);
 app.delete("/api/patient/remove/cart/:cartid", removeItemFromCart);
 
-app.get("/api/patient/order/:id", getOrdersByPatientId);
+//app.get("/api/patient/order/:id", getOrdersByPatientId);
 app.delete("/api/patient/order/remove/:id", removeOrder);
 app.post("/api/patient/order/add", createOrder);
 app.get("/api/patient/order/:id", getOrders);

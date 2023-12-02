@@ -7,7 +7,7 @@ import axios from 'axios';
 
 function PatientDashboard() {
     const {userid, patientid} = useParams();
-    const Medicine = `/patient-dashboard/medicine`;
+    const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
 
     const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
     const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;

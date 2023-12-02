@@ -28,7 +28,7 @@ const Cartstable = () => {
 
   const incrementCartAmount = async (id) => {
     try {
-      await axios.post(`http://localhost:8000/api/patient/increment/cart/${id}`, {
+      await axios.put(`http://localhost:8000/api/patient/increment/cart/${id}`, {
         withCredentials: true,
       });
       // Refresh cart after incrementing
@@ -43,7 +43,7 @@ const Cartstable = () => {
 
   const decrementCartAmount = async (id) => {
     try {
-      await axios.post(`http://localhost:8000/api/patient/decrement/cart/${id}`, {
+      await axios.put(`http://localhost:8000/api/patient/decrement/cart/${id}`, {
         withCredentials: true,
       });
       // Refresh cart after decrementing
