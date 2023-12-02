@@ -4,16 +4,13 @@ const orderSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
-  name: { type: String, required: true },
-      cartid: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Cart', // Reference to the Product model
-        required: true,
-      },
-      amount: {
-        type: Number,
-        required: true,
-      },
+  date:{type:Date,required:true},
+  address: { type: String, required: true },
+  cartItems: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Cart', // Reference to the Cart model
+    required: true,
+  }],
       price: {
         type: Number,
         required: true,
@@ -28,11 +25,6 @@ const orderSchema = new mongoose.Schema({
     enum: ['Pending', 'Processing', 'Shipped', 'Delivered'],
     default: 'Pending',
   },
-  totalAmount: {
-    type: Number,
-    required: true,
-  }
-  
 });
 
 const Order = mongoose.model('Order', orderSchema,'Order');

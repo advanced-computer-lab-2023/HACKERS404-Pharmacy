@@ -7,7 +7,7 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient,removeOrder,createCart, getCart,createOrder, getOrdersByPatientId, removeItemFromCart, incrementCartAmount, decrementCartAmount, getPatientMedicine} = require('./Routes/Patient');
+const {registerPatient,removeOrder,createCart, getCart,createOrder, getOrdersByPatientId, removeItemFromCart, incrementCartAmount, decrementCartAmount, getPatientMedicine, getOrders} = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -65,7 +65,7 @@ app.get("/api/adminstrator/Medicine", getMedicine );
 app.get("/api/Patient/Medicine", getPatientMedicine );
 
 
-app.get("/api/patient/Cart/:id", getCart );
+
 
 app.post("/api/add/medicine",addMedicine );
 app.put("/api/edit/medicine/:id",updateMedicine );
@@ -77,15 +77,18 @@ app.put('/api/adminstrator/reject-pharmacist/:id', rejectPharmacist);
 
 app.put("/api/adminstrator/changeMyPassword/:userid", changeMyPassword );
 
-app.post("/api/patient/increment/cart/:id",  incrementCartAmount);
-app.post("/api/patient/decrement/cart/:id", decrementCartAmount);
 
+app.get("/api/patient/Cart/:id", getCart );
+app.post("/api/patient/cart/add", createCart);
+app.put("/api/patient/increment/cart/:id",  incrementCartAmount);
+app.put("/api/patient/decrement/cart/:id", decrementCartAmount);
 app.delete("/api/patient/remove/cart/:cartid", removeItemFromCart);
 
 app.get("/api/patient/order/:id", getOrdersByPatientId);
 app.delete("/api/patient/order/remove/:id", removeOrder);
 app.post("/api/patient/order/add", createOrder);
-app.post("/api/patient/cart/add", createCart);
+app.get("/api/patient/order/:id", getOrders);
+
 
 app.put("/api/adminstrator/medicine/archive/:id", archiveMedicine);
 app.put("/api/adminstrator/medicine/unarchive/:id", unArchiveMedicine);

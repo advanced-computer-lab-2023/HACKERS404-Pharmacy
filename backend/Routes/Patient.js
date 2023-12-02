@@ -37,6 +37,46 @@ const registerPatient = async (req, res) => {
   }
 }
 
+
+const createCart = async (req, res) => {
+  try {
+    const { name, price, description, details, stock, sales, picture, use, amount, patientid } = req.body;
+
+    // Validate that required fields are provided
+    if (!name || !price || !description || !details || !stock || !sales || !picture || !use || !amount || !patientid) {
+      return res.status(400).json({ error: 'All fields are required' });
+    }
+
+    // Create the cart item
+    const cartItem = await Cart.create({
+      name,
+      price,
+      description,
+      details,
+      stock,
+      sales,
+      picture,
+      use,
+      amount,
+      patientid,
+    });
+
+    res.status(201).json({ message: 'Cart item created successfully', cartItem });
+  } catch (error) {
+    console.error(error);
+
+    // Handle different types of errors and return appropriate responses
+    if (error.name === 'ValidationError') {
+      // Handle validation errors
+      const validationErrors = Object.values(error.errors).map((err) => err.message);
+      return res.status(400).json({ error: validationErrors });
+    }
+
+    // For other errors, return a generic 500 status
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
 const getCart = async (req,res) =>{
    
     try{
@@ -51,7 +91,7 @@ const getCart = async (req,res) =>{
 
 const removeItemFromCart = async (req, res) => {
   try {
-    const cartId = req.params.cartid;
+    const cartId = req.params.id;
     const cart = await CartModel.findById(cartId);
     if (!cart) {
       return res.status(404).send("Cart not found");
@@ -65,10 +105,6 @@ const removeItemFromCart = async (req, res) => {
     res.status(400).send(error);
   }
 };
-
-
-
-
 
 const incrementCartAmount = async (req, res) => {
   try {
@@ -102,41 +138,14 @@ const decrementCartAmount = async (req, res) => {
   }
 };
 
-const getDeliveryAddresses = async (req, res) => {
-  try {
-    const patientId = req.params.patientId;
-    const patient = await PatientModel.findById(patientId);
-    if (!patient) {
-      return res.status(404).send("Patient not found");
-    }
-    const deliveryAddresses = patient.deliveryAddresses;
-    res.status(200).send(deliveryAddresses);
-  } catch (error) {
-    console.error("Error getting delivery addresses:", error);
-    res.status(400).send(error);
-  }
-};
 
 
-
-
-
-const getOrdersByPatientId = async (req, res) => {
-  try {
-    const patientid = req.params.id;
-    const orders = await Order.find({ patientid: patientid });
-    res.status(200).send(orders);
-  } catch (error) {
-    console.error('Error getting orders by patient ID:', error.message);
-    throw error;
-  }
-};
 const removeOrder = async (req, res) => {
   try {
     const orderId = req.params.id;
 
     // Find and remove the order by ID
-    const removedOrder = await Order.findByIdAndDelete(orderId);
+    const removedOrder = await OrderModel.findByIdAndDelete(orderId);
 
     if (removedOrder) {
       return res.status(200).json({ message: 'Order removed successfully' });
@@ -195,49 +204,29 @@ const createOrder = async (req, res) => {
   }
 };
 
-const createCart = async (req, res) => {
+const getOrders = async (req, res) => {
   try {
-    const { name, price, description, details, stock, sales, picture, use, amount, patientid } = req.body;
-
-    // Validate that required fields are provided
-    if (!name || !price || !description || !details || !stock || !sales || !picture || !use || !amount || !patientid) {
-      return res.status(400).json({ error: 'All fields are required' });
-    }
-
-    // Create the cart item
-    const cartItem = await Cart.create({
-      name,
-      price,
-      description,
-      details,
-      stock,
-      sales,
-      picture,
-      use,
-      amount,
-      patientid,
-    });
-
-    res.status(201).json({ message: 'Cart item created successfully', cartItem });
+    const patientId = req.params.patientId;
+    const orders = await OrderModel.find({ patientid: patientId });
+    res.status(200).json({ orders });
   } catch (error) {
     console.error(error);
-
-    // Handle different types of errors and return appropriate responses
-    if (error.name === 'ValidationError') {
-      // Handle validation errors
-      const validationErrors = Object.values(error.errors).map((err) => err.message);
-      return res.status(400).json({ error: validationErrors });
-    }
-
-    // For other errors, return a generic 500 status
     return res.status(500).json({ error: 'Internal Server Error' });
   }
 };
 
+const getCurrentOrders = async (req, res) => {
+  try {
+    const patientId = req.params.patientId;
+    const orders = await OrderModel.find({ patientid: patientId, status: 'Pending' });
+    res.status(200).json({ orders });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
-const stripe = require('stripe')('your_secret_key_here');
-
-const payOrder = async (req, res) => {
+/*const payOrder = async (req, res) => {
   try {
     const orderId = req.params.orderId;
     const order = await OrderModel.findById(orderId);
@@ -276,9 +265,91 @@ const payOrder = async (req, res) => {
     console.error("Error paying order:", error);
     res.status(400).send(error);
   }
+};*/
+
+const payOrderWithWallet = async (req, res) => {
+  try{
+    const orderId = req.params.orderId;
+    const order = await OrderModel.findById(orderId);
+    if (!order) {
+      return res.status(404).send("Order not found");
+    }
+    const patientId = req.params.patientId;
+    const patient = await PatientModel.findById(patientId);
+    if (!patient) {
+      return res.status(404).send("Patient not found");
+    }
+
+    if (patient.Wallet < order.totalPrice) {
+      return res.status(400).send("Not enough funds in wallet");
+    }
+    else{
+      patient.Wallet -= order.totalPrice;
+    }
+
+    await patient.save();
+    await order.save();
+    res.status(200).send(order);
+  }
+    catch(error){
+      console.error("Error paying order:", error);
+      res.status(400).send(error);
+    }
+    
+  };
+
+const payOrderWithCreditCard = async (req, res) => {
+    try {
+      const orderId = req.params.orderId;
+      const order = await OrderModel.findById(orderId);
+      if (!order) {
+        return res.status(404).send("Order not found");
+      }
+      const patientId = req.params.patientId;
+      const patient = await PatientModel.findById(patientId);
+      if (!patient) {
+        return res.status(404).send("Patient not found");
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: order.totalPrice * 100,
+        currency: 'usd',
+        payment_method_types: ['card'],
+      });
+      order.paymentIntentId = paymentIntent.id;
+      await order.save();
+      res.status(200).send(paymentIntent.client_secret);
+    }
+      catch (error) {
+        console.error("Error paying order:", error);
+        res.status(400).send(error);
+      }
+    };
+
+const payOrderWithCashOnDelivery = async (req, res) => {
+  try {
+    const orderId = req.params.orderId;
+    const order = await OrderModel.findById(orderId);
+    if (!order) {
+      return res.status(404).send("Order not found");
+    }
+    const patientId = req.params.patientId;
+    const patient = await PatientModel.findById(patientId);
+    if (!patient) {
+      return res.status(404).send("Patient not found");
+    }
+    order.status = 'pending';
+    await order.save();
+    res.status(200).send(order);
+
+  } catch (error) {
+    
+    console.error("Error paying order:", error);
+    res.status(400).send(error);
+  }
 };
 
-const getPatientMedicine = async (req, res) => {
+/*const getPatientMedicine = async (req, res) => {
   try {
     const filter = { Status: 'Active' }; // Assuming 'Active' is the value for active medicines
     const activeMedicines = await MedicineModel.find(filter);
@@ -286,7 +357,63 @@ const getPatientMedicine = async (req, res) => {
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
+};*/
+
+const checkoutOrder = async (req, res) => {
+  try{
+       const patientId = req.params.id;
+       const cart = await CartModel.find({patientid:patientId});
+       const patient = await PatientModel.findById(patientId);
+       const address = patient.address;
+       const name = patient.name;
+
+       const totalPrice = function(){
+        let total = 0;
+        cart.forEach((item) => {
+          total += item.price * item.amount;
+        });
+        return total;
+      };
+
+       const order = await OrderModel.create({
+          orderNumber: 1,
+          date: Date.now(),
+          address: address ,
+          cartItems: cart,
+          price: totalPrice,
+          patientid: name,
+          status: 'Pending',
+        });
+
+        res.status(201).json({ message: 'Order created successfully', order });
+        res.status(200).send(order);
+        await OrderModel.push(order);
+  }
+  catch(error){
+      res.status(400).json({ error: error.message });
+  }
 };
 
+const getOrderbyId = async (req, res) => {
+    try{
+      const orderId = req.params.id;
+      const order = await OrderModel.findById(orderId);
+      if (!order) {
+        return res.status(404).json("Order not found");
+      }
+      else{
+        res.status(200).json(order);
+      }
+    }
+    catch(error)
+    {
+      console.error(error);
+      return res.status(500).json({ error: 'Internal Server Error' });
+    }
+    
+};
 
-module.exports = {getPatientMedicine,createCart,removeOrder, getOrdersByPatientId ,registerPatient, getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount,createOrder, payOrder,};
+module.exports = {registerPatient
+  , createCart , getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount
+  ,createOrder, getOrders,removeOrder,  getOrderbyId,  getCurrentOrders, checkoutOrder
+, payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery };
