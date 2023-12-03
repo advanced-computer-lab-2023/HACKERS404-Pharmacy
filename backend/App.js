@@ -17,7 +17,7 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 const app = express();
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 7000;
 
 app.use(cors({ credentials: true, origin: true }));
 app.use(express.json()); 
