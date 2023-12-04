@@ -11,8 +11,8 @@ function PatientRegistration() {
     dateOfBirth: '',
     gender: '',
     mobileNumber: '',
-    emergencyContactName: '',
-    emergencyContactNumber: '',
+    emergencyContactFullName: '',
+    emergencyContactMobileNumber: '',
     emergencyContactRelation: '',
   });
 
@@ -30,7 +30,7 @@ function PatientRegistration() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await axios.post('http://localhost:8000/api/register-patient', formData);
+      const response = await axios.post('http://localhost:7000/api/register-patient', formData);
       console.log('Data saved:', response.data);
     } catch (error) {
       console.error('Error saving data:', error);
@@ -71,6 +71,15 @@ function PatientRegistration() {
               <MenuItem value="other">Other</MenuItem>
             </Select>
           </FormControl>
+        </Grid>
+        <Grid item>
+          <TextField label="Mobile Number" name="mobileNumber" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+        </Grid>
+        <Grid item>
+          <TextField label="Emergency Contact Full Name" name="emergencyContactFullName" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+        </Grid>
+        <Grid item>
+          <TextField label="Emergency Contact Mobile Number" name="emergencyContactMobileNumber" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
         </Grid>
         {/* Add other form fields similarly */}
         <Grid item>

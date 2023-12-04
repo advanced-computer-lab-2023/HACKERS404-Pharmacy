@@ -13,7 +13,7 @@ const Cartstable = () => {
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+        const response = await axios.get(`http://localhost:7000/api/patient/Cart/${patientid}`, {
           withCredentials: true,
         });
         setCart(response.data);
@@ -28,11 +28,11 @@ const Cartstable = () => {
 
   const incrementCartAmount = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/patient/increment/cart/${id}`, {
+      await axios.put(`http://localhost:7000/api/patient/increment/cart/${id}`, {
         withCredentials: true,
       });
       // Refresh cart after incrementing
-      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+      const response = await axios.get(`http://localhost:7000/api/patient/Cart/${patientid}`, {
         withCredentials: true,
       });
       setCart(response.data);
@@ -43,11 +43,11 @@ const Cartstable = () => {
 
   const decrementCartAmount = async (id) => {
     try {
-      await axios.put(`http://localhost:8000/api/patient/decrement/cart/${id}`, {
+      await axios.put(`http://localhost:7000/api/patient/decrement/cart/${id}`, {
         withCredentials: true,
       });
       // Refresh cart after decrementing
-      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+      const response = await axios.get(`http://localhost:7000/api/patient/Cart/${patientid}`, {
         withCredentials: true,
       });
       setCart(response.data);
@@ -58,11 +58,11 @@ const Cartstable = () => {
 
   const removeFromCart = async (id) => {
     try {
-      await axios.delete(`http://localhost:8000/api/patient/remove/cart/${id}`, {
+      await axios.delete(`http://localhost:7000/api/patient/remove/cart/${id}`, {
         withCredentials: true,
       });
       // Refresh cart after removing
-      const response = await axios.get(`http://localhost:8000/api/patient/Cart/${patientid}`, {
+      const response = await axios.get(`http://localhost:7000/api/patient/Cart/${patientid}`, {
         withCredentials: true,
       });
       setCart(response.data);

@@ -24,8 +24,10 @@ const registerPatient = async (req, res) => {
       email: req.body.email,
       password: hashedPassword,
       dateOfBirth: req.body.dateOfBirth,
-      gender: req.body.gender
-      
+      gender: req.body.gender,
+      mobileNumber: req.body.mobileNumber,
+      emergencyContactFullName: req.body.emergencyContactFullName,
+      emergencyContactMobileNumber: req.body.emergencyContactMobileNumber
     });
     // const patient = new PatientModel(req.body);
     // await patient.save();
@@ -282,10 +284,10 @@ const getCurrentOrders = async (req, res) => {
     }
     const paymentMethod = req.body.paymentMethod;
     if (paymentMethod === 'wallet') {
-      if (patient.Wallet < order.totalPrice) {
+      if (patient.walletBalance < order.totalPrice) {
         return res.status(400).send("Not enough funds in wallet");
       }
-      patient.Wallet -= order.totalPrice;
+      patient.walletBalance -= order.totalPrice;
       await patient.save();
       await order.save();
       res.status(200).send(order);
@@ -322,11 +324,11 @@ const payOrderWithWallet = async (req, res) => {
       return res.status(404).send("Patient not found");
     }
 
-    if (patient.Wallet < order.totalPrice) {
+    if (patient.walletBalance < order.totalPrice) {
       return res.status(400).send("Not enough funds in wallet");
     }
     else{
-      patient.Wallet -= order.totalPrice;
+      patient.walletBalancet -= order.totalPrice;
     }
 
     await patient.save();

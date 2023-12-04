@@ -14,17 +14,34 @@ const PatientSchema = new Schema({
     password: { type: String, required: true },
     dateOfBirth: { type: Date, required: true },
     gender: { type: String, required: true },
-    mobileNumber: { type: Number, required: false },
-    emergencyContactName: { type: String, required: false },
-    emergencyContactNumber: { type: String, required: false },
-    emergencyContactRelation: { type: String, required: false },
+    mobileNumber: { type: Number, required: true },
+    emergencyContactFullName: { type: String, required: true },
+    emergencyContactMobileNumber: { type: String, required: true },
+    emergencyContactRelation: { type: String, required: false, default: "NA" },
     deliveryAddresses: { type: [String], required: false },
-    currentAddress: { type: String, required: false }, 
-    Wallet: { type: Number, required: false },
+    currentAddress: { type: String, required: false },
+    medicalHistory:[{
+        type: String,
+        required: false
+    }],
+    allergies:{
+        type: String,
+        required: false
+    },
+    healthPackage: {
+        type: String,
+        enum: ['None','Silver', 'Gold', 'Platinum'],
+        default: 'None'
+    },
+    documents: {
+        type: [String],
+        required: false
+    },
+    walletBalance: { type: Number, required: false },
 }, {
     timestamps: true,
 });
 
-const Patient = mongoose.model('Patient', PatientSchema, 'Patient');
+const Patient = mongoose.model('Patient', PatientSchema);
 
 module.exports = Patient;

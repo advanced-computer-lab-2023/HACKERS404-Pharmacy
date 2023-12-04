@@ -10,6 +10,6 @@ const AdminstratorSchema = new Schema({
   timestamps: true,
 });
 
-const Adminstrator = mongoose.model('Adminstrator', AdminstratorSchema, 'Adminstrator');
+const Adminstrator = mongoose.model('Adminstrator', AdminstratorSchema);
 
 module.exports = Adminstrator;

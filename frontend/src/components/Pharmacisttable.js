@@ -21,7 +21,7 @@ const Pharmacisttable = () => {
 
   const handleDeletePharmacist = async (pharmacistId) => {
     try {
-      await axios.delete(`http://localhost:8000/api/adminstrator/removePharmacist/${pharmacistId}`, { withCredentials: true });
+      await axios.delete(`http://localhost:7000/api/adminstrator/removePharmacist/${pharmacistId}`, { withCredentials: true });
       setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== pharmacistId));
     } catch (err) {
       console.error(err);

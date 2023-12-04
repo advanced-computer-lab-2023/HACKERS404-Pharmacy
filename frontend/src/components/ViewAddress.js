@@ -14,7 +14,7 @@ function ViewAddress() {
 
     const fetchAddresses = async () => {
         try {
-            const response = await axios.get(`http://localhost:8000/api/address/getAddresses`, {
+            const response = await axios.get(`http://localhost:7000/api/address/getAddresses`, {
                 params: { userData: userid }
             });
             setAddresses(response.data);
@@ -26,7 +26,7 @@ function ViewAddress() {
     const handleSetCurrentAddress = async (selectedAddress) => {
         try {
             // API call to set the selected address as currentAddress
-            await axios.post(`http://localhost:8000/api/address/setCurrentAddress`, {
+            await axios.post(`http://localhost:7000/api/address/setCurrentAddress`, {
                 userData: userid,
                 currentAddress: selectedAddress
             });

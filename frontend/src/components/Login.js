@@ -28,7 +28,7 @@ function Login() {
         setError(null);
     
         try {
-            const response = await axios.post('http://localhost:8000/api/login', { username, password },{ withCredentials: true });
+            const response = await axios.post('http://localhost:7000/api/login', { username, password },{ withCredentials: true });
             console.log('Server Response:', response.data);
                 if (response.data.message === 'Login successful') {
                 // Set an item in session storage

@@ -14,9 +14,9 @@ const userSchema = new Schema({
     userType: {
         type: String,
         required: true,
-        enum: ["Pharmacist", "Patient","Admin"]
+        enum: ["Pharmacist", "Patient", "Admin", "Doctor"]
     }
 });
 
-const User = mongoose.model('User', userSchema, 'User');
+const User = mongoose.model('User', userSchema);
 module.exports = User;

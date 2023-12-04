@@ -6,7 +6,7 @@ const orderCartSchema = new mongoose.Schema({
 
 });
 
-const OrderCart = mongoose.model('OrderCart', orderCartSchema,'OrderCart');
+const OrderCart = mongoose.model('OrderCart', orderCartSchema);
 
 module.exports = OrderCart;
 

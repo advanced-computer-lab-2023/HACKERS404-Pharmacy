@@ -19,7 +19,7 @@ const MedicinesTable = () => {
   useEffect(() => {
     const fetchMedicines = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/Patient/Medicine', { withCredentials: true });
+        const response = await axios.get('http://localhost:7000/api/Patient/Medicine', { withCredentials: true });
         setMedicines(response.data);
       } catch (err) {
         setError('Error fetching medicines data');
@@ -53,7 +53,7 @@ const MedicinesTable = () => {
   const handleAddToCart = async (medicine, patientid) => {
     try {
       const response = await axios.post(
-        'http://localhost:8000/api/patient/cart/add',
+        'http://localhost:7000/api/patient/cart/add',
         { 
           name: medicine.Name,
           price: medicine.Price,

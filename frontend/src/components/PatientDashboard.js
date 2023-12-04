@@ -22,7 +22,7 @@ function PatientDashboard() {
     const handleLogout = async (event) => {
         event.preventDefault(); 
 
-        await axios.get('http://localhost:8000/api/logout');
+        await axios.get('http://localhost:7000/api/logout');
         
         sessionStorage.removeItem('jwt');
         navigate('/');

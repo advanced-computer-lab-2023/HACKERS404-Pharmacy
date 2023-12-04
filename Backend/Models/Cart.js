@@ -22,6 +22,6 @@ const CartSchema = new Schema({
   timestamps: true,
 });
 
-const Cart = mongoose.model('Cart', CartSchema, 'Cart');
+const Cart = mongoose.model('Cart', CartSchema);
 
 module.exports = Cart;

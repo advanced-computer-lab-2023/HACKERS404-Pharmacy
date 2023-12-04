@@ -36,7 +36,7 @@ const PharmacistSchema = new Schema({
   timestamps: true,
 });
 
-const Pharmacist = mongoose.model('Pharmacist', PharmacistSchema,'Pharmacist');
+const Pharmacist = mongoose.model('Pharmacist', PharmacistSchema);
 
 
 module.exports = Pharmacist;

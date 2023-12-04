@@ -18,7 +18,7 @@ function PharmacistDashboard() {
     const handleLogout = async (event) => {
         event.preventDefault(); 
 
-        await axios.get('http://localhost:8000/api/logout');
+        await axios.get('http://localhost:7000/api/logout');
         
         // Clear the token from sessionStorage
         sessionStorage.removeItem('jwt');

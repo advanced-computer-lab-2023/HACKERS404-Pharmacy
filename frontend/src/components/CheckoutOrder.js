@@ -12,7 +12,7 @@ const CheckoutOrder = () => {
         useEffect(() => {
             const fetchOrder = async () => {
                 try {
-                    const response = await axios.get('http://localhost:8000/api/patient/Order', { withCredentials: true });
+                    const response = await axios.get('http://localhost:7000/api/patient/Order', { withCredentials: true });
                     setCart(response.data);
                 } catch (err) {
                     setError('Error fetching Cart data');

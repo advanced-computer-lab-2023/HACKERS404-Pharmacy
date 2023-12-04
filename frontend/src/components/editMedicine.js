@@ -33,7 +33,7 @@ function EditMedicine() {
       setLoading(true);
 
       // Replace the URL with your API endpoint
-      const response = await axios.put(`http://localhost:8000/api/edit/medicine/${medicineid}`, formData);
+      const response = await axios.put(`http://localhost:7000/api/edit/medicine/${medicineid}`, formData);
       console.log('Data saved:', response.data);
       // Handle success (e.g., display a success message, redirect user, etc.)
     } catch (error) {
