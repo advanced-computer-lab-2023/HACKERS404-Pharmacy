@@ -10,7 +10,7 @@ const medicineStockSchema = new mongoose.Schema({
     stock: {type: Number, required: true}});
 
 
-    const MedicineStock = mongoose.model('MedicineStock', medicineStockSchema,'MedicineStock');
+    const MedicineStock = mongoose.model('MedicineStock', medicineStockSchema);
 
     module.exports = MedicineStock;
 

@@ -23,7 +23,7 @@ const MedicineSchema = new Schema({
   timestamps: true,
 });
 
-const Medicine = mongoose.model('Medicine', MedicineSchema,'Medicine');
+const Medicine = mongoose.model('Medicine', MedicineSchema);
 
 
 module.exports = Medicine;

@@ -27,7 +27,7 @@ function ChangeMyPassword() {
     setLoading(true);
 
     try {
-      const response = await axios.put(`http://localhost:8000/api/adminstrator/changeMyPassword/${userid}`, formData, { withCredentials: true });
+      const response = await axios.put(`http://localhost:7000/api/adminstrator/changeMyPassword/${userid}`, formData, { withCredentials: true });
       console.log('Data saved:', response.data);
 
       if (response.data.message === 'Password changed successfully') {

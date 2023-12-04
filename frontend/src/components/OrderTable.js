@@ -10,7 +10,7 @@ const OrderTable = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const response = await axios.get(`http://localhost:8000/api/patient/order/${patientid}`, { withCredentials: true });
+        const response = await axios.get(`http://localhost:7000/api/patient/order/${patientid}`, { withCredentials: true });
         setOrders(response.data);
       } catch (err) {
         setError('Error fetching orders data');
@@ -23,7 +23,7 @@ const OrderTable = () => {
 
   const handleDeleteOrder = async (orderId) => {
     try {
-      await axios.delete(`http://localhost:8000/api/patient/order/remove/${orderId}`, { withCredentials: true });
+      await axios.delete(`http://localhost:7000/api/patient/order/remove/${orderId}`, { withCredentials: true });
       setOrders(orders.filter((order) => order._id !== orderId));
     } catch (err) {
       console.error(err);

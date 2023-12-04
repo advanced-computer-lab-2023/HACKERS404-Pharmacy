@@ -13,7 +13,7 @@ const MedicinesTable = () => {
   
     const fetchMedicines = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Medicine', { withCredentials: true });
+        const response = await axios.get('http://localhost:7000/api/adminstrator/Medicine', { withCredentials: true });
         setMedicines(response.data);
         setFilteredMedicines(response.data); // Initialize filteredMedicines with all medicines
       } catch (err) {
@@ -48,7 +48,7 @@ const MedicinesTable = () => {
     };
   const handleArchive = async (medicineId) => {
     try {
-      await axios.put(`http://localhost:8000/api/adminstrator/medicine/archive/${medicineId}`, null, { withCredentials: true });
+      await axios.put(`http://localhost:7000/api/adminstrator/medicine/archive/${medicineId}`, null, { withCredentials: true });
       fetchMedicines(); // Refresh the medicine data after archiving
     } catch (err) {
       console.error(err);
@@ -58,7 +58,7 @@ const MedicinesTable = () => {
 
   const handleUnarchive = async (medicineId) => {
     try {
-      await axios.put(`http://localhost:8000/api/adminstrator/medicine/unarchive/${medicineId}`, null, { withCredentials: true });
+      await axios.put(`http://localhost:7000/api/adminstrator/medicine/unarchive/${medicineId}`, null, { withCredentials: true });
       fetchMedicines(); // Refresh the medicine data after unarchiving
     } catch (err) {
       console.error(err);

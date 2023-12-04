@@ -11,7 +11,7 @@
         const handleAddAddress = async () => {
             try {
                 console.log('userid:', userid); // Log the userid for debugging
-                const response = await axios.post(`http://localhost:8000/api/address/addAddress`, {
+                const response = await axios.post(`http://localhost:7000/api/address/addAddress`, {
                     userData: userid,
                     newAddress
                 

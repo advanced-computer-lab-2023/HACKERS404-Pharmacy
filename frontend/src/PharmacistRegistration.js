@@ -38,7 +38,7 @@
         }
         try {
             console.log(data);
-            const response = await axios.post('http://localhost:8000/api/pharmacist/register', data);
+            const response = await axios.post('http://localhost:7000/api/pharmacist/register', data);
             console.log('Data saved:', response.data);
         } catch (error) {
             console.error('Error saving data:', error.response ? error.response.data : error.message);

@@ -31,7 +31,7 @@ function AddMedicine() {
       setLoading(true);
 
       // Replace the URL with your API endpoint
-      const response = await axios.post('http://localhost:8000/api/add/medicine', formData);
+      const response = await axios.post('http://localhost:7000/api/add/medicine', formData);
       console.log('Data saved:', response.data);
       // Handle success (e.g., display a success message, redirect user, etc.)
     } catch (error) {

@@ -25,7 +25,7 @@ function AdmenDashboard() {
     const handleLogout = async (event) => {
         event.preventDefault(); 
 
-        await axios.get('http://localhost:8000/api/logout');
+        await axios.get('http://localhost:7000/api/logout');
         
         // Clear the token from sessionStorage
         sessionStorage.removeItem('jwt');
@@ -36,7 +36,7 @@ function AdmenDashboard() {
     useEffect(() => {
         const fetchUnapprovedPharmacists = async () => {
           try {
-            const response = await axios.get('http://localhost:8000/api/adminstrator/unapproved-pharmacists', { withCredentials: true });
+            const response = await axios.get('http://localhost:7000/api/adminstrator/unapproved-pharmacists', { withCredentials: true });
             console.log('Unapproved Pharmacists:', response.data);
             setPharmacists(response.data);
           } catch (error) {
@@ -49,7 +49,7 @@ function AdmenDashboard() {
     
       const handleApprove = (id) => {
         axios
-          .put(`http://localhost:8000/api/adminstrator/approve-pharmacist/${id}`, { withCredentials: true })
+          .put(`http://localhost:7000/api/adminstrator/approve-pharmacist/${id}`, { withCredentials: true })
           .then((res) => {
             setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));
           })
@@ -60,7 +60,7 @@ function AdmenDashboard() {
     
       const handleReject = async (id) => {
         try {
-          await axios.put(`http://localhost:8000/api/adminstrator/reject-pharmacist/${id}`, { withCredentials: true });
+          await axios.put(`http://localhost:7000/api/adminstrator/reject-pharmacist/${id}`, { withCredentials: true });
           console.log('Pharmacist rejected successfully');
           // Remove the rejected pharmacist from the pharmacists array
           setPharmacists(pharmacists.filter((pharmacist) => pharmacist._id !== id));

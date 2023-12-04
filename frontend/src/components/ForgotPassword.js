@@ -16,7 +16,7 @@ function ForgotPassword() {
         setMessage(null); 
     
         try {
-            const response = await axios.post('http://localhost:8000/request-otp', { email: email.toLowerCase() });
+            const response = await axios.post('http://localhost:7000/request-otp', { email: email.toLowerCase() });
 
           
 

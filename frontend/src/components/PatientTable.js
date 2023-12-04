@@ -8,7 +8,7 @@ const Patienttable = () => {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        const response = await axios.get('http://localhost:8000/api/adminstrator/Patient', { withCredentials: true });
+        const response = await axios.get('http://localhost:7000/api/adminstrator/Patient', { withCredentials: true });
         setPatients(response.data);
       } catch (err) {
         setError('Error fetching Patient data');
@@ -21,7 +21,7 @@ const Patienttable = () => {
 
   const handleDeletePatient = async (patientId) => {
     try {
-      await axios.delete(`http://localhost:8000/api/adminstrator/removePatient/${patientId}`, { withCredentials: true });
+      await axios.delete(`http://localhost:7000/api/adminstrator/removePatient/${patientId}`, { withCredentials: true });
       setPatients(patients.filter((patient) => patient._id !== patientId));
     } catch (err) {
       console.error(err);
@@ -41,8 +41,8 @@ const Patienttable = () => {
             <th>Date Of Birth</th>
             <th>Gender</th>
             <th>MobileNumber</th>
-            <th>Emergency Contact Name</th>
-            <th>Emergency Contact Number</th>
+            <th>Emergency Contact Full Name</th>
+            <th>Emergency Contact Mobile Number</th>
             <th>Emergency Contact Relation</th>
             <th>Action</th>
           </tr>
@@ -56,8 +56,8 @@ const Patienttable = () => {
               <td>{patient.dateOfBirth}</td>
               <td>{patient.gender}</td>
               <td>{patient.mobileNumber}</td>
-              <td>{patient.emergencyContactName}</td>
-              <td>{patient.emergencyContactNumber}</td>
+              <td>{patient.emergencyContactFullName}</td>
+              <td>{patient.emergencyContactMobileNumber}</td>
               <td>{patient.emergencyContactRelation}</td>
               <td>
                 <button onClick={() => handleDeletePatient(patient._id)}>Delete</button>
