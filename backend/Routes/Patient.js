@@ -37,6 +37,44 @@ const registerPatient = async (req, res) => {
   }
 }
 
+const getPatientWallet = async (req, res) => {
+  try {
+    const patientId = req.params.id;
+    const patient = await PatientModel.findById(patientId);
+
+    if (!patient) {
+      return res.status(404).json({ error: 'Patient not found' });
+    }
+    const wallet = patient.Wallet;
+
+    return res.status(200).json({ wallet });
+  }
+  catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+const getPatientCurrentAddress = async (req, res) => {
+  try {
+    const patientId = req.params.id;
+    const patient = await PatientModel.findById(patientId);
+
+    if (!patient) {
+      return res.status(404).json({ error: 'Patient not found' });
+    }
+
+    const address = patient.address;
+
+   return  res.status(200).json({ address });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+
+
 
 const createCart = async (req, res) => {
   try {
@@ -81,7 +119,6 @@ const createCart = async (req, res) => {
     return res.status(500).json({ error: 'Internal Server Error' });
   }
 };
-
 
 const getCart = async (req,res) =>{
    
@@ -175,22 +212,21 @@ const removeOrder = async (req, res) => {
 
 const createOrder = async (req, res) => {
   try {
-    const { orderNumber, name, cartid, amount, price, patientid, totalAmount } = req.body;
+    const { orderNumber, date, address, cartItems, price, patientid, status } = req.body;
 
     // Validate that required fields are provided
-    if (!orderNumber || !name || !cartid || !amount || !price || !patientid || !totalAmount) {
+    if (!orderNumber || !date|| !address || !cartItems || !price || !patientid || !status) {
       return res.status(400).json({ error: 'All fields are required' });
     }
 
     // Create the order
-    const order = await Order.create({
+    const order = await OrderModel.create({
       orderNumber,
-      name,
-      cartid,
-      amount,
+      date,
+      address,
+      cartItems,
       price,
       patientid,
-      totalAmount,
       status: 'Pending', // Default status
     });
 
@@ -214,7 +250,7 @@ const getOrders = async (req, res) => {
   try {
     const patientId = req.params.patientId;
     const orders = await OrderModel.find({ patientid: patientId });
-    res.status(200).json({ orders });
+    res.status(200).json({message: "Here are all teh orders.",  orders });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: 'Internal Server Error' });
@@ -224,7 +260,7 @@ const getOrders = async (req, res) => {
 const getCurrentOrders = async (req, res) => {
   try {
     const patientId = req.params.patientId;
-    const orders = await OrderModel.find({ patientid: patientId, status: 'Pending' });
+    const orders = await OrderModel.find({ patientid: patientId, status: 'Pending' || 'Processing' || 'Shipped' });
     res.status(200).json({ orders });
   } catch (error) {
     console.error(error);
@@ -371,9 +407,9 @@ const checkoutOrder = async (req, res) => {
        const cart = await CartModel.find({patientid:patientId});
        const patient = await PatientModel.findById(patientId);
        const address = patient.address;
-       const name = patient.name;
+       //const name = patient.name;
 
-       const totalPrice = function(){
+       const totalPrice = () => {
         let total = 0;
         cart.forEach((item) => {
           total += item.price * item.amount;
@@ -384,16 +420,18 @@ const checkoutOrder = async (req, res) => {
        const order = await OrderModel.create({
           orderNumber: 1,
           date: Date.now(),
-          address: address ,
+          address: "Madinaty" ,
           cartItems: cart,
-          price: totalPrice,
-          patientid: name,
+          price: totalPrice(),
+          patientid: patientId,
           status: 'Pending',
         });
 
-        res.status(201).json({ message: 'Order created successfully', order });
-        res.status(200).send(order);
+
         await OrderModel.push(order);
+        await CartModel.deleteMany({patientid:patientId});
+        res.status(200).json({ message: 'Order created successfully', order });
+        
   }
   catch(error){
       res.status(400).json({ error: error.message });
@@ -419,7 +457,26 @@ const getOrderbyId = async (req, res) => {
     
 };
 
-module.exports = {registerPatient
+
+
+const getMedicineAlternatives = async(req, res) =>{
+  try{
+       const medicineId = req.params.id;
+       const medicine = await MedicineModel.find(medicineId);
+       const medicineMainActive = medicine.MainActiveIngredient;
+
+       const alternatives = await MedicineModel.find(medicineMainActive);
+       res.status(200).json(alternatives);
+  }catch(error){
+    console.error(error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+}
+
+
+
+module.exports = {registerPatient, getPatientWallet, getPatientCurrentAddress
   , createCart , getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount
   ,createOrder, getOrders,removeOrder,  getOrderbyId,  getCurrentOrders, checkoutOrder
-, payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery, getPatientMedicine };
+, payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery
+, getPatientMedicine, getMedicineAlternatives };

@@ -7,7 +7,7 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine } = require('./Routes/Patient');
+const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine, getMedicineAlternatives } = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -98,6 +98,7 @@ app.put("/api/patient/order/pay/wallet/:id", payOrderWithWallet);
 
 app.put("/api/adminstrator/medicine/archive/:id", archiveMedicine);
 app.put("/api/adminstrator/medicine/unarchive/:id", unArchiveMedicine);
+app.get("api/patient/medicine/alternatives/:id", getMedicineAlternatives);
 
 
 const addressRoutes = require('./Routes/Address');

@@ -11,6 +11,7 @@ const MedicineSchema = new Schema({
   Sales: { type: Number, required: false },
   Picture: { type: String, required: false },
   Use: { type: String, required: false },
+  MainActiveIngredient:{type:String, required: true},
   Status: {  
     type: String,
     required: false,
