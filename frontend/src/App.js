@@ -4,13 +4,15 @@ import { BrowserRouter as Router, Route, Routes, Link as RouterLink } from 'reac
 import PatientRegistration from './PatientRegistration';
 import PharmacistRegistration from './PharmacistRegistration';
 import Administrator from './Administrator';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useNavigate, } from 'react-router-dom';
 import Cookies from 'js-cookie';
 
+import axios from 'axios';
 
 
-import { AppBar, Toolbar, Typography, Button, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
+
+import { AppBar, Toolbar, Typography, Button, ListItemButton , Drawer, List, ListItem, ListItemText} from '@mui/material';
+import { AddCircleOutline, LocalPharmacy, LocalHospital, Person } from '@mui/icons-material';
 
 import MedicinesTable from './components/MedicinesTable';
 import MedicineTableAdmin from './components/MedicineTableAdmin';
@@ -39,31 +41,119 @@ import EditMedicine from './components/editMedicine';
 import AddMedicine from './components/AddMedicine';
 import OrderTable from './components/OrderTable';
 
+import ChangeMyPasswordPharmacist from './components/ChangeMyPaswwordPharmacist';
+import ChangeMypaswwordAdmin from './components/ChangeMypasswrodAdmin';
+import ApprovePharmacits from './components/AproovePharmacists';
 
 
+
+const image = require('./components/Background.jpg');
 
 function App() {
-  return (
+
+  
+  return ( 
+  
     
     <Router>
-      
-      <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
+      <div style={{
+  position: 'absolute',
+  top: '0px',
+  bottom: '0px', // Change 'top' to 'bottom'
+  left: 0,
+  height: '100%',
+  width: '100%',
+  backgroundImage: `url(${image})`,
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundColor: '#f8f8f8',
+  zIndex: 1, // Add this line
+}}>
 
-        <Routes>
+    <AppBar style={{ backgroundColor: '#0066ff' }}>
+        <Toolbar>
+          <Routes>
+            <Route path="/" element={
+              <><Button color="inherit" startIcon={<LocalPharmacy />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 820 }}>
+                  Virtual Pharmacy
+                </Button><Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-pharmacist"
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}>
+                    Register Pharmacist
+                  </Button><Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient"
+                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
+                    Register Patient
+                  </Button></>
+            }/>
+            <Route path="/register-patient" element={
+                <><Button
+                  color="inherit"
+                  startIcon={<Person />}
+                  style={{ fontSize: '18px', marginRight: 900 }}
+                >
+                  Register Patient
+                </Button>
+                <Button
+                  color="inherit"
+                  style={{ marginLeft: 260 }}
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={'/'}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                    Login
+                  </Button></>
+            }/>
+            <Route path="/register-pharmacist" element={
+                <><Button
+                  color="inherit"
+                  startIcon={<LocalHospital />}
+                  style={{ fontSize: '18px', marginRight: 800 }}
+                >
+                  Register Pharmacist
+                </Button>
+                <Button
+                  color="inherit"
+                  style={{ marginLeft: 330 }}
+                  startIcon={<AddCircleOutline />}
+                  component={RouterLink}
+                  to={'/'}
+                  onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                  onMouseOut={(e) => e.currentTarget.style.color = ''}
+                >
+                    Login
+                  </Button></>
+            }/>
+       
+
+             
+
+            
+           
+            
+
+            </Routes>
+           
+        </Toolbar>
+    </AppBar>
+
+    <Routes>
           <Route path="/" element={<Login />} />
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
           <Route path="/pharmacist-dashboard/:userid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
-          <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} />
+          <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} /> 
           <Route path="/patient-dashboard/:userid/:patientid/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/medicine" element={sessionStorage.getItem('jwt')? <MedicineTableAdmin />: <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTableNormal /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/pharmacist"element={sessionStorage.getItem('jwt') ?  <PharmacistTable /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/patient"element={sessionStorage.getItem('jwt') ? <PatientTable /> : <Navigate to="/" />}/>
           <Route path="/admin-dashboard/admin"element={sessionStorage.getItem('jwt') ? <Administrator /> : <Navigate to="/" />}/>
-          <Route path="/admin-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />}/>
-          <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
+          <Route path="/admin-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMypaswwordAdmin /> : <Navigate to="/" />}/>
+          <Route path="/pharmacist-dashboard/:userid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPasswordPharmacist /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/chnageMyPassword"element={sessionStorage.getItem('jwt') ? <ChangeMyPassword /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/cart"  element={sessionStorage.getItem('jwt') ? <Cart /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine/edit/:medicineid" element={sessionStorage.getItem('jwt') ? <EditMedicine /> : <Navigate to="/" />} />
@@ -74,8 +164,15 @@ function App() {
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/:userid/AddAddress" element={<AddAddress />} />
           <Route path="/patient-dashboard/:userid/ViewAddress" element={sessionStorage.getItem('jwt') ? <ViewAddress /> : <Navigate to="/" />} />
-        </Routes>
-      </Container>
+          <Route path="/admin-dashboard/:userid/approvepharmacist"element={sessionStorage.getItem('jwt') ? <ApprovePharmacits /> : <Navigate to="/" />}/>
+
+    </Routes>
+    </div>
+
+    
+
+
+
     </Router>
   );
 }

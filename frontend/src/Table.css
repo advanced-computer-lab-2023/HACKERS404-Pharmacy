@@ -2,15 +2,16 @@
 
 table {
     border-collapse: collapse;
-    width: 100%;
-    border-radius: 10px; 
     font-family: 'Open Sans', sans-serif; /* Increased border radius for a more rounded look */
+    
   }
   
   th, td {
     border: 1px solid #afc5ed;
     text-align: left;
-    padding: 8px;
+    padding: '10px';
+    font-family: 'Open Sans';
+    font-weight: 700;
   }
   
   th {
@@ -18,8 +19,11 @@ table {
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
   }
-.pharmacist-table td {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 700;
-    border-radius: 20px;
-}
+  tr{
+    background-color: '#0066ff';
+     color: '#f6f8ff'; 
+     text-align: 'left';
+      border-radius: '25px';
+  }
+  
+

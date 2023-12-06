@@ -50,17 +50,7 @@ const PatientDashboard = () => {
 
   return (
     <div
-      style={{
-        position: 'absolute',
-        top: '64px',
-        left: 0,
-        height: '100%',
-        width: '100%',
-        backgroundImage: `url(${image})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundColor: '#f8f8f8',
-      }}
+      
     >
       <AppBar style={{ backgroundColor: '#0066ff' }}>
         <Toolbar>
@@ -89,8 +79,8 @@ const PatientDashboard = () => {
       <Container
         maxWidth="sm"
         style={{
-          marginLeft: 40,
-          marginTop: 50,
+          margin: '150px auto',
+
           backgroundColor: '#f8f8f8',
           padding: '0em',
           borderRadius: '15px',

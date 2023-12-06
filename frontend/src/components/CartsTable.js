@@ -1,14 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
-import image from './Medicine.jpg';
-import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy } from '@mui/icons-material';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import {
+  AppBar,
+  Typography,
+  Button,
+  Toolbar,
+  Container,
+  Grid
+} from '@mui/material';
+import { AddCircleOutline, Person, LocalHospital,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import '../Table.css';
+
+
+const image = require('./Background.png');
 
 const Cartstable = () => {
-  const { patientid } = useParams();
+  const {userid, patientid } = useParams();
   const [cart, setCart] = useState([]);
   const [error, setError] = useState(null);
+
+  const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
 
   useEffect(() => {
     const fetchCart = async () => {
@@ -25,6 +37,16 @@ const Cartstable = () => {
 
     fetchCart();
   }, [patientid]);
+
+  useEffect(() => {
+    // Disable scrolling when the component mounts
+    document.body.style.overflow = 'hidden';
+  
+    // Re-enable scrolling when the component is unmounted
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, []);
 
   const incrementCartAmount = async (id) => {
     try {
@@ -72,11 +94,45 @@ const Cartstable = () => {
   };
 
   return (
-    <div>
-      <h1>Carts Information</h1>
-      {error && <p>{error}</p>}
+    <div
+    style={{
+      position: 'absolute',
+      top: '64px',
+      left: 0,
+      height: '100%',
+      width: '100%',
+      backgroundImage: `url(${image})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundColor: '#f8f8f8',
+    }}
+  >
+    <AppBar style={{ backgroundColor: '#0066ff' }}>
+      <Toolbar>
+        <Button
+          color="inherit"
+          startIcon={<LocalHospital />}
+          style={{ fontSize: '18px', marginRight: 900 }}
+        >
+        Cart Information
+        </Button>
 
-      <table>
+        <Button
+          color= "inherit"
+          style={{ marginLeft: 200 }}
+          startIcon={<AddCircleOutline />}
+          component={RouterLink}
+          to={patientDashboard}
+          onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+          onMouseOut={(e) => e.currentTarget.style.color = ''}
+        >
+          Back
+        </Button>
+      </Toolbar>
+    </AppBar>
+    {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+
+      <table style={{ width: '70%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
         <thead>
           <tr>
             <th>Name</th>
@@ -94,8 +150,8 @@ const Cartstable = () => {
           </tr>
         </thead>
         <tbody>
-          {cart.map((cartItem) => (
-            <tr key={cartItem._id}>
+          {cart.map((cartItem, index) => (
+            <tr key={cartItem._id} style={{ color:'#4d8aff' ,borderBottom: '1px solid #ddd', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
               <td>{cartItem.name}</td>
               <td>{cartItem.price}</td>
               <td>{cartItem.description}</td>
@@ -107,17 +163,17 @@ const Cartstable = () => {
               <td>{cartItem.use}</td>
               <td>{cartItem.amount}</td>
               <td>
-                <a href="#" onClick={(e) => { e.preventDefault(); incrementCartAmount(cartItem._id); }}>
+                <a href="#"  style={{ backgroundColor: '#f44336', color: 'white', borderRadius: '4px', cursor: 'pointer', padding: '10px 20px' }} onClick={(e) => { e.preventDefault(); incrementCartAmount(cartItem._id); }}>
                   +
                 </a>
               </td>
               <td>
-                <a href="#" onClick={(e) => { e.preventDefault(); decrementCartAmount(cartItem._id); }}>
+                <a href="#"  style={{ backgroundColor: '#f44336', color: 'white',borderRadius: '4px', cursor: 'pointer', padding: '10px 20px' }} onClick={(e) => { e.preventDefault(); decrementCartAmount(cartItem._id); }}>
                   -
                 </a>
               </td>
               <td>
-                <a href="#" onClick={(e) => { e.preventDefault(); removeFromCart(cartItem._id); }}>
+                <a href="#"   style={{ color: 'red' }} onClick={(e) => { e.preventDefault(); removeFromCart(cartItem._id); }}>
                   Remove
                 </a>
               </td>

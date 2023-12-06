@@ -9,8 +9,8 @@ import {
   Container,
   Grid
 } from '@mui/material';
-import { AddCircleOutline, Person, LocalHospital,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
-
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import '../Table.css';
 const image = require('./Background.png');
 
 
@@ -75,7 +75,7 @@ const Pharmacisttable = () => {
         <Toolbar>
           <Button
             color="inherit"
-            startIcon={<LocalHospital />}
+            startIcon={<PersonSearch />}
             style={{ fontSize: '18px', marginRight: 900 }}
           >
           Pharmacist Information
@@ -94,31 +94,31 @@ const Pharmacisttable = () => {
           </Button>
         </Toolbar>
       </AppBar>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <table style={{ width: '50%', marginTop: '20px',marginLeft: '20px', borderCollapse: 'collapse', borderRadius: '25px' }}>
+      {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+      <table style={{ width: '50%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
         <thead>
-          <tr style={{ backgroundColor: '#0066ff', color: '#f6f8ff',  textAlign: 'left', borderRadius: '25px'  }}>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Username</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Name</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Email</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Date Of Birth</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Hourly Rate</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Affiliation</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Educational Background</th>
-            <th style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>Action</th>
+          <tr >
+            <th >Username</th>
+            <th >Name</th>
+            <th >Email</th>
+            <th >Date Of Birth</th>
+            <th >Hourly Rate</th>
+            <th >Affiliation</th>
+            <th >Educational Background</th>
+            <th >Action</th>
           </tr>
         </thead>
         <tbody>
         {pharmacists.map((pharmacist, index) => (
               <tr key={pharmacist._id} style={{ color:'#4d8aff' ,borderBottom: '1px solid #ddd', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.username}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.name}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.email}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.dateOfBirth}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.hourlyRate}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.affiliation}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>{pharmacist.educationalBackground}</td>
-                <td style={{ padding: '10px', fontFamily: 'Open Sans', fontWeight: 700 }}>
+                <td >{pharmacist.username}</td>
+                <td >{pharmacist.name}</td>
+                <td >{pharmacist.email}</td>
+                <td >{pharmacist.dateOfBirth}</td>
+                <td >{pharmacist.hourlyRate}</td>
+                <td >{pharmacist.affiliation}</td>
+                <td >{pharmacist.educationalBackground}</td>
+                <td >
                   <button style={{ backgroundColor: '#f44336', color: 'white', border: 'none', cursor: 'pointer', padding: '10px 20px' }} onClick={() => handleDeletePharmacist(pharmacist._id)}>Delete</button>
                 </td>
               </tr>

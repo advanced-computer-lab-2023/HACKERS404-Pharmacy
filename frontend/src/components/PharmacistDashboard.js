@@ -1,5 +1,5 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, Accessibility } from '@mui/icons-material';
+import { AddCircleOutline, Accessibility, Person, Medication, ManageAccounts } from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -28,29 +28,59 @@ function PharmacistDashboard() {
     
     return (
         <div>
-            <AppBar>
-                <Toolbar>
-                
-                    <Button onClick={handleLogout}  variant="h1" style={{ flexGrow: 1, marginRight: 1200 }} component={RouterLink} to={Login}>
-                        Logout
-                    </Button>
-               
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Medicine}>
-                        View Medicine
-                    </Button>
+            
 
-                    <Button color="inherit" style={{  marginLeft: 40 }} startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
-                        Change Password
-                    </Button>
-                  
+            <AppBar style={{ backgroundColor: '#0066ff' }}>
+        <Toolbar>
+            <Button
+            color="inherit"
+            startIcon={<Person />}
+            style={{ fontSize: '18px', marginRight: 900 }}
+            >
+            Pharmacist Dashboard 
+            </Button>
 
+            <Button
+            color= "inherit"
+            style={{ marginLeft: 190 }}
+            startIcon={<AddCircleOutline />}
+            onClick={handleLogout}
+            component={RouterLink}
+            to={Login}
+            onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+            onMouseOut={(e) => e.currentTarget.style.color = ''}
+            >
+            Logout
+            </Button>
+        </Toolbar>
+        </AppBar>
+        <Container
+        maxWidth="sm"
+        style={{
+            margin: '150px auto',
 
-                    
-                </Toolbar>
-            </AppBar>
-            <Container style={{ marginTop: '2em', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '8px' }}>
-                
-            </Container>
+            backgroundColor: '#f8f8f8',
+            padding: '0em',
+            borderRadius: '15px',
+            boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)',
+        }}
+        >
+        <div className="container">
+        <div className="dashboard-buttons">
+            {/* Dashboard buttons */}
+            <a href={Medicine} className="dashboard-button">
+            <Medication className="dashboard-button-icon" />
+            <span className="dashboard-button-label">View Medicine</span>
+            </a>
+        
+            <a href={ChangeMyPassword} className="dashboard-button">
+            <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Change your password</span>
+            </a>
+        
+        </div>
+        </div>
+        </Container>
         </div>
     );
 }

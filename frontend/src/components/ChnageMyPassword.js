@@ -1,6 +1,6 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
-import { AppBar, Typography, Button, Toolbar, Container, Grid, TextField,CircularProgress } from '@mui/material';
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
@@ -17,6 +17,10 @@ function ChangeMyPassword() {
     newPassword: '',
   });
   const PatientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+  const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
+  const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
+  const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
+  const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
 
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -71,17 +75,7 @@ function ChangeMyPassword() {
     }
   };
   return (
-       <div style={{
-            position: 'absolute',
-            top: '64px',
-            left: 0,
-            height: '100%',
-            width: '100%',
-            backgroundImage: `url(${image})`, // Replace with the actual path to your image
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundColor: '#f8f8f8',
-        }}>
+       <div >
             <AppBar style={{ backgroundColor: '#0066ff' }}>
                 <Toolbar>
                     <Button color="inherit" startIcon={<ManageAccounts />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 950 }}>
@@ -100,35 +94,97 @@ function ChangeMyPassword() {
                     </Button>
                 </Toolbar>
             </AppBar>
-            <Container maxWidth="sm" style={{ marginLeft: 40, marginTop: 50, backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
-              <form onSubmit={handleSubmit}>
-              
-                <Grid container spacing={3} direction="column">
-                  <Grid item>
-                  <label htmlFor="username" style={{ fontSize: '20px', color: '#333' }}>Current Password</label>
-                  <br>
-                  </br>
 
-                    <TextField label="Enter your current password" name="oldPassword" type="password" required onChange={handleChange} fullWidth />
-                  </Grid>
-                  <Grid item>
-                  <label htmlFor="password" style={{ fontSize: '20px', color: '#333' }}>New Password</label>
-                  <br>
-                  </br>
-                    <TextField label="Enter your new password" name="newPassword" type="password" required onChange={handleChange} fullWidth />
-                  </Grid>
-                  <Grid item>
-                    <Button type="submit" variant="contained" color="primary" disabled={loading}>
-                      {loading ? <CircularProgress size={24} /> : 'Change Password'}
-                    </Button>
-                  </Grid>
-                </Grid>
-              </form>
-              <div>
-                {success && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>Password changed successfully!</p>}
-                {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
-              </div>
-               </Container>
+            <Grid container spacing={12}>
+            <Grid item xs={3}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '110px', marginLeft: '100px'}}>
+                    <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigation Bar" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={PatientDashboard}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Medicine}>
+                        <ListItemButton>
+                          <ListItemText primary="Medicine" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Cart}>
+                        <ListItemButton>
+                          <ListItemText primary="Cart" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={OrderTable}>
+                        <ListItemButton>
+                          <ListItemText primary="Order" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeMyPassword}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Paper>
+                
+              </Grid>
+
+              <Grid item xs={6}>
+                <Container maxWidth="sm" style={{ marginTop: 150, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                  <form onSubmit={handleSubmit}>
+                    <Grid container spacing={3} direction="column">
+                      <Grid item>
+                        <label htmlFor="username" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>Current Password</label>
+                        <br>
+                        </br>
+                        <TextField label="Enter your current password" name="oldPassword" type="password" required onChange={handleChange} fullWidth />
+                      </Grid>
+                      <Grid item>
+                        <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif'  }}>New Password</label>
+                        <br>
+                        </br>
+                        <TextField label="Enter your new password" name="newPassword" type="password" required onChange={handleChange} fullWidth />
+                      </Grid>
+                      <Grid item>
+                        
+
+                        <button 
+                        type="submit" 
+                        disabled={loading} 
+                        style={{ 
+                            backgroundColor: '#56cdf1', 
+                            color: 'black', 
+                            padding: '15px 32px', 
+                            textAlign: 'center', 
+                            textDecoration: 'none', 
+                            display: 'inline-block', 
+                            fontSize: '16px', 
+                            margin: '4px 0px', 
+                            cursor: 'pointer',
+                            transition: 'background-color 0.3s ease',
+                            borderRadius: '4px',
+
+                        }}
+                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#56cdf1'}
+                    >
+                        {loading ? 'Changing' : 'Change Password'}
+                    </button>
+                      </Grid>
+                    </Grid>
+                  </form>
+                  <div>
+                    {success && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>Password changed successfully!</p>}
+                    {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+                  </div>
+                </Container>
+              </Grid>
+            </Grid>
             
            
         </div>

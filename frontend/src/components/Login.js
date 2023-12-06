@@ -76,37 +76,10 @@ useEffect(() => {
     };
 
     return (
-        <div style={{
-            position: 'absolute',
-            top: '64px',
-            left: 0,
-            height: '100%',
-            width: '100%',
-            backgroundImage: `url(${image})`, // Replace with the actual path to your image
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundColor: '#f8f8f8',
-        }}>
-            <AppBar style={{ backgroundColor: '#0066ff' }}>
-                <Toolbar>
-                    <Button color="inherit" startIcon={<LocalPharmacy />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 820 }}>
-                        Virtual Pharmacy
-                    </Button>
-                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-pharmacist"  
-                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
-                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
-                        Register Pharmacist
-                    </Button>
-                    <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient"
-                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
-                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
-                        Register Patient 
-                    </Button>
-                </Toolbar>
-            </AppBar>
-            <Container maxWidth="sm" style={{ marginLeft: 40, marginTop: 50, backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+        <div >
+            <Container maxWidth="sm" style={{ margin: '150px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
                  <form onSubmit={handleLogin}>
-                 <label htmlFor="username" style={{ fontSize: '20px', color: '#333' }}>Username</label>
+                 <label htmlFor="username" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Username</label>
                     <br></br>
                     <input 
                         type="text" 
@@ -118,7 +91,7 @@ useEffect(() => {
                         style={{ marginBottom: '20px', padding: '10px', fontSize: '16px', width: '100%', borderRadius: '4px' }}
                     />
                     <br></br>
-                    <label htmlFor="password" style={{ fontSize: '20px', color: '#333' }}>Password</label>
+                    <label htmlFor="password" style={{ fontSize: '20px', color: '#333', fontFamily: 'Arial, sans-serif' }}>Password</label>
                     <br></br>
                     <input 
                         type="password" 
