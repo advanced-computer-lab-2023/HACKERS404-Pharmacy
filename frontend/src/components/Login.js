@@ -92,10 +92,14 @@ useEffect(() => {
                     <Button color="inherit" startIcon={<LocalPharmacy />}  style={{ flexGrow: 1,fontSize: '18px',  marginRight: 820 }}>
                         Virtual Pharmacy
                     </Button>
-                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-pharmacist">
+                    <Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-pharmacist"  
+                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
                         Register Pharmacist
                     </Button>
-                    <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient">
+                    <Button color="inherit" startIcon={<Person />} component={RouterLink} to="/register-patient"
+                    onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+                    onMouseOut={(e) => e.currentTarget.style.color = ''}>
                         Register Patient 
                     </Button>
                 </Toolbar>
@@ -143,7 +147,7 @@ useEffect(() => {
                             borderRadius: '4px',
 
                         }}
-                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'darkblue'}
+                        onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
                     >
                         {loading ? 'Logging in...' : 'Login'}
@@ -159,9 +163,15 @@ useEffect(() => {
                          Forgot password?
                      </RouterLink>
                      </p>
+
+                     {error && 
+                         <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>
+                             {error}
+                         </p>
+                     }
                </Container>
             
-            {error && <p>{error}</p>}
+           
         </div>
     );
 }
