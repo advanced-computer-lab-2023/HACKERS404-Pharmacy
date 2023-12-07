@@ -8,7 +8,7 @@ const path = require('path');
 
 
 const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine, getMedicineAlternatives } = require('./Routes/Patient');
-const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist} = require('./Routes/Pharmacist');
+const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist, viewPharmacistWallet, updatePharmacistWallet} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword, updateMedicine, addMedicine ,archiveMedicine, unArchiveMedicine } = require("./Routes/Adminstrator");
@@ -99,6 +99,9 @@ app.put("/api/patient/order/pay/wallet/:id", payOrderWithWallet);
 app.put("/api/adminstrator/medicine/archive/:id", archiveMedicine);
 app.put("/api/adminstrator/medicine/unarchive/:id", unArchiveMedicine);
 app.get("api/patient/medicine/alternatives/:id", getMedicineAlternatives);
+
+app.get("/api/pharmacist/wallet/:id", viewPharmacistWallet);
+app.put("/api/pharmacist/wallet/:id", updatePharmacistWallet);
 
 
 const addressRoutes = require('./Routes/Address');

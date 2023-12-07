@@ -18,6 +18,11 @@ const CartSchema = new Schema({
     required: false,
     ref: "Patient"
   },
+  medicineid: {
+    type: mongoose.Types.ObjectId,
+    required: false,
+    ref: "Medicine"
+  },
 }, {
   timestamps: true,
 });

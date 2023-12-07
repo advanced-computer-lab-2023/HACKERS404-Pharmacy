@@ -190,6 +190,14 @@ const removeOrder = async (req, res) => {
     const orderId = req.params.id;
 
     // Find and remove the order by ID
+    const order = await OrderModel.findById(orderId);
+    const cart = order.cartItems
+
+    cart.forEach(async (cart) => {
+      const medicine = await MedicineModel.findById(cart.medicineid);
+      medicine.stock += cart.amount;
+    });
+ 
     const removedOrder = await OrderModel.findByIdAndDelete(orderId);
 
     if (removedOrder) {
@@ -404,39 +412,52 @@ const getPatientMedicine = async (req, res) => {
 };
 
 const checkoutOrder = async (req, res) => {
-  try{
-       const patientId = req.params.id;
-       const cart = await CartModel.find({patientid:patientId});
-       const patient = await PatientModel.findById(patientId);
-       const address = patient.address;
-       //const name = patient.name;
+  try {
+    const patientId = req.params.id;
+    const cart = await CartModel.find({ patientid: patientId });
+    const patient = await PatientModel.findById(patientId);
+    const address = patient.address;
 
-       const totalPrice = () => {
-        let total = 0;
-        cart.forEach((item) => {
-          total += item.price * item.amount;
-        });
-        return total;
-      };
+    const totalPrice = () => {
+      let total = 0;
+      cart.forEach((item) => {
+        total += item.price * item.amount;
+      });
+      return total;
+    };
 
-       const order = await OrderModel.create({
-          orderNumber: 1,
-          date: Date.now(),
-          address: "Madinaty" ,
-          cartItems: cart,
-          price: totalPrice(),
-          patientid: patientId,
-          status: 'Pending',
-        });
+    const order = await OrderModel.create({
+      orderNumber: 1,
+      date: Date.now(),
+      address: address,
+      cartItems: cart,
+      price: totalPrice(),
+      patientid: patientId,
+      status: 'Pending',
+    });
 
 
-        await OrderModel.push(order);
-        await CartModel.deleteMany({patientid:patientId});
-        res.status(200).json({ message: 'Order created successfully', order });
-        
-  }
-  catch(error){
-      res.status(400).json({ error: error.message });
+
+    // Update medicine stock
+    cart.forEach(async (cart) => {
+      const medicine = await MedicineModel.findById(cart.medicineid);
+      if (medicine) {
+        medicine.stock -= item.amount;
+        await medicine.save();
+      }
+
+      if(medicine.Stock === 0){
+        //send email to admin/pharmacist
+      }
+    });
+
+    
+
+    await OrderModel.push(order);
+    await CartModel.deleteMany({ patientid: patientId });
+    res.status(200).json({ message: 'Order created successfully', order });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 };
 
@@ -475,10 +496,45 @@ const getMedicineAlternatives = async(req, res) =>{
   }
 }
 
+const addPrescriptionMedicineToCart = async (req, res) => {
+  try{
+    const { name, price, description, details, stock, sales, picture, use, amount, patientid } = req.body;
+
+    // Check if a cart item with the same name and patientid already exists
+    const existingCartItem = await CartModel.findOne({ name: name, patientid: patientid });
+
+    if (existingCartItem) {
+      // If the item exists, update the amount by incrementing it by 1
+      existingCartItem.amount += 1;
+      await existingCartItem.save();
+      res.status(200).json({ message: 'Cart item updated successfully', cartItem: existingCartItem });
+    } else {
+      // If the item doesn't exist, create a new cart item
+      const cartItem = await CartModel.create({
+        name,
+        price,
+        description,
+        details,
+        stock,
+        sales,
+        picture,
+        use,
+        amount,
+        patientid,
+      });
+
+      res.status(201).json({ message: 'Cart item created successfully', cartItem });
+    }
+  }
+  catch(error){
+    console.error(error);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
 
 
 module.exports = {registerPatient, getPatientWallet, getPatientCurrentAddress
   , createCart , getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount
   ,createOrder, getOrders,removeOrder,  getOrderbyId,  getCurrentOrders, checkoutOrder
 , payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery
-, getPatientMedicine, getMedicineAlternatives };
+, getPatientMedicine, getMedicineAlternatives, addPrescriptionMedicineToCart};

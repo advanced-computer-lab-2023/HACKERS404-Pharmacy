@@ -96,6 +96,37 @@ const registerPharmacist = async (req, res) => {
   }
 };
 
+const viewPharmacistWallet = async (req, res) => {
+  try {
+    const pharmacist = await PharmacistModel.findById(req.params.id);
+    if (!pharmacist) {
+      return res.status(404).json({ error: 'Pharmacist not found' });
+    }
 
+   return  res.status(200).json({message: "Pharmacist wallet", wallet: pharmacist.wallet});
 
-module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist};
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+const updatePharmacistWallet = async (req, res) => {
+  try {
+    const pharmacist = await PharmacistModel.findById(req.params.id);
+    if (!pharmacist) {
+      return res.status(404).json({ error: 'Pharmacist not found' });
+    }
+
+    pharmacist.wallet += pharmacist.hourlyRate * req.body.hours;
+    await pharmacist.save();
+    return  res.status(200).json({message: "Pharmacist wallet updated", wallet: pharmacist.wallet});
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+};
+
+module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist
+  , viewPharmacistWallet, updatePharmacistWallet};
