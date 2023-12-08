@@ -102,7 +102,7 @@ const PatientDashboard = () => {
           </a>
           <a href={ChangeMyPassword} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">ChangeMyPassword</span>
+            <span className="dashboard-button-label">Change Password</span>
           </a>
         
         </div>

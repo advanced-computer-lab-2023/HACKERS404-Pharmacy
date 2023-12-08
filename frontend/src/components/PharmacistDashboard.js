@@ -75,7 +75,7 @@ function PharmacistDashboard() {
         
             <a href={ChangeMyPassword} className="dashboard-button">
             <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">Change your password</span>
+            <span className="dashboard-button-label">Change password</span>
             </a>
         
         </div>

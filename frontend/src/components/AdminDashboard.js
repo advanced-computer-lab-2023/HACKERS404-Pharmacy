@@ -94,7 +94,7 @@ function AdmenDashboard() {
     </a>
     <a href={ChangeMyPassword} className="dashboard-button">
     <ManageAccounts className="dashboard-button-icon" />
-      <span className="dashboard-button-label">Change your password</span>
+      <span className="dashboard-button-label">Change password</span>
     </a>
     <a href={Patient} className="dashboard-button">
     <PersonSearch className="dashboard-button-icon" />
@@ -102,7 +102,7 @@ function AdmenDashboard() {
     </a>
     <a href={AproovePharmacits} className="dashboard-button">
     <AddTask className="dashboard-button-icon" />
-      <span className="dashboard-button-label">Aproove Pharmacits</span>
+      <span className="dashboard-button-label">Approve Pharmacits</span>
     </a>
     
   

@@ -101,7 +101,7 @@ function ChangeMyPassword() {
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
-                          <ListItemText primary="Navigation Bar" />
+                          <ListItemText primary="Navigate" />
                         </ListItemButton>              
                       </ListItem>   
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={PatientDashboard}>
