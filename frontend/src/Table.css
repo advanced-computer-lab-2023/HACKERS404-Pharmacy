@@ -25,5 +25,31 @@ table {
      text-align: 'left';
       border-radius: '25px';
   }
-  
+  /* CSS Style for a Nice Text Box */
+.text-box-nice {
+  width: 300px; /* Set the width of the text box */
+  padding: 10px; /* Add padding for internal spacing */
+  font-size: 16px; /* Set the font size */
+  border: 1px solid #ddd; /* Add a border with a light color */
+  border-radius: 5px; /* Round the corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add a subtle box shadow */
+  outline: none; /* Remove default outline on focus */
+}
+
+.text-box-nice:hover,
+.text-box-nice:focus {
+  border-color: #4CAF50; /* Change border color on hover and focus */
+}
+/* CSS Style for a Pretty Link */
+.pretty-link {
+  color: #3498db; /* Set the link color */
+  text-decoration: none; /* Remove underline */
+  font-weight: bold; /* Make the link text bold */
+  transition: color 0.3s ease; /* Smooth color transition on hover */
+}
+
+.pretty-link:hover {
+  color: #2075c1; /* Change link color on hover */
+}
+
 

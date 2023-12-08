@@ -1,0 +1,60 @@
+/* MedicinesTable.css */
+
+/* Apply the 3D effect to the table */
+.table-3d-effect {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 800px; /* Set a maximum width for the table if needed */
+    margin: 20px auto; /* Center the table and add spacing */
+    background: linear-gradient(45deg, #f2f2f2, #e0e0e0); /* Gradient for background color */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.15); /* Box shadow for the 3D effect */
+  }
+  
+  /* Style for table cells */
+  .table-3d-effect td, .table-3d-effect th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd; /* Border between rows */
+  }
+  
+  /* Style for the header row */
+  .table-3d-effect th {
+    background-color: #4CAF50; /* Header background color */
+    color: white;
+  }
+  
+  /* Hover effect for table rows */
+  .table-3d-effect tbody tr:hover {
+    background-color: #f5f5f5; /* Hover background color */
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background-image: url('/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/Background.jpg'); /* Replace with the path to your image */
+    background-size: cover;
+    background-position: center;
+    font-family: 'Arial', sans-serif; /* Set a default font family */
+  }
+  /* Button Styles */
+.button-nice {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #4CAF50; /* Green background color */
+    color: #fff; /* White text color */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition on hover */
+  }
+  
+  .button-nice:hover {
+    background-color: #45a049; /* Darker green on hover */
+    color: #fff; /* White text color on hover */
+  }
+  
+  

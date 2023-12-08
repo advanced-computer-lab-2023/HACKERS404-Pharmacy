@@ -3,6 +3,8 @@ import axios from 'axios';
 import image from './Medicine.jpg';
 import { Link } from 'react-router-dom';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
+import '/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/MedicineTable.css' ;
+
 
 
 
@@ -59,26 +61,28 @@ const MedicinesTable = () => {
       <input
         id="SearchText"
         type="text"
+        className="text-box-nice"
         name="firstname"
         value={searchText}
         onChange={(e) => setSearchText(e.target.value)}
       />
        
-      <button id="SearchButton" type="button" onClick={handleSearchUse}>
+      <button className="button-nice"id="SearchButton" type="button" onClick={handleSearchUse}>
         Search by use
       </button>
-      <button id="SearchButton" type="button" onClick={handleSearchName}>
+      <button className="button-nice"id="SearchButton" type="button" onClick={handleSearchName}>
         Search by name
       </button>
-      <button id="AllButton" type="button" onClick={handleViewAll}>
+      <button className="button-nice"id="AllButton" type="button" onClick={handleViewAll}>
         View All
       </button>
       <Link to="/patient-dashboard/medicine/add">
-        <button>Add Medicine</button>
+        <button className="button-nice">Add Medicine</button>
       </Link>
-      
 
-      <table>
+      
+      
+      <table className='table-3d-effect' style={{textAlign :'center'}}>
         <thead>
           <tr>
             <th>Name</th>
@@ -103,10 +107,10 @@ const MedicinesTable = () => {
                 <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
               </td>
               <td>
-                <Link to={"/patient-dashboard/medicine/edit/"+medicine._id}>edit</Link> 
+                <Link to={"/patient-dashboard/medicine/edit/"+medicine._id} className='pretty-link'>edit</Link> 
               </td>
               <td>
-              <button id="AllButton" type="button" onClick={handleShowMedicine}>
+              <button className="button-nice"id="AllButton" type="button" onClick={handleShowMedicine}>
                 show
               </button>
               </td>
@@ -120,7 +124,6 @@ const MedicinesTable = () => {
         <div>
           <h1>Medicine Details</h1>
           <p>Name: {medicineToShow.Name}</p>
-          
           <p>Price: {medicineToShow.Price}</p>
           <p>Stock: {medicineToShow.Stock}</p>
           <p>Sales: {medicineToShow.Sales}</p>

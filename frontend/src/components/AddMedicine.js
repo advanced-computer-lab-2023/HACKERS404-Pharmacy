@@ -76,7 +76,7 @@ function AddMedicine() {
           <TextField label="Sales" name="Sales" type="number" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Picture" name="Picture" required onChange={handleChange} fullWidth />
+        <TextField type="file" label="Picture" name="Picture" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
           <TextField label="Use" name="Use" required onChange={handleChange} fullWidth />
