@@ -49,9 +49,7 @@ const PatientDashboard = () => {
   };
 
   return (
-    <div
-      
-    >
+    <div >
       <AppBar style={{ backgroundColor: '#0066ff' }}>
         <Toolbar>
           <Button

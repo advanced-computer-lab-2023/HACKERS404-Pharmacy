@@ -38,31 +38,7 @@ function AdmenDashboard() {
 
     return (
         <div>
-            <AppBar>
-                <Toolbar>
-                    <Button onClick={handleLogout} variant="h1" style={{ flexGrow: 1, marginRight: 830 }} component={RouterLink} to={Login}>
-                        Logout
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Medicine}>
-                        view Medicine
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Admin}>
-                        Admin
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Pharmacist}>
-                        view Pharmacist
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Patient}>
-                        view Patient
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
-                        Change Password
-                    </Button>
-                    
-                  
-                    
-                </Toolbar>
-            </AppBar>
+            
      
         
 
