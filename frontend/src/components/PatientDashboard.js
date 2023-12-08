@@ -17,11 +17,13 @@ const image = require('./Background.png');
 
 const PatientDashboard = () => {
   const { userid, patientid } = useParams();
+  const {patientID} = useParams();
   const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
   const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
   const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
   const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
   const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
+  const [balance, setBalance] = useState(0);
 
   const navigate = useNavigate();
 
@@ -30,6 +32,13 @@ const PatientDashboard = () => {
 
      // Add this to the top of your Login component
     useEffect(() => {
+      axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
+          .then((res) => {
+              setBalance(res.data);
+          })
+          .catch((error) => {
+              console.error(error);
+          });
     // Disable scrolling when the component mounts
     document.body.style.overflow = 'hidden';
   
@@ -106,6 +115,27 @@ const PatientDashboard = () => {
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">ChangeMyPassword</span>
           </a>
+          <a href={ChangeMyPassword} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Change Address</span>
+          </a>
+          <a href={ChangeMyPassword} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Order History</span>
+          </a>
+          <a href={ChangeMyPassword} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Track My Orders</span>
+          </a>
+          <a href={ChangeMyPassword} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Check Wallet</span>
+          </a>
+          <a href={ViewAddress} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Current Address</span>
+          </a>
+          <label>Wallet Balance: {balance} EGP</label>
         
         </div>
       </div>

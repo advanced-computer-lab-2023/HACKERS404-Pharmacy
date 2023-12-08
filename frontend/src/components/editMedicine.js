@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
+import '/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/MedicineTable.css' ;
+
 
 function EditMedicine() {
   const {medicineid} = useParams();
@@ -46,28 +48,29 @@ function EditMedicine() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Typography variant="h4" gutterBottom>
-        Edit Medicine
+      <Typography variant="h4" gutterBottom style={{ marginBottom: '20px' }}>
+        Add Medicine
       </Typography>
-      {error && <Typography color="error">{error}</Typography>}
+      {error && <Typography color="error" style={{ marginBottom: '10px' }}>{error}</Typography>}
       <Grid container spacing={3} direction="column">
         <Grid item>
-          <TextField label="Name" name="Name" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Name" name="Name" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Price" name="Price" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Price" name="Price" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Description" name="Description" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Description" name="Description" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Details" name="Details" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Details" name="Details" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
           <TextField
             label="Stock"
             name="Stock"
             type="number"
+            className='textbox-nice'
             required
             onChange={handleChange}
             fullWidth
@@ -75,22 +78,38 @@ function EditMedicine() {
           />
         </Grid>
         <Grid item>
-          <TextField label="Sales" name="Sales" type="number" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Sales" name="Sales" type="number" required onChange={handleChange} fullWidth />
         </Grid>
         <Grid item>
-          <TextField label="Picture" name="Picture" required onChange={handleChange} fullWidth />
+          <TextField
+            type="file"
+            label="Picture"
+            name="Picture"
+            className='textbox-nice'
+            required
+            onChange={handleChange}
+            fullWidth
+            InputLabelProps={{ shrink: true }}
+          />
         </Grid>
         <Grid item>
-          <TextField label="Use" name="Use" required onChange={handleChange} fullWidth />
+          <TextField className = 'textbox-nice' label="Use" name="Use" required onChange={handleChange} fullWidth />
         </Grid>
-        <Grid item>
-          <Button type="submit" variant="contained" color="primary" disabled={loading}>
+        <Grid item style={{ marginTop: '20px' }}>
+          <Button
+            type="submit"
+            variant="contained"
+            color="primary"
+            disabled={loading}
+            style={{ textTransform: 'none' }}
+          >
             {loading ? 'Submitting...' : 'Submit'}
           </Button>
         </Grid>
       </Grid>
     </form>
   );
-}
+};
+
 
 export default EditMedicine;

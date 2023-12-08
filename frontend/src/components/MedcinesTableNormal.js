@@ -55,7 +55,7 @@ const MedicinesTable = () => {
 
   
   return (
-    <div>
+    <div style={{textAlign : 'center'}}>
       <h1>Medicines Information</h1>
       {error && <p>{error}</p>}
       <input
@@ -64,6 +64,7 @@ const MedicinesTable = () => {
         className="text-box-nice"
         name="firstname"
         value={searchText}
+        style={{textAlign:'center'}}
         onChange={(e) => setSearchText(e.target.value)}
       />
        
