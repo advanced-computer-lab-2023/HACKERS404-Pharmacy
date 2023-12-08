@@ -50,6 +50,8 @@ function PatientRegistration() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setLoading(true);
+
     try {
       const response = await axios.post('http://localhost:7000/api/register-patient', formData);
       console.log('Data saved:', response.data);
@@ -57,9 +59,11 @@ function PatientRegistration() {
 
     } catch (error) {
       console.error('Error saving data:', error);
-      setError('Error saving data:', error.response ? error.response.data : error.message);
+      setError('Error saving data', error.response ? error.response.data : error.message);
 
-    }
+    }finally {
+      setLoading(false);
+  }
   };
   
   
@@ -131,7 +135,7 @@ function PatientRegistration() {
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0066ff'}
                     >
-                        {loading ? 'loading...' : 'Register'}
+                        {loading ? 'Registering...' : 'Register'}
                     </button>        
                     </Grid>
 

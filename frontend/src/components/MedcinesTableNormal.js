@@ -3,7 +3,7 @@ import axios from 'axios';
 import image from './Medicine.jpg';
 import { Link } from 'react-router-dom';
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import '/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/MedicineTable.css' ;
+import './MedicineTable.css' ;
 
 
 

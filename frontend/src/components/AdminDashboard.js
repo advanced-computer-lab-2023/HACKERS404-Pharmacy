@@ -38,31 +38,7 @@ function AdmenDashboard() {
 
     return (
         <div>
-            <AppBar>
-                <Toolbar>
-                    <Button onClick={handleLogout} variant="h1" style={{ flexGrow: 1, marginRight: 830 }} component={RouterLink} to={Login}>
-                        Logout
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Medicine}>
-                        view Medicine
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Admin}>
-                        Admin
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Pharmacist}>
-                        view Pharmacist
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={Patient}>
-                        view Patient
-                    </Button>
-                    <Button color="inherit" startIcon={<AddCircleOutline />} component={RouterLink} to={ChangeMyPassword}>
-                        Change Password
-                    </Button>
-                    
-                  
-                    
-                </Toolbar>
-            </AppBar>
+            
      
         
 
@@ -118,7 +94,7 @@ function AdmenDashboard() {
     </a>
     <a href={ChangeMyPassword} className="dashboard-button">
     <ManageAccounts className="dashboard-button-icon" />
-      <span className="dashboard-button-label">Change your password</span>
+      <span className="dashboard-button-label">Change password</span>
     </a>
     <a href={Patient} className="dashboard-button">
     <PersonSearch className="dashboard-button-icon" />
@@ -126,7 +102,7 @@ function AdmenDashboard() {
     </a>
     <a href={AproovePharmacits} className="dashboard-button">
     <AddTask className="dashboard-button-icon" />
-      <span className="dashboard-button-label">Aproove Pharmacits</span>
+      <span className="dashboard-button-label">Approve Pharmacits</span>
     </a>
     
   

@@ -58,9 +58,7 @@ const PatientDashboard = () => {
   };
 
   return (
-    <div
-      
-    >
+    <div >
       <AppBar style={{ backgroundColor: '#0066ff' }}>
         <Toolbar>
           <Button
@@ -113,7 +111,7 @@ const PatientDashboard = () => {
           </a>
           <a href={ChangeMyPassword} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">ChangeMyPassword</span>
+            <span className="dashboard-button-label">Change Password</span>
           </a>
           <a href={ChangeMyPassword} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />

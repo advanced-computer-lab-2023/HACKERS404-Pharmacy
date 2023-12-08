@@ -31,7 +31,7 @@
   body {
     margin: 0;
     padding: 0;
-    background-image: url('/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/Background.jpg'); /* Replace with the path to your image */
+    background-image: url('./Background.jpg'); /* Replace with the path to your image */
     background-size: cover;
     background-position: center;
     font-family: 'Arial', sans-serif; /* Set a default font family */
