@@ -47,9 +47,9 @@ const getPatientWallet = async (req, res) => {
     if (!patient) {
       return res.status(404).json({ error: 'Patient not found' });
     }
-    const wallet = patient.Wallet;
+    const wallet = patient.walletBalance;
 
-    return res.status(200).json({ wallet });
+    return res.status(200).json({ Wallet: wallet });
   }
   catch (error) {
     console.error(error);

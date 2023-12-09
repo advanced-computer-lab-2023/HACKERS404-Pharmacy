@@ -17,7 +17,6 @@ const image = require('./Background.png');
 
 const PatientDashboard = () => {
   const { userid, patientid } = useParams();
-  const {patientID} = useParams();
   const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
   const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
   const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
@@ -32,9 +31,9 @@ const PatientDashboard = () => {
 
      // Add this to the top of your Login component
     useEffect(() => {
-      axios.get(`http://localhost:7000/patient/getWalletBalance/${patientid}`)
+      axios.get(`http://localhost:7000/api/patient/getWalletBalance/${patientid}`)
           .then((res) => {
-              setBalance(res.data);
+              setBalance(res.data.Wallet);
           })
           .catch((error) => {
               console.error(error);
