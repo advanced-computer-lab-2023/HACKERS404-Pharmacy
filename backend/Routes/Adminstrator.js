@@ -131,6 +131,7 @@ const removePharmacist = async (req, res) => {
    try {
       const pharmacistId = req.params.id; // Extract the pharmacist ID from the request parameters
       const deletedPharmacist = await PharmacistModel.findByIdAndDelete(pharmacistId);
+      const user = await userModel.findByIdAndDelete(  deletedPharmacist.userData)
 
       if (!deletedPharmacist) {
          return res.status(404).json({ message: 'Pharmacist not found' });
@@ -147,6 +148,8 @@ const removePatient = async (req, res) => {
    try {
       const patientId = req.params.id; // Extract the patient ID from the request parameters
       const deletedPatient = await PatientModel.findByIdAndDelete(patientId);
+      const user = await userModel.findByIdAndDelete(  deletedPatient.userData)
+
 
       if (!deletedPatient) {
          return res.status(404).json({ message: 'Patient not found' });

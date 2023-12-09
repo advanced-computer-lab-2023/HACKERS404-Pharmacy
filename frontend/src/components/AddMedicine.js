@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Button, TextField, Typography, Grid } from '@mui/material';
-import '/Users/youssefossama/Desktop/semester 7/ACL/Project/HACKERS404-Pharmacy/frontend/src/components/MedicineTable.css' ;
+import './MedicineTable.css' ;
 
 
 

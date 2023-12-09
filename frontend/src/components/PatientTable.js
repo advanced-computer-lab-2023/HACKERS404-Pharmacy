@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
-import {
-  AppBar,
-  Typography,
-  Button,
-  Toolbar,
-  Container,
-  Grid
-} from '@mui/material';
+import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
+
 import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
 
@@ -17,7 +11,12 @@ const image = require('./Background.png');
 const Patienttable = () => {
   const { userid } = useParams();
   const AdminDashboard = `/admin-dashboard/${userid}`;
-
+  const Medicine = `/admin-dashboard/medicine`;
+  const Pharmacist = `/admin-dashboard/pharmacist`;
+  const Patient = `/admin-dashboard/patient`;
+  const ChangeMyPassword = `/patient-dashboard/${userid}/chnageMyPassword`;
+  const Adminstrator = '/admin-dashboard/admin';
+  const ApprovePharmacist = `/admin-dashboard/${userid}/approvepharmacist`;
 
   const [patients, setPatients] = useState([]);
   const [error, setError] = useState(null);
@@ -57,17 +56,7 @@ const Patienttable = () => {
 
   return (
     <div
-    style={{
-      position: 'absolute',
-      top: '64px',
-      left: 0,
-      height: '100%',
-      width: '100%',
-      backgroundImage: `url(${image})`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundColor: '#f8f8f8',
-    }}
+   
   >
     <AppBar style={{ backgroundColor: '#0066ff' }}>
       <Toolbar>
@@ -92,42 +81,110 @@ const Patienttable = () => {
         </Button>
       </Toolbar>
     </AppBar>
-      {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
-      <table style={{ width: '50%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
-        <thead>
-          <tr>
-            <th>Username</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Date Of Birth</th>
-            <th>Gender</th>
-            <th>MobileNumber</th>
-            <th>Emergency Contact Full Name</th>
-            <th>Emergency Contact Mobile Number</th>
-            <th>Emergency Contact Relation</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {patients.map((patient, index) => (
-            <tr key={patient._id}   style={{ color:'#4d8aff' ,borderBottom: '1px solid #ddd', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}> 
-              <td>{patient.username}</td>
-              <td>{patient.name}</td>
-              <td>{patient.email}</td>
-              <td>{patient.dateOfBirth}</td>
-              <td>{patient.gender}</td>
-              <td>{patient.mobileNumber}</td>
-              <td>{patient.emergencyContactFullName}</td>
-              <td>{patient.emergencyContactMobileNumber}</td>
-              <td>{patient.emergencyContactRelation}</td>
-              <td>
-                <button style={{ backgroundColor: '#f44336', color: 'white', border: 'none', cursor: 'pointer', padding: '10px 20px' }} onClick={() => handleDeletePatient(patient._id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+    <Grid container spacing={2}>
+            <Grid item xs={1.6}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
+                    <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigate" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={AdminDashboard}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Medicine}>
+                        <ListItemButton>
+                          <ListItemText primary="Medicine" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Pharmacist}>
+                        <ListItemButton>
+                          <ListItemText primary="Pharmacist" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Patient}>
+                        <ListItemButton>
+                          <ListItemText primary="Patient" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Adminstrator}>
+                        <ListItemButton>
+                          <ListItemText primary="Adminstrator" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={ApprovePharmacist}>
+                        <ListItemButton>
+                          <ListItemText primary="Approve Pharmacist" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeMyPassword}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Paper>
+                
+              </Grid>
+
+              <Grid item xs={10.3}>
+              <Container  style={{ maxWidth: '2000px' ,marginTop: 80, marginRight: 30, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+
+                    <table style={{  marginRight: 10}}>
+                      <thead>
+                        <tr>
+                          <th>Username</th>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Date Of Birth</th>
+                          <th>Gender</th>
+                          <th>MobileNumber</th>
+                          <th>Emergency Contact Full Name</th>
+                          <th>Emergency Contact Mobile Number</th>
+                          <th>Emergency Contact Relation</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {patients.map((patient, index) => (
+                          <tr key={patient._id}   style={{color:'#4d8aff' , backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}> 
+                            <td>{patient.username}</td>
+                            <td>{patient.name}</td>
+                            <td>{patient.email}</td>
+                            <td>{patient.dateOfBirth}</td>
+                            <td>{patient.gender}</td>
+                            <td>{patient.mobileNumber}</td>
+                            <td>{patient.emergencyContactFullName}</td>
+                            <td>{patient.emergencyContactMobileNumber}</td>
+                            <td>{patient.emergencyContactRelation}</td>
+                            <td>
+                            <button 
+                                      type="submit" 
+                                      style={{  cursor: 'pointer',
+                                      transition: 'background-color 0.3s ease', backgroundColor: '#f44336', color: 'white', borderRadius: '4px',     padding: '10px 20px' }} 
+                                    
+                                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
+                                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f44336'}
+                                      onClick={() => handleDeletePatient(patient._id)}
+
+                                  >
+                                      Delete
+                                  </button>              </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    </Container>
+              </Grid>
+              </Grid>
+              {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+
     </div>
+    
   );
 };
 

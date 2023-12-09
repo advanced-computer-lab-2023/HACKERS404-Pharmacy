@@ -1,29 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&display=swap');
 
 table {
-    border-collapse: collapse;
     font-family: 'Open Sans', sans-serif; /* Increased border radius for a more rounded look */
+    color: white;
+    border-collapse: collapse;
+    border-radius: 10px; /* Adjust the value as needed */
+    overflow: hidden; 
+
+    
+    
+
+    
+
     
   }
   
   th, td {
-    border: 1px solid #afc5ed;
-    text-align: left;
-    padding: '10px';
+    text-align: center;
     font-family: 'Open Sans';
     font-weight: 700;
+
+    border: 1px solid #ddd;
+    padding: 8px;
+
+    
+
   }
   
   th {
     background-color: #1666ff;
     font-family: 'Open Sans', sans-serif;
     font-weight: 700;
+    text-align: center;
+    
+    
+    
+
+
   }
   tr{
     background-color: '#0066ff';
      color: '#f6f8ff'; 
-     text-align: 'left';
-      border-radius: '25px';
+     text-align: center;
+     width:70%;
+
+
   }
   /* CSS Style for a Nice Text Box */
 .text-box-nice {
