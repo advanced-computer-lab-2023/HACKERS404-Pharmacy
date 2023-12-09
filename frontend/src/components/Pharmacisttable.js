@@ -84,7 +84,7 @@ const Pharmacisttable = () => {
       </AppBar>
       <Grid container spacing={12}>
             <Grid item xs={2}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '45%', marginLeft: '10%'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
@@ -132,7 +132,7 @@ const Pharmacisttable = () => {
               </Grid>
 
               <Grid item xs={9}>
-                <Container  style={{  marginTop: 80, marginLeft: 20, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
                 <table style={{ width: '100%' }}>
                     <thead>
                       <tr >
@@ -160,7 +160,7 @@ const Pharmacisttable = () => {
                             <button 
                         type="submit" 
                         style={{  cursor: 'pointer',
-                        transition: 'background-color 0.3s ease', backgroundColor: '#f44336', color: 'white', borderRadius: '4px',     padding: '10px 20px' }} 
+                        transition: 'background-color 0.3s ease',alignContent: 'center' ,backgroundColor: '#f44336', color: 'white', borderRadius: '4px',     padding: '15% 15%' }} 
                        
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f44336'}
@@ -178,7 +178,7 @@ const Pharmacisttable = () => {
                 </Container>
               </Grid>
             </Grid>
-      {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+      {error && <p style={{ color: 'blue', fontSize: '18px' }}>{error}</p>}
      
     </div>
   );
