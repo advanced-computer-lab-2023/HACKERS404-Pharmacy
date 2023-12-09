@@ -3,6 +3,8 @@ import { AddCircleOutline, Accessibility, Person, Medication, ManageAccounts } f
 import {Link as RouterLink, useParams} from 'react-router-dom';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+
 
 
 
@@ -12,8 +14,27 @@ function PharmacistDashboard() {
 
     const Medicine = `/pharmacist-dashboard/medicine`;
     const ChangeMyPassword = `/pharmacist-dashboard/${userid}/chnageMyPassword`;
+    const [balance, setBalance] = useState(0);
 
     const Login = `/`;
+
+
+    useEffect(() => {
+        axios.get(`http://localhost:7000/api/patient/getWalletBalance/${userid}`)
+            .then((res) => {
+                setBalance(res.data.Wallet);
+            })
+            .catch((error) => {
+                console.error(error);
+            });
+      // Disable scrolling when the component mounts
+      document.body.style.overflow = 'hidden';
+    
+      // Re-enable scrolling when the component is unmounted
+      return () => {
+        document.body.style.overflow = 'auto';
+      };
+        }, []);
 
     const handleLogout = async (event) => {
         event.preventDefault(); 
@@ -77,6 +98,7 @@ function PharmacistDashboard() {
             <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Change password</span>
             </a>
+            <label>Wallet Balance: {balance} EGP</label>
         
         </div>
         </div>
