@@ -32,7 +32,7 @@ const PatientDashboard = () => {
 
      // Add this to the top of your Login component
     useEffect(() => {
-      axios.get(`http://localhost:8000/patient/getWalletBalance/${patientID}`)
+      axios.get(`http://localhost:7000/patient/getWalletBalance/${patientID}`)
           .then((res) => {
               setBalance(res.data);
           })
