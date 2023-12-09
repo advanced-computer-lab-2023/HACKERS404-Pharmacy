@@ -102,7 +102,7 @@ const Pharmacisttable = () => {
                         </ListItemButton>
                       </ListItem>
                       <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Pharmacist}>
-                        <ListItemButton>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
                           <ListItemText primary="Pharmacist" />
                         </ListItemButton>
                       </ListItem>
@@ -122,7 +122,7 @@ const Pharmacisttable = () => {
                         </ListItemButton>
                       </ListItem>
                       <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeMyPassword}>
-                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                        <ListItemButton>
                           <ListItemText primary="Change Password" />
                         </ListItemButton>
                       </ListItem>
