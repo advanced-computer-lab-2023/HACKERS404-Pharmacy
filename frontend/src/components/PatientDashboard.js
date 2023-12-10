@@ -106,7 +106,7 @@ const PatientDashboard = () => {
           </a>
           <a href={OrderTable} className="dashboard-button">
           <ShoppingCartCheckout className="dashboard-button-icon" />
-            <span className="dashboard-button-label">View Order</span>
+            <span className="dashboard-button-label">Past Orders</span>
           </a>
           <a href={ChangeMyPassword} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
@@ -118,22 +118,10 @@ const PatientDashboard = () => {
           </a>
           <a href={ChangeMyPassword} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">Order History</span>
-          </a>
-          <a href={ChangeMyPassword} className="dashboard-button">
-          <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">Track My Orders</span>
-          </a>
-          <a href={ChangeMyPassword} className="dashboard-button">
-          <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">Check Wallet</span>
-          </a>
-          <a href={ViewAddress} className="dashboard-button">
-          <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">Current Address</span>
+            <span className="dashboard-button-label">Track My Order(s)</span>
           </a>
           <label>Wallet Balance: {balance} EGP</label>
-        
+          <label>Current Address: </label>
         </div>
       </div>
       </Container>
