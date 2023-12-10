@@ -9,20 +9,20 @@ import React, { useState, useEffect } from 'react';
 
 
 function PharmacistDashboard() {
-    const {userid} = useParams();
+    const {userid, pharmacistid} = useParams();
     const navigate = useNavigate(); 
 
     const Medicine = `/pharmacist-dashboard/medicine`;
-    const ChangeMyPassword = `/pharmacist-dashboard/${userid}/chnageMyPassword`;
+    const ChangeMyPassword = `/pharmacist-dashboard/${userid}/${pharmacistid}/chnageMyPassword`;
     const [balance, setBalance] = useState(0);
 
     const Login = `/`;
 
 
     useEffect(() => {
-        axios.get(`http://localhost:7000/api/patient/getWalletBalance/${userid}`)
+        axios.get(`http://localhost:7000/api/pharmacist/wallet/${pharmacistid}`)
             .then((res) => {
-                setBalance(res.data.Wallet);
+                setBalance(res.data.walletBalance);
             })
             .catch((error) => {
                 console.error(error);
@@ -98,6 +98,8 @@ function PharmacistDashboard() {
             <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Change password</span>
             </a>
+            <br>
+            </br>
             <label>Wallet Balance: {balance} EGP</label>
         
         </div>

@@ -17,7 +17,7 @@ const Pharmacisttable = () => {
   const Medicine = `/admin-dashboard/medicine`;
   const Pharmacist = `/admin-dashboard/pharmacist`;
   const Patient = `/admin-dashboard/patient`;
-  const ChangeMyPassword = `/patient-dashboard/${userid}/chnageMyPassword`;
+  const ChangeMyPassword = `/admin-dashboard/${userid}/chnageMyPassword`;
   const Adminstrator = '/admin-dashboard/admin';
   const ApprovePharmacist = `/admin-dashboard/${userid}/approvepharmacist`;
 

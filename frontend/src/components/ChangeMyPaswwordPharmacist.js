@@ -11,12 +11,12 @@ const image = require('./Background.png');
 
 
 function ChangeMyPassword() {
-  const { userid} = useParams();
+  const { userid, pharmacistid} = useParams();
   const [formData, setFormData] = useState({
     oldPassword: '',
     newPassword: '',
   });
-  const PharmacistDashboard = `/pharmacist-dashboard/${userid}`;
+  const PharmacistDashboard = `/pharmacist-dashboard/${userid}/${pharmacistid}`;
   const Medicine = `/pharmacist-dashboard/medicine`;
   const ChangeMyPassword = `/pharmacist-dashboard/${userid}/chnageMyPassword`;
 
