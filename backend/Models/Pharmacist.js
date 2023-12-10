@@ -31,7 +31,9 @@ const PharmacistSchema = new Schema({
  medicalDegree: {
     type: String,
     required: true,
- }
+ },
+ walletBalance: { type: Number, required: false },
+}, {
 }, {
   timestamps: true,
 });
