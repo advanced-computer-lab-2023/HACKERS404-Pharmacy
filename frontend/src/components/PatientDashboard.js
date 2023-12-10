@@ -21,7 +21,9 @@ const PatientDashboard = () => {
   const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
   const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
   const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
-  const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
+  //const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
+  const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderhistory`;
+  const trackOrders = `/patient-dashboard/${userid}/${patientid}/OrderTable`;
   const [balance, setBalance] = useState(0);
 
   const navigate = useNavigate();
@@ -116,7 +118,7 @@ const PatientDashboard = () => {
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Change Address</span>
           </a>
-          <a href={ChangeMyPassword} className="dashboard-button">
+          <a href={trackOrders} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Track My Order(s)</span>
           </a>
