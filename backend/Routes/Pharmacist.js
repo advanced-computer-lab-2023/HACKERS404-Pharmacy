@@ -103,7 +103,7 @@ const viewPharmacistWallet = async (req, res) => {
       return res.status(404).json({ error: 'Pharmacist not found' });
     }
 
-   return  res.status(200).json({message: "Pharmacist wallet", walletBalance: pharmacist.walletBalance});
+    res.status(200).json({message: "Pharmacist wallet", walletBalance: pharmacist.walletBalance});
 
   } catch (error) {
     console.error(error);
@@ -120,7 +120,7 @@ const updatePharmacistWallet = async (req, res) => {
 
     pharmacist.wallet += pharmacist.hourlyRate * req.body.hours;
     await pharmacist.save();
-    return  res.status(200).json({message: "Pharmacist wallet updated", wallet: pharmacist.wallet});
+    res.status(200).json({message: "Pharmacist wallet updated", wallet: pharmacist.wallet});
 
   } catch (error) {
     console.error(error);

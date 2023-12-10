@@ -23,6 +23,8 @@ const PatientDashboard = () => {
   const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
   const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
   const [balance, setBalance] = useState(0);
+  const [Adress, setAdress] = useState(null);
+
 
   const navigate = useNavigate();
 
@@ -34,6 +36,14 @@ const PatientDashboard = () => {
       axios.get(`http://localhost:7000/api/patient/getWalletBalance/${patientid}`)
           .then((res) => {
               setBalance(res.data.Wallet);
+          })
+          .catch((error) => {
+              console.error(error);
+          });
+
+          axios.get(`http://localhost:7000/api/patient/currentadress/${patientid}`)
+          .then((res) => {
+              setAdress(res.data.Adress);
           })
           .catch((error) => {
               console.error(error);
@@ -120,8 +130,8 @@ const PatientDashboard = () => {
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Track My Order(s)</span>
           </a>
-          <label>Wallet Balance: {balance} EGP</label>
-          <label>Current Address: </label>
+          <label>Wallet Balance:<br></br> {balance} EGP</label>
+          <label>Current Address: <br></br>{Adress} </label>
         </div>
       </div>
       </Container>

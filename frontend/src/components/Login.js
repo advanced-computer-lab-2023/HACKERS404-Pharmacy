@@ -53,7 +53,7 @@ useEffect(() => {
                         navigate(`/admin-dashboard/${userid}`);
                         break;
                     case 'Pharmacist':
-                        navigate(`/pharmacist-dashboard/${userid}`);
+                        navigate(`/pharmacist-dashboard/${userid}/${Id}`);
                         break;
                     case 'Patient':
                         navigate(`/patient-dashboard/${userid}/${Id}`);

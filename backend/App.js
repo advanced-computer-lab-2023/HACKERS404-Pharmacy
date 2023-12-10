@@ -7,7 +7,7 @@ const multer = require('multer');
 const path = require('path');
 
 
-const {registerPatient,removeOrder,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine, getMedicineAlternatives, getPatientWallet } = require('./Routes/Patient');
+const {registerPatient,removeOrder,getPatientCurrentAddress,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine, getMedicineAlternatives, getPatientWallet } = require('./Routes/Patient');
 const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist, viewPharmacistWallet, updatePharmacistWallet} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
@@ -104,6 +104,11 @@ app.get("api/patient/medicine/alternatives/:id", getMedicineAlternatives);
 app.get("/api/pharmacist/wallet/:id", viewPharmacistWallet);
 app.put("/api/pharmacist/wallet/:id", updatePharmacistWallet);
 
+app.get("/api/patient/currentadress/:id", getPatientCurrentAddress);
+
+
+
+
 
 const addressRoutes = require('./Routes/Address');
 app.use('/api/address', addressRoutes);
@@ -119,3 +124,4 @@ app.use('/reset-password', resetRoutes);
 app.listen(port, () => {
   console.log(`Server is listening on port ${port}`);
 });
+

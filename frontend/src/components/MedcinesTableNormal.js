@@ -33,7 +33,7 @@ const MedicinesTable = () => {
   }, []);
 
   const handleSearchUse = () => {
-    const filtered = medicines.filter((medicine) => medicine.use && medicine.use.includes(searchText));
+    const filtered = medicines.filter((medicine) => medicine.Use && medicine.Use.includes(searchText));
     setFilteredMedicines(filtered);
   };
   const handleSearchName = () => {
@@ -103,7 +103,7 @@ const MedicinesTable = () => {
               <td>{medicine.Name}</td>
               <td>{medicine.Price}</td>
               <td>{medicine.Description}</td>
-              <td>{medicine.use}</td>
+              <td>{medicine.Use}</td>
               <td>
                 <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
               </td>

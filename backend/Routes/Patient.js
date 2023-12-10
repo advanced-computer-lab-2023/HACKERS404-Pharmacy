@@ -66,9 +66,9 @@ const getPatientCurrentAddress = async (req, res) => {
       return res.status(404).json({ error: 'Patient not found' });
     }
 
-    const address = patient.address;
+    const address = patient.currentAddress;
 
-   return  res.status(200).json({ address });
+   return  res.status(200).json({ Adress: address });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: 'Internal Server Error' });
