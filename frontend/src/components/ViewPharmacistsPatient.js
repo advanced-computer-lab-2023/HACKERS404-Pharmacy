@@ -70,32 +70,17 @@ const ViewPharmacistsPatient = () => {
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/medicine`}>
                         <ListItemButton>
-                          <ListItemText primary="Medicine" />
+                          <ListItemText primary="Medicines" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/viewPharmacists`}>
                         <ListItemButton style={{backgroundColor: '#56cdf1'}}>
-                          <ListItemText primary="Pharmacist" />
+                          <ListItemText primary="Pharmacists" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Patient" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Adminstrator" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={``}>
-                        <ListItemButton>
-                          <ListItemText primary="Approve Pharmacist" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={``}>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/chnageMyPassword`}>
                         <ListItemButton>
                           <ListItemText primary="Change Password" />
                         </ListItemButton>
@@ -137,7 +122,8 @@ const ViewPharmacistsPatient = () => {
                         transition: 'background-color 0.3s ease',alignContent: 'center' ,backgroundColor: '#0000ff', color: 'white', borderRadius: '4px',     padding: '15% 15%' }} 
                        
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
-                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#f44336'}
+                        onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0000ff'}
+                        onClick={() => window.location.href=`/patient-dashboard/${userid}/${patientid}/viewPharmacists/${pharmacist._id}/${pharmacist.userData}`}
 
                     >
                         Chat
