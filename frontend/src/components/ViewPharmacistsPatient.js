@@ -122,7 +122,7 @@ const ViewPharmacistsPatient = () => {
                        
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0000ff'}
-                        onClick={() => window.location.href=`/patient-dashboard/${userid}/${patientid}/viewPharmacists/${pharmacist._id}/${pharmacist.userData}`}
+                        onClick={() => window.location.href=`/patient-dashboard/${userid}/${patientid}/viewPharmacists/${pharmacist.userData}/${pharmacist._id}`}
 
                     >
                         Chat
