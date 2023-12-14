@@ -48,13 +48,34 @@ function ChatRoom({patientView}){
         .catch((error) => console.error(error));
     };
 
+    useEffect(() => {
+        if(userid && docID){
+            const docRef = doc(firestore, "ChatRooms", docID);
+            const docSnapshot = getDoc(docRef)
+            .then((e) => {
+                if(e.exists()){
+                    setFirestoreData(e.data());
+                    setAllMessages(e.data().messages);
+                }
+            })
+            .catch(error => console.error(error));
+        }
+    });
+
     const handleFormSubmit = async (e) => {
         e.preventDefault();
+        console.log(`The Message Is: ${message}`);
+        const docRef = doc(firestore, "ChatRooms", docID);
+        firestoreData.messages.push({body: message, senderID: userid});
+        await updateDoc(docRef, firestoreData);
+        const chatContainer = document.getElementById('chat-container');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        setMessage("");
     };
 
     return (
         <div>
-            <Container id="chat-container" style={{overflowY: 'auto', maxHeight: '70vh'}}>
+            <Container id="chat-container" style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowY: 'auto', maxHeight: '70vh' }}>
                 {allMessages.map((message) => (
                     <div style={{
                         backgroundColor: patientView && message.senderID === userid ? '#4073FF' : !patientView && message.senderID === userid ? '#4073FF' : '#AF38EB',
