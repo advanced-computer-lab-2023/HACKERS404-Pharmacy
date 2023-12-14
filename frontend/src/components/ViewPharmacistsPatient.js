@@ -5,7 +5,6 @@ import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProg
 
 import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
-const image = require('./Background.png');
 
 const ViewPharmacistsPatient = () => {
     const { userid, patientid } = useParams();
