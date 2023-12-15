@@ -165,6 +165,7 @@ function App() {
           <Route path="/patient-dashboard/:userid/:patientid/order" element={sessionStorage.getItem('jwt') ? <OrderTable /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/viewPharmacists" element={sessionStorage.getItem('jwt') ? <ViewPharmacistsPatient/> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/viewPharmacists/:pharmacistUserId/:pharmacistid" element={sessionStorage.getItem('jwt') ? <ChatRoom patientView={true}/> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewPatients/chatWithPatient/:patientUserId/:patientid" element={sessionStorage.getItem('jwt') ? <ChatRoom patientView={false}/> : <Navigate to="/" />} />
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
