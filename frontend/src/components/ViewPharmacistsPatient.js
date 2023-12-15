@@ -90,30 +90,24 @@ const ViewPharmacistsPatient = () => {
               </Grid>
 
               <Grid item xs={9}>
-                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
                 <table style={{ width: '100%' }}>
                     <thead>
                       <tr >
-                        <th >Username</th>
                         <th >Name</th>
                         <th >Email</th>
-                        <th >Date Of Birth</th>
                         <th >Hourly Rate</th>
                         <th >Affiliation</th>
-                        <th >Educational Background</th>
                         <th >Action</th>
                       </tr>
                     </thead>
                     <tbody>
                     {pharmacists.map((pharmacist, index) => (
                           <tr key={pharmacist._id} style={{ color:'#4d8aff' , backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
-                            <td >{pharmacist.username}</td>
                             <td >{pharmacist.name}</td>
                             <td >{pharmacist.email}</td>
-                            <td >{pharmacist.dateOfBirth}</td>
                             <td >{pharmacist.hourlyRate}</td>
                             <td >{pharmacist.affiliation}</td>
-                            <td >{pharmacist.educationalBackground}</td>
                             <td >
                             <button 
                         type="submit" 

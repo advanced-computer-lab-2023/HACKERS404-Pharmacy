@@ -46,6 +46,7 @@ import ChangeMypaswwordAdmin from './components/ChangeMypasswrodAdmin';
 import ApprovePharmacits from './components/AproovePharmacists';
 import ViewPharmacistsPatient from './components/ViewPharmacistsPatient';
 import ChatRoom from './ChatRoom';
+import ViewPatientsPharmacist from './components/ViewPatientsPharmacist';
 
 
 
@@ -146,6 +147,7 @@ function App() {
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
           <Route path="/pharmacist-dashboard/:userid/:pharmacistid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewPatients" element={sessionStorage.getItem('jwt') ? <ViewPatientsPharmacist/> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} /> 
           <Route path="/patient-dashboard/:userid/:patientid/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
