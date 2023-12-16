@@ -8,9 +8,13 @@ import {
   Toolbar,
   Container,
   Grid,
+<<<<<<< HEAD
   TextField,
   Table,
   TableBody,
+=======
+  TextField
+>>>>>>> 0c3e211ab0ad5976b4be434971483e3128047ea3
 } from '@mui/material';
 import { AddCircleOutline, Person, LocalHospital,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
@@ -19,12 +23,18 @@ import '../Table.css';
 const image = require('./Background.png');
 
 const Cartstable = () => {
-    const [sales, setSales] = useState([]);
+  const { userid , patientid} = useParams();
+    const [salesData, setSales] = useState([]);
     const [error, setError] = useState(null);
     const [dateFilter, setDateFilter] = useState('');
     const [medicineFilter, setMedicineFilter] = useState('');
+<<<<<<< HEAD
     const {userid, patientid } = useParams();
     const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+=======
+    const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+
+>>>>>>> 0c3e211ab0ad5976b4be434971483e3128047ea3
 
     useEffect(() => {
         const fetchSales = async () => {
@@ -62,7 +72,11 @@ const Cartstable = () => {
     };
 
 
+<<<<<<< HEAD
     const filteredSalesData = sales.filter((sales) => {
+=======
+    const filteredSalesData = salesData.filter((sales) => {
+>>>>>>> 0c3e211ab0ad5976b4be434971483e3128047ea3
         if (dateFilter && !sales.name.includes(dateFilter)) {
             return false;
         }
