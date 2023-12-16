@@ -24,8 +24,6 @@ import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
 //import ViewAddress from './components/ViewAddress';
-import SalesReport from './components/SalesReport';
-
 
 
 import ResetPassword from './components/ResetPassword';
@@ -55,7 +53,8 @@ import ViewDoctors from './components/ViewDoctors';
 import OrderHistory from './components/orderHistory';
 import TrackOrders from './components/OrderTable';
 import CheckoutOrder from './components/CheckoutOrder';
-import ChatWithDoctor from './components/ChatWithDoctor';
+
+import SalesRepot from './components/SalesReport1';
 
 
 
@@ -80,6 +79,7 @@ function App() {
   backgroundPosition: 'center',
   backgroundColor: '#f8f8f8',
   zIndex: 1, // Add this line
+  overflow: 'auto',
 }}>
 
     <AppBar style={{ backgroundColor: '#0066ff' }}>
@@ -158,7 +158,6 @@ function App() {
           <Route path="/pharmacist-dashboard/:userid/:pharmacistid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewPatients" element={sessionStorage.getItem('jwt') ? <ViewPatientsPharmacist/> : <Navigate to="/" />} />
           <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewDoctors" element={sessionStorage.getItem('jwt') ? <ViewDoctors/> : <Navigate to="/" />} />
-          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewDoctors/chatWithDoctor/:doctorUserId/:doctorid" element={sessionStorage.getItem('jwt') ? <ChatWithDoctor/> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} /> 
           <Route path="/patient-dashboard/:userid/:patientid/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
@@ -185,10 +184,6 @@ function App() {
           <Route path="/patient-dashboard/:userid/:patientid/orderHistory" element={sessionStorage.getItem('jwt') ? <OrderHistory /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/OrderTable" element={sessionStorage.getItem('jwt') ? <TrackOrders /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/CheckoutOrder" element={sessionStorage.getItem('jwt') ? <CheckoutOrder /> : <Navigate to="/" />} />
-          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/sales" element={sessionStorage.getItem('jwt') ? <SalesReport /> : <Navigate to="/" />} />
-          
-          
-
     </Routes>
     </div>
 
