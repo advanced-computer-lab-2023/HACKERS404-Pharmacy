@@ -103,9 +103,14 @@ function PharmacistDashboard() {
             <Accessibility className="dashboard-button-icon" />
             <span className="dashboard-button-label">View Patients</span>
             </a>
+
+            <a href={`/pharmacist-dashboard/${userid}/${pharmacistid}/viewDoctors`} className="dashboard-button">
+            <Accessibility className="dashboard-button-icon" />
+            <span className="dashboard-button-label">View Doctors</span>
+            </a>
             <br>
             </br>
-            <label>Wallet Balance: {balance} EGP</label>
+            <label>Wallet Balance: {balance ? balance : "0"} EGP</label>
         
         </div>
         </div>
