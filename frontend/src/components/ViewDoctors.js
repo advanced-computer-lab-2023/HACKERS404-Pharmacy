@@ -37,7 +37,6 @@ const ViewDoctors = () => {
 
                 <Button
                     color= "inherit"
-                    style={{ marginLeft: 250 }}
                     startIcon={<ExitToApp />}
                     component={RouterLink}
                     to={pharmacistDashboard}
@@ -110,6 +109,7 @@ const ViewDoctors = () => {
                        
                         onMouseOver={(e) => e.currentTarget.style.backgroundColor = 'lightblue'}
                         onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#0000ff'}
+                        onClick={() => {window.location.href=`/pharmacist-dashboard/${userid}/${pharmacistid}/viewDoctors/chatWithDoctor/${doctor.userData}/${doctor._id}`}}
 
                     >
                         Chat
