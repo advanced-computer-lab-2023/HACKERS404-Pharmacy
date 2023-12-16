@@ -83,7 +83,7 @@ function App() {
         <Toolbar>
           <Routes>
             <Route path="/" element={
-              <><Button color="inherit" startIcon={<LocalPharmacy />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 820 }}>
+              <><Button color="inherit" startIcon={<LocalPharmacy />} style={{ flexGrow: 1, fontSize: '18px', marginRight: 860 }}>
                   Virtual Pharmacy
                 </Button><Button color="inherit" startIcon={<LocalHospital />} component={RouterLink} to="/register-pharmacist"
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}
