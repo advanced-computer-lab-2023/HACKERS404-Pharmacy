@@ -25,7 +25,7 @@ const PatientDashboard = () => {
   const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderHistory`;
   const trackOrders = `/patient-dashboard/${userid}/${patientid}/OrderTable`;
   const viewPharmacists = `/patient-dashboard/${userid}/${patientid}/viewPharmacists`;
-  const addAddress = `/patient-dashboard/${userid}/${patientid}/addAddress`;
+  const addAddress = `/patient-dashboard/${userid}/${patientid}/AddAddress`;
   const [balance, setBalance] = useState(0);
   const [Address, setAdress] = useState(null);
 

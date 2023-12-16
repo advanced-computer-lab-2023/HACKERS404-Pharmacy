@@ -21,6 +21,7 @@ const Cartstable = () => {
   const [error, setError] = useState(null);
 
   const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+  const checkoutOrder = `/patient-dashboard/${userid}/${patientid}/CheckoutOrder`;
 
   useEffect(() => {
     const fetchCart = async () => {
@@ -184,7 +185,17 @@ const Cartstable = () => {
       </table>
 
       <div>
-        {/* Additional content if needed */}
+        <Button
+          color= "inherit"
+          style={{ marginLeft: 1000 }}
+          startIcon={<AddShoppingCart />}
+          component={RouterLink}
+          to={checkoutOrder}
+          onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+          onMouseOut={(e) => e.currentTarget.style.color = ''}
+        >
+          Checkout Order
+        </Button>
       </div>
     </div>
   );
