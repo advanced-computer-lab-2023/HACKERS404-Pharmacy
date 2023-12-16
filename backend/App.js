@@ -53,7 +53,6 @@ app.get("/api/logout", logout);
 
 
 app.post("/api/register-patient", registerPatient);
-app.get("/api/patient/getWalletBalance/:id", getPatientWallet)
 
 
 app.get("/api/adminstrator/Pharmacist", getPharmacist);

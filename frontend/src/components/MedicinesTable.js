@@ -3,6 +3,10 @@ import axios from 'axios';
 import image from './Medicine.jpg';
 import Cookies from 'js-cookie';
 import {useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom'; 
+import { Link as RouterLink } from 'react-router-dom';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ExitToApp ,AddShoppingCart } from '@mui/icons-material';
+import { AppBar, Toolbar, Button, Grid, Paper, List, ListItem, ListItemButton, ListItemText, Container } from '@mui/material'; // Import Material-UI components
 
 
 const MedicinesTable = () => {
@@ -14,6 +18,15 @@ const MedicinesTable = () => {
   const [medicineToShow, setMedicineToShow] = useState(null);
   // const [medicinePictureUrl, setMedicinePictureUrl] = useState('/Users/youssefossama/Desktop/semester 7/ACL/ACL Project/HACKERS404-Pharmacy/pharmacy/public/paracetamolpic.png');
   const [medicinePictureUrl, setMedicinePictureUrl] = useState(image);
+  const {userid,  patientID } = useParams();
+  const AdminDashboard = `/PatientDashboard/${patientID}`;
+  const PatientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+  const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
+  const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
+  const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
+  const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
+
+
 
 
   useEffect(() => {
@@ -80,74 +93,148 @@ const MedicinesTable = () => {
   };
   
 
+
+
   return (
-    <div>
-      <h1>Medicines Information</h1>
-      {error && <p>{error}</p>}
-      <input
-        id="SearchText"
-        type="text"
-        name="firstname"
-        value={searchText}
-        onChange={(e) => setSearchText(e.target.value)}
-      />
+    <div style={{ textAlign: 'center' }}>
+      <AppBar style={{ backgroundColor: '#0066ff' }}>
+      <Toolbar>
+        <Button
+          color="inherit"
+          startIcon={<PersonSearch />}
+          style={{ fontSize: '18px', marginRight: 900 }}
+        >
+        Patient Information
+        </Button>
 
-      <button className="search-button" type="button" onClick={handleSearchUse}>
-        Search by use
-      </button>
-      <button className="search-button" type="button" onClick={handleSearch}>
-        Search
-      </button>
-      <button className="view-all-button" type="button" onClick={handleViewAll}>
-        View All
-      </button>
+        <Button
+          color= "inherit"
+          style={{ marginLeft: 250 }}
+          startIcon={<ExitToApp />}
+          component={RouterLink}
+          to={AdminDashboard}
+          onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+          onMouseOut={(e) => e.currentTarget.style.color = ''}
+        >
+          Back
+        </Button>
+      </Toolbar>
+    </AppBar>
+    <Grid container spacing={12}>
+            <Grid item xs={3}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '110px', marginLeft: '100px'}}>
+                    <List> 
+                    <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
+                       <ListItemButton  style={{backgroundColor: '#000000'}}>
+                          <ListItemText primary="Navigate" />
+                        </ListItemButton>              
+                      </ListItem>   
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={PatientDashboard}>
+                        <ListItemButton>
+                          <ListItemText primary="Dashboard" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Medicine}>
+                        <ListItemButton>
+                          <ListItemText primary="Medicine" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Cart}>
+                        <ListItemButton>
+                          <ListItemText primary="Cart" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={OrderTable}>
+                        <ListItemButton>
+                          <ListItemText primary="Order" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeMyPassword}>
+                        <ListItemButton style={{backgroundColor: '#56cdf1'}}>
+                          <ListItemText primary="Change Password" />
+                        </ListItemButton>
+                      </ListItem>
+                    </List>
+                  </Paper>
+                
+              </Grid>
+    <div style={{ textAlign: 'center', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', marginTop: '130px', marginLeft: '20px' }}>
+      <div style={{ backgroundColor: '#f7fcfe', padding: '20px', borderRadius: '10px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>
+        <h1>Medicines Information</h1>
+        {error && <p>{error}</p>}
+        <input
+          id="SearchText"
+          type="text"
+          className="text-box-nice"
+          name="firstname"
+          value={searchText}
+          style={{ textAlign: 'center' }}
+          onChange={(e) => setSearchText(e.target.value)}
+        />
 
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Description</th>
-            <th>Picture</th>
-            <th>Use</th>
-            <th>Show</th>
-            <th>Add to Cart</th>
-            {/* Add other relevant headers */}
-          </tr>
-        </thead>
-        <tbody>
-          {filteredMedicines.map((medicine) => (
-            <tr key={medicine._id}>
-              <td>{medicine.Name}</td>
-              <td>{medicine.Price}</td>
-              <td>{medicine.Description}</td>
-              <td>
-                <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
-              </td>
-              <td>{medicine.Use}</td>
-              <td>
-                <button onClick={() => handleShowMedicine(medicine)}>Show</button>
-              </td>
-              <td>
-                <button onClick={() => handleAddToCart(medicine, patientid)}>Add to Cart</button>
-              </td>
-              {/* Add other relevant data cells */}
+        <button className="button-nice" id="SearchButton" type="button" onClick={handleSearchUse}>
+          Search by use
+        </button>
+        <button className="button-nice" id="AllButton" type="button" onClick={handleViewAll}>
+          View All
+        </button>
+        <Link to="/patient-dashboard/medicine/add">
+          <button className="button-nice">Add Medicine</button>
+        </Link>
+
+        <table className='table-3d-effect' style={{ textAlign: 'center', marginTop: '20px' }}>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Description</th>
+              <th>Use</th>
+              <th>Picture</th>
+              <th>Edit</th>
+              <th>Show</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {filteredMedicines.map((medicine) => (
+              <tr key={medicine._id}>
+                <td style={{ color: 'black' }}>{medicine.Name}</td>
+                <td style={{ color: 'black' }}>{medicine.Price}</td>
+                <td style={{ color: 'black' }}>{medicine.Description}</td>
+                <td style={{ color: 'black' }}>{medicine.Use}</td>
+                <td>
+                  <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
+                </td>
+                <td>
+                  <Link to={`/patient-dashboard/medicine/edit/${medicine._id}`} className='pretty-link'>edit</Link>
+                </td>
+                <td>
+                  <button className="button-nice" id="AllButton" type="button" onClick={() => handleShowMedicine(medicine)}>
+                    show
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
-      {medicineToShow && (
-        <div>
-          <h1>Medicine Details</h1>
-          <p>Name: {medicineToShow.Name}</p>
-          <p>Price: {medicineToShow.Price}</p>
-          <p>Description: {medicineToShow.Description}</p>
-          <img src={image} alt={`Picture of ${medicineToShow.Name}`} width="300" height="300" />
-        </div>
-      )}
+        {medicineToShow && (
+          <div>
+            <h1>Medicine Details</h1>
+            <p>Name: {medicineToShow.Name}</p>
+            <p>Price: {medicineToShow.Price}</p>
+            <p>Stock: {medicineToShow.Stock}</p>
+            <p>Sales: {medicineToShow.Sales}</p>
+            <p>Description: {medicineToShow.Description}</p>
+            <p>Use: {medicineToShow.use}</p>
+            <img src={image} alt={`Picture of ${medicineToShow.Name}`} width="300" height="300" />
+          </div>
+        )}
+      </div>
+    </div>
+    </Grid>
     </div>
   );
-};
+        };
+
 
 export default MedicinesTable;
