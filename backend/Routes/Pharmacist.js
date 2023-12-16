@@ -1,3 +1,4 @@
+const Order = require('../Models/Order');
 const PharmacistModel = require('../Models/Pharmacist');
 const UserModel = require("../Models/User");
 const bcrypt = require('bcrypt');
@@ -127,6 +128,40 @@ const updatePharmacistWallet = async (req, res) => {
     res.status(500).json({ error: 'Internal Server Error' });
   }
 };
+
+const getSales = async (res) => {
+  try{
+    const orders = await OrderModel.find({status: "Delivered"});
+    if (!orders) {
+      return res.status(404).json({ error: 'No orders found' });
+    }
+
+    let totalSales = 0;
+
+    getOrderPrice = (order) => {
+      const cartArray = order.cartItems;
+      let price = 0;
+      cartArray.forEach(cartItem => {
+        price += cartItem.price;
+      });
+      return price;
+    };
+      
+
+    orders.forEach(order => {
+      totalSales += getOrderPrice(order);
+    });
+
+    const sales = {orders, totalSales};
+
+    return res.status(200).json({message: "Sales", sales});
+
+  }
+catch (error) {
+  console.error(error);
+  res.status(500).json({ error: 'Internal Server Error' });
+}
+};  
 
 module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist
   , viewPharmacistWallet, updatePharmacistWallet};

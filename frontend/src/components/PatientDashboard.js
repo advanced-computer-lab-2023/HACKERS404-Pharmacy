@@ -19,13 +19,13 @@ const PatientDashboard = () => {
   const { userid, patientid } = useParams();
   const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
   const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
-  const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
+  //const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
   const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
   //const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
-  const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderhistory`;
+  const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderHistory`;
   const trackOrders = `/patient-dashboard/${userid}/${patientid}/OrderTable`;
   const [balance, setBalance] = useState(0);
-  const [Adress, setAdress] = useState(null);
+  const [Address, setAdress] = useState(null);
 
 
   const navigate = useNavigate();
@@ -116,7 +116,7 @@ const PatientDashboard = () => {
           <AddShoppingCart className="dashboard-button-icon" />
             <span className="dashboard-button-label">View Cart</span>
           </a>
-          <a href={OrderTable} className="dashboard-button">
+          <a href={orderhistory} className="dashboard-button">
           <ShoppingCartCheckout className="dashboard-button-icon" />
             <span className="dashboard-button-label">Past Orders</span>
           </a>
@@ -133,7 +133,7 @@ const PatientDashboard = () => {
             <span className="dashboard-button-label">Track My Order(s)</span>
           </a>
           <label>Wallet Balance:<br></br> {balance} EGP</label>
-          <label>Current Address: <br></br>{Adress} </label>
+          <label>Current Address: <br></br>{Address} </label>
         </div>
       </div>
       </Container>

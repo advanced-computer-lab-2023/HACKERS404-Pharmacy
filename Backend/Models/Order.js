@@ -25,6 +25,11 @@ const orderSchema = new mongoose.Schema({
     enum: ['Pending', 'Processing', 'Shipped', 'Delivered'],
     default: 'Pending',
   },
+  paymentMethod: {
+    type: String,
+    enum: ['Cash on Delivery', 'Credit Card', 'Wallet'],
+    default: 'Cash on Delivery',
+  },
 });
 
 const Order = mongoose.model('Order', orderSchema);

@@ -191,17 +191,31 @@ const removeOrder = async (req, res) => {
 
     // Find and remove the order by ID
     const order = await OrderModel.findById(orderId);
-    const cart = order.cartItems
+    const cart = order.cartItems;
+    let total;
 
-    cart.forEach(async (cart) => {
-      const medicine = await MedicineModel.findById(cart.medicineid);
-      medicine.stock += cart.amount;
-    });
+    
  
     const removedOrder = await OrderModel.findByIdAndDelete(orderId);
 
     if (removedOrder) {
+      cart.forEach(async (cart) => {
+        const medicine = await MedicineModel.findById(cart.medicineid);
+        medicine.Stock += cart.amount;
+      });
+  
+      cart.forEach(async (cart) => {
+         total += cart.price * cart.amount;
+      }); 
+  
+      if (order.paymentMethod === 'wallet' || order.paymentMethod === 'credit_card') {
+        const patient = await PatientModel.findById(order.patientid);
+        patient.walletBalance += total;
+        await patient.save();
+      }
+
       return res.status(200).json({ message: 'Order removed successfully' });
+
     } else {
       // If the order with the given ID is not found, return a 404 status
       return res.status(404).json({ error: 'Order not found' });
@@ -417,6 +431,8 @@ const checkoutOrder = async (req, res) => {
     const cart = await CartModel.find({ patientid: patientId });
     const patient = await PatientModel.findById(patientId);
     const address = patient.address;
+    const email = patient.email;
+    
 
     const totalPrice = () => {
       let total = 0;
@@ -441,13 +457,16 @@ const checkoutOrder = async (req, res) => {
     // Update medicine stock
     cart.forEach(async (cart) => {
       const medicine = await MedicineModel.findById(cart.medicineid);
+      let notificationMessage;
+      notificationMessage = `Medicine ${medicine.Name} is officialy out of stock.`;
       if (medicine) {
         medicine.stock -= item.amount;
         await medicine.save();
       }
 
       if(medicine.Stock === 0){
-        //send email to admin/pharmacist
+        getMedicineAlternatives(medicine._id);
+        await sendEmail(email, 'Medicine out of stock', notificationMessage);
       }
     });
 
