@@ -1,67 +1,157 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
-import { Link as RouterLink, useParams } from 'react-router-dom';
+import {
+  AppBar,
+  Typography,
+  Button,
+  Toolbar,
+  Container,
+  Grid
+} 
+
+from '@mui/material';
+import { AddCircleOutline,LocalHospital } from '@mui/icons-material';
+import '../Table.css';
+
+const image = require('./Background.png');
 
 const OrderTable = () => {
-  const { patientid } = useParams();
+  const {userid, patientid } = useParams();
+  const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState(null);
-
+  
   useEffect(() => {
+
     const fetchOrders = async () => {
       try {
-        const response = await axios.get(`http://localhost:7000/api/patient/order/${patientid}`, { withCredentials: true });
+        const response = await axios.get(`http://localhost:7000/api/patient/order/current/${patientid}`, {
+          withCredentials: true,
+        });
         setOrders(response.data);
       } catch (err) {
-        setError('Error fetching orders data');
+        setError('Error fetching Orders data');
         console.error(err);
       }
     };
 
     fetchOrders();
-  }, [patientid]);  // Include patientid in the dependency array to fetch orders when patientid changes
 
-  const handleDeleteOrder = async (orderId) => {
+  }, [patientid]);
+
+
+  useEffect(() => {
+    // Disable scrolling when the component mounts
+    document.body.style.overflow = 'hidden';
+  
+    // Re-enable scrolling when the component is unmounted
+    return () => {
+      document.body.style.overflow = 'auto';
+    };
+  }, []);
+
+
+
+  const cancelOrder = async (id) => {
     try {
-      await axios.delete(`http://localhost:7000/api/patient/order/remove/${orderId}`, { withCredentials: true });
-      setOrders(orders.filter((order) => order._id !== orderId));
+      await axios.put(`http://localhost:7000/api/patient/order/remove/${id}`, {
+        withCredentials: true,
+      });
+      // Refresh cart after incrementing
+      const response = await axios.get(`http://localhost:7000/api/patient/order/current/${patientid}`, {
+        withCredentials: true,
+      });
+      setOrders(response.data);
     } catch (err) {
+      setError('Error cancelling order');
       console.error(err);
     }
   };
 
   return (
-    <div>
-      <h1>Order Information</h1>
-      {error && <p>{error}</p>}
-      <table>
+
+<div
+    style={{
+      position: 'absolute',
+      top: '64px',
+      left: 0,
+      height: '100%',
+      width: '100%',
+      backgroundImage: `url(${image})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundColor: '#f8f8f8',
+    }}
+  >
+    <AppBar style={{ backgroundColor: '#0066ff' }}>
+      <Toolbar>
+        <Button
+          color="inherit"
+          startIcon={<LocalHospital />}
+          style={{ fontSize: '18px', marginRight: 900 }}
+        >
+        Current Orders
+        </Button>
+
+        <Button
+          color= "inherit"
+          style={{ marginLeft: 200 }}
+          startIcon={<AddCircleOutline />}
+          component={RouterLink}
+          to={patientDashboard}
+          onMouseOver={(e) => e.currentTarget.style.color = 'white'}
+          onMouseOut={(e) => e.currentTarget.style.color = ''}
+        >
+          Back
+        </Button>
+      </Toolbar>
+    </AppBar>
+
+    {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
+
+    <table style={{ width: '70%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Amount</th>
-            <th>Price</th>
+            <th>Order Number</th>
+            <th>Date</th>
+            <th>Address</th>
+            <th>Cart Items</th>
             <th>Status</th>
-            <th>Total Amount</th> {/* Corrected the case of the column name */}
-            <th>Action</th>
+            <th>Cancel</th>
+            {/* Add other relevant headers */}
           </tr>
         </thead>
         <tbody>
           {orders.map((order) => (
-            <tr key={order._id}>
-              <td>{order.name}</td>
-              <td>{order.amount}</td>
-              <td>{order.price}</td>
+            <tr key={order._id} style={{ color:'#4d8aff' ,borderBottom: '1px solid #ddd', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
+              <td>{order.orderNumber}</td>
+              <td>{order.date}</td>
+              <td>{order.address}</td>
+              <td>{order.cartItems}</td>
               <td>{order.status}</td>
-              <td>{order.totalAmount}</td>
               <td>
-                <button onClick={() => handleDeleteOrder(order._id)}>Cancel Order</button>
+                <a href="#"   style={{ color: 'red' }} onClick={(e) => { e.preventDefault(); cancelOrder(order._id); }}>
+                  Cancel
+                </a>
               </td>
             </tr>
           ))}
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+          </table>
+
+        <div>
+          {/*extra content if needed*/}
+        </div>
+        </div>
+    
   );
+
+
+
 };
 
 export default OrderTable;
+
+

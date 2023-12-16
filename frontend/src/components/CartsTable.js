@@ -132,6 +132,7 @@ const Cartstable = () => {
     </AppBar>
     {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
 
+
       <table style={{ width: '70%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
         <thead>
           <tr>

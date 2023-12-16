@@ -25,6 +25,7 @@ const PatientDashboard = () => {
   const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderHistory`;
   const trackOrders = `/patient-dashboard/${userid}/${patientid}/OrderTable`;
   const viewPharmacists = `/patient-dashboard/${userid}/${patientid}/viewPharmacists`;
+  const addAddress = `/patient-dashboard/${userid}/${patientid}/addAddress`;
   const [balance, setBalance] = useState(0);
   const [Address, setAdress] = useState(null);
 
@@ -125,7 +126,7 @@ const PatientDashboard = () => {
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Change Password</span>
           </a>
-          <a href={ChangeMyPassword} className="dashboard-button">
+          <a href={addAddress} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Change Address</span>
           </a>

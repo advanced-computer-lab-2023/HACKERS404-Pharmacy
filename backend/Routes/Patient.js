@@ -273,8 +273,12 @@ const createOrder = async (req, res) => {
 const getOrders = async (req, res) => {
   try {
     const patientId = req.params.patientId;
-    const orders = await OrderModel.find({ patientid: patientId });
-    res.status(200).json({message: "Here are all teh orders.",  orders });
+    const orders = await OrderModel.find({ patientid: patientId , status: 'Delivered'});
+    if (!orders) {
+      return res.status(404).json({ error: 'No orders found' });
+    }else{
+    res.status(200).json({message: "Here are all the orders.",  orders });
+    }
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: 'Internal Server Error' });
@@ -460,10 +464,11 @@ const checkoutOrder = async (req, res) => {
       let notificationMessage;
       notificationMessage = `Medicine ${medicine.Name} is officialy out of stock.`;
       if (medicine) {
-        medicine.stock -= item.amount;
+        medicine.Stock -= item.amount;
         await medicine.save();
       }
 
+    
       if(medicine.Stock === 0){
         getMedicineAlternatives(medicine._id);
         await sendEmail(email, 'Medicine out of stock', notificationMessage);

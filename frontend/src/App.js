@@ -23,7 +23,7 @@ import PharmacistTable from './components/Pharmacisttable';
 import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
-import ViewAddress from './components/ViewAddress';
+//import ViewAddress from './components/ViewAddress';
 
 
 import ResetPassword from './components/ResetPassword';
