@@ -50,6 +50,11 @@ import ViewPatientsPharmacist from './components/ViewPatientsPharmacist';
 import ViewDoctors from './components/ViewDoctors';
 
 
+import OrderHistory from './components/orderHistory';
+import TrackOrders from './components/TrackOrders';
+import CheckoutOrder from './components/CheckoutOrder';
+
+
 
 const image = require('./components/Background.jpg');
 
@@ -172,8 +177,12 @@ function App() {
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/:userid/AddAddress" element={<AddAddress />} />
-          <Route path="/patient-dashboard/:userid/ViewAddress" element={sessionStorage.getItem('jwt') ? <ViewAddress /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid/approvepharmacist"element={sessionStorage.getItem('jwt') ? <ApprovePharmacits /> : <Navigate to="/" />}/>
+          <Route path="/patient-dashboard/:userid/:patientid/orderHistory" element={sessionStorage.getItem('jwt') ? <OrderHistory /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/OrderTable" element={sessionStorage.getItem('jwt') ? <TrackOrders /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/CheckoutOrder" element={sessionStorage.getItem('jwt') ? <CheckoutOrder /> : <Navigate to="/" />} />
+          
+          
 
     </Routes>
     </div>

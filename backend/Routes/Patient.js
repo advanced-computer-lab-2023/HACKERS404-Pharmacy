@@ -354,7 +354,7 @@ const payOrderWithWallet = async (req, res) => {
       return res.status(400).send("Not enough funds in wallet");
     }
     else{
-      patient.walletBalancet -= order.totalPrice;
+      patient.walletBalance -= order.totalPrice;
     }
 
     await patient.save();
@@ -383,7 +383,7 @@ const payOrderWithCreditCard = async (req, res) => {
 
       const paymentIntent = await stripe.paymentIntents.create({
         amount: order.totalPrice * 100,
-        currency: 'usd',
+        currency: 'EGP',
         payment_method_types: ['card'],
       });
       order.paymentIntentId = paymentIntent.id;
@@ -484,6 +484,8 @@ const checkoutOrder = async (req, res) => {
     res.status(400).json({ error: error.message });
   }
 };
+
+
 
 const getOrderbyId = async (req, res) => {
     try{

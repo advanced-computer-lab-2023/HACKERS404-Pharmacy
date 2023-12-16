@@ -129,39 +129,38 @@ const updatePharmacistWallet = async (req, res) => {
   }
 };
 
-const getSales = async (res) => {
+const getSalesReport = async (res) => {
   try{
     const orders = await OrderModel.find({status: "Delivered"});
     if (!orders) {
       return res.status(404).json({ error: 'No orders found' });
     }
 
-    let totalSales = 0;
+    
 
-    getOrderPrice = (order) => {
-      const cartArray = order.cartItems;
-      let price = 0;
-      cartArray.forEach(cartItem => {
-        price += cartItem.price;
-      });
-      return price;
-    };
-      
-
-    orders.forEach(order => {
-      totalSales += getOrderPrice(order);
-    });
-
-    const sales = {orders, totalSales};
-
-    return res.status(200).json({message: "Sales", sales});
+    return res.status(200).json({message: "Sales", orders});
 
   }
 catch (error) {
   console.error(error);
   res.status(500).json({ error: 'Internal Server Error' });
 }
-};  
+};
+
+const filterSalesReport = async (req, res) => {
+  try{
+    const {patientID} = req.params;
+    const {date, medicine} = req.query;
+    const filters = {patientID: patientID};
+    if(date) filters.date = date;
+    if(medicine) filters.medicine = medicine;
+    const filteredPrescriptions = await PrescritptionModel.find(filters);
+    res.status(200).json(filteredPrescriptions);
+}catch(error){
+    res.status(400).send(error);
+}
+};
 
 module.exports = {registerPharmacist, getUnapprovedPharmacists, approvePharmacist, rejectPharmacist
-  , viewPharmacistWallet, updatePharmacistWallet};
+  , viewPharmacistWallet, updatePharmacistWallet
+  , getSalesReport, filterSalesReport};
