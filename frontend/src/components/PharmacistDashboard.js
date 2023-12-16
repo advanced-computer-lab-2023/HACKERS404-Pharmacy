@@ -108,6 +108,13 @@ function PharmacistDashboard() {
             <Chat className="dashboard-button-icon" />
             <span className="dashboard-button-label">Chat with Doctors</span>
             </a>
+
+            <a href={`/pharmacist-dashboard/${userid}/${pharmacistid}/SalesReport`} className="dashboard-button">
+            <Chat className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Sales Report</span>
+            </a>
+
+
             <br>
             </br>
             <label>Wallet Balance: {balance ? balance : "0"} EGP</label>

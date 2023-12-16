@@ -24,6 +24,8 @@ import PatientTable from './components/PatientTable';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
 //import ViewAddress from './components/ViewAddress';
+import SalesReport from './components/SalesReport';
+
 
 
 import ResetPassword from './components/ResetPassword';
@@ -183,6 +185,7 @@ function App() {
           <Route path="/patient-dashboard/:userid/:patientid/orderHistory" element={sessionStorage.getItem('jwt') ? <OrderHistory /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/OrderTable" element={sessionStorage.getItem('jwt') ? <TrackOrders /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/CheckoutOrder" element={sessionStorage.getItem('jwt') ? <CheckoutOrder /> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/sales" element={sessionStorage.getItem('jwt') ? <SalesReport /> : <Navigate to="/" />} />
           
           
 

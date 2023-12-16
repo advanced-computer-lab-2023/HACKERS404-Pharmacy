@@ -8,7 +8,7 @@ const path = require('path');
 
 
 const {registerPatient,removeOrder,getPatientCurrentAddress,createCart, getCart,createOrder, removeItemFromCart, incrementCartAmount, decrementCartAmount, getOrders,payOrderWithCashOnDelivery, payOrderWithCreditCard, payOrderWithWallet, getOrderbyId, getCurrentOrders, checkoutOrder, getPatientMedicine, getMedicineAlternatives, getPatientWallet } = require('./Routes/Patient');
-const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist, viewPharmacistWallet, updatePharmacistWallet} = require('./Routes/Pharmacist');
+const { getUnapprovedPharmacists, approvePharmacist, rejectPharmacist, viewPharmacistWallet, updatePharmacistWallet, filterSalesReport, getSalesReport} = require('./Routes/Pharmacist');
 const {checkLogin, logout} = require('./controllers/logincontroller');
 const {requireAuth} = require('./MiddleWare/authinticationMiddleWare');
 const { getMedicine,getPharmacist, getPatient, createAdmin, removePharmacist, removePatient, changeMyPassword, updateMedicine, addMedicine ,archiveMedicine, unArchiveMedicine } = require("./Routes/Adminstrator");
@@ -105,6 +105,10 @@ app.get("/api/pharmacist/wallet/:id", viewPharmacistWallet);
 app.put("/api/pharmacist/wallet/:id", updatePharmacistWallet);
 
 app.get("/api/patient/currentadress/:id", getPatientCurrentAddress);
+
+
+app.get("/api/pharmacist/sales", getSalesReport);
+app.put("/api/pharmacist/sales/filter", filterSalesReport)
 
 app.get("/getAllDoctors", async(req, res) => {
   try{

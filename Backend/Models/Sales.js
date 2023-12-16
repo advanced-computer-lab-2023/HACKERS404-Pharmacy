@@ -1,34 +1,34 @@
 const mongoose = require('mongoose');
 
 const salesSchema = new mongoose.Schema({
-  patientid: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Patient', // Reference to the Customer model
-    required: true,
-  },
-  status: {
-    type: String,
-    enum: ['Pending', 'Processing', 'Shipped', 'Delivered'],
-    default: 'Pending',
-  },
   medicineId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Medicine', // Reference to the Cart model
+    ref: 'Medicine', // Reference to the Medicine model
     required: true,
   },
-    date:{type:Date,required:true},
-    amount: {
-      type: Number,
-      required: true,
-    },
-    price: {
-      type: Number,
-      required: true,
-    },
+  medicineName: {
+    type: String,
+    required: true,
+  },
+  month: {
+    type: number,
+    required: true,
+  },
+  amount: {
+    type: number,
+    required: true,
+  },
+  price: {
+    type: number,
+    required: true,
+  },
+  total: {
+        type: number,
+        required: true,
+    }
+  }
+  );
 
-
-});
-
-const Sales = mongoose.model('Order', salesSchema);
+const Sales = mongoose.model('Sales', salesSchema);
 
 module.exports = Sales;

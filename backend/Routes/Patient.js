@@ -6,6 +6,7 @@ const MedicineModel = require("../Models/Medicine");
 const bcrypt = require('bcrypt');
 const { default: mongoose } = require('mongoose');
 const Order = require('../Models/Order');
+const Pharmacist = require('../Models/Pharmacist');
 
 
 const registerPatient = async (req, res) => {
@@ -435,7 +436,10 @@ const checkoutOrder = async (req, res) => {
     const cart = await CartModel.find({ patientid: patientId });
     const patient = await PatientModel.findById(patientId);
     const address = patient.address;
-    const email = patient.email;
+    
+    const pharmacists = await PharmacistModel.find();
+
+
     
 
     const totalPrice = () => {
@@ -459,22 +463,30 @@ const checkoutOrder = async (req, res) => {
 
 
     // Update medicine stock
-    cart.forEach(async (cart) => {
-      const medicine = await MedicineModel.findById(cart.medicineid);
+    for (const cartItem of cart) {
+      const medicine = await MedicineModel.findById(cartItem.medicineid);
       let notificationMessage;
-      notificationMessage = `Medicine ${medicine.Name} is officialy out of stock.`;
+    
+      if (!medicine) {
+        console.error(`Medicine not found for ID: ${cartItem.medicineid}`);
+        continue; // Skip to the next iteration if medicine is not found
+      }
+    
+      notificationMessage = `Medicine ${medicine.Name} is officially out of stock.`;
+    
       if (medicine) {
-        medicine.Stock -= item.amount;
+        medicine.Stock -= cartItem.amount;
         await medicine.save();
       }
-
     
-      if(medicine.Stock === 0){
-        getMedicineAlternatives(medicine._id);
-        await sendEmail(email, 'Medicine out of stock', notificationMessage);
+      if (medicine.Stock === 0) {
+        for (const pharmacist of pharmacists) {
+          const email = pharmacist.email;
+          await sendEmail(email, 'Medicine out of stock', notificationMessage);
+        }
       }
-    });
-
+    }
+    
     
 
     await OrderModel.push(order);

@@ -130,32 +130,68 @@ const updatePharmacistWallet = async (req, res) => {
 };
 
 const getSalesReport = async (res) => {
-  try{
-    const orders = await OrderModel.find({status: "Delivered"});
-    if (!orders) {
+  try {
+    const orders = await OrderModel.find({ status: "Delivered" });
+    
+    if (!orders || orders.length === 0) {
       return res.status(404).json({ error: 'No orders found' });
     }
 
-    
+    for (const order of orders) {
+      const cart = order.cartItems;
+      const date = order.date;
+      const month = new Date(date).getMonth(); // Corrected date.getMonth()
 
-    return res.status(200).json({message: "Sales", orders});
+      for (const item of cart) {
+        const medicineId = item.medicineid;
+        const medicine = await MedicineModel.findById(medicineId);
 
+        if (!medicine) {
+          console.error(`Medicine not found for ID: ${medicineId}`);
+          continue; // Skip to the next iteration if medicine is not found
+        }
+
+        const medicineName = medicine.name;
+        const amount = item.amount;
+        const price = item.price;
+        const total = amount * price;
+
+        const sales = new SalesModel({
+          medicineId: medicineId,
+          medicineName: medicineName,
+          amount: amount,
+          price: price,
+          total: total,
+          month: month
+        });
+
+        await sales.save();
+      }
+    }
+
+    const salesData = await SalesModel.find(); // Corrected findMany() to find()
+
+    res.status(200).json({ message: "Sales", sales: salesData });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Internal Server Error' });
   }
-catch (error) {
-  console.error(error);
-  res.status(500).json({ error: 'Internal Server Error' });
-}
 };
 
 const filterSalesReport = async (req, res) => {
   try{
-    const {patientID} = req.params;
-    const {date, medicine} = req.query;
-    const filters = {patientID: patientID};
-    if(date) filters.date = date;
-    if(medicine) filters.medicine = medicine;
-    const filteredPrescriptions = await PrescritptionModel.find(filters);
-    res.status(200).json(filteredPrescriptions);
+    const {date, medicine} = req.body;
+    let allSales;
+        if(medicine && !date ){
+            allSales = SalesModel.find({medicineName: medicine});
+        }else if(!medicine && date ){
+            allSales = SalesModel.find({date: date});
+        }else if(medicine && date ){
+            allSales = SalesModel.find({medicineName: medicine, date: date});
+        }else{
+            allSales = SalesModel.find({});
+        }
+        res.status(200).json(allSales);
 }catch(error){
     res.status(400).send(error);
 }
