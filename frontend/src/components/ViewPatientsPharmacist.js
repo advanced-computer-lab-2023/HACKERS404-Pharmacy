@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 
-import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,ExitToApp } from '@mui/icons-material';
 import '../Table.css';
 
 const ViewPatientsPharmacist = () => {
@@ -39,7 +39,7 @@ const ViewPatientsPharmacist = () => {
                 <Button
                     color= "inherit"
                     style={{ marginLeft: 250 }}
-                    startIcon={<AddCircleOutline />}
+                    startIcon={<ExitToApp />}
                     component={RouterLink}
                     to={`/pharmacist-dashboard/${userid}/${pharmacistid}`}
                     onMouseOver={(e) => e.currentTarget.style.color = 'white'}
