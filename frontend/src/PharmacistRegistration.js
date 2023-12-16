@@ -79,7 +79,7 @@ function PharmacistRegistration() {
 
     return (
         <div >
-    <Container maxWidth="sm" style={{margin: '110px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+    <Container maxWidth="sm" style={{margin: '110px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowY:'auto', maxHeight:'70vh' }}>       
 
         <form onSubmit={handleSubmit}>
         <Grid container spacing={3}>

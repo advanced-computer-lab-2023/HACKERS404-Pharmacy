@@ -24,6 +24,7 @@ const PatientDashboard = () => {
   //const ViewAddress = `/patient-dashboard/${userid}/viewAddress`;
   const orderhistory = `/patient-dashboard/${userid}/${patientid}/orderHistory`;
   const trackOrders = `/patient-dashboard/${userid}/${patientid}/OrderTable`;
+  const viewPharmacists = `/patient-dashboard/${userid}/${patientid}/viewPharmacists`;
   const [balance, setBalance] = useState(0);
   const [Address, setAdress] = useState(null);
 
@@ -131,6 +132,10 @@ const PatientDashboard = () => {
           <a href={trackOrders} className="dashboard-button">
           <ManageAccounts className="dashboard-button-icon" />
             <span className="dashboard-button-label">Track My Order(s)</span>
+          </a>
+          <a href={viewPharmacists} className="dashboard-button">
+          <ManageAccounts className="dashboard-button-icon" />
+            <span className="dashboard-button-label">View Pharmacists</span>
           </a>
           <label>Wallet Balance:<br></br> {balance} EGP</label>
           <label>Current Address: <br></br>{Address} </label>

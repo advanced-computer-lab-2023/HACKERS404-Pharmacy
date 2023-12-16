@@ -70,7 +70,7 @@ const Patienttable = () => {
 
         <Button
           color= "inherit"
-          style={{ marginLeft: 200 }}
+          style={{ marginLeft: 250 }}
           startIcon={<AddCircleOutline />}
           component={RouterLink}
           to={AdminDashboard}

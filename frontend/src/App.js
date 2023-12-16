@@ -44,6 +44,10 @@ import OrderTable from './components/OrderTable';
 import ChangeMyPasswordPharmacist from './components/ChangeMyPaswwordPharmacist';
 import ChangeMypaswwordAdmin from './components/ChangeMypasswrodAdmin';
 import ApprovePharmacits from './components/AproovePharmacists';
+import ViewPharmacistsPatient from './components/ViewPharmacistsPatient';
+import ChatRoom from './ChatRoom';
+import ViewPatientsPharmacist from './components/ViewPatientsPharmacist';
+import ViewDoctors from './components/ViewDoctors';
 
 
 
@@ -144,6 +148,8 @@ function App() {
           <Route path="/register-patient" element={<PatientRegistration />} />
           <Route path="/register-pharmacist" element={<PharmacistRegistration />} />
           <Route path="/pharmacist-dashboard/:userid/:pharmacistid" element={sessionStorage.getItem('jwt') ? <PharmacistDashboard /> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewPatients" element={sessionStorage.getItem('jwt') ? <ViewPatientsPharmacist/> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewDoctors" element={sessionStorage.getItem('jwt') ? <ViewDoctors/> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid" element={sessionStorage.getItem('jwt')? <PatientDashboard /> : <Navigate to="/" />} />
           <Route path="/admin-dashboard/:userid" element={sessionStorage.getItem('jwt')?<AdminDashboard /> : <Navigate to="/" />} /> 
           <Route path="/patient-dashboard/:userid/:patientid/medicine" element={sessionStorage.getItem('jwt') ? <MedicinesTable /> : <Navigate to="/" />} />
@@ -159,6 +165,9 @@ function App() {
           <Route path="/patient-dashboard/medicine/edit/:medicineid" element={sessionStorage.getItem('jwt') ? <EditMedicine /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/medicine/add" element={sessionStorage.getItem('jwt') ? <AddMedicine /> : <Navigate to="/" />} />
           <Route path="/patient-dashboard/:userid/:patientid/order" element={sessionStorage.getItem('jwt') ? <OrderTable /> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/viewPharmacists" element={sessionStorage.getItem('jwt') ? <ViewPharmacistsPatient/> : <Navigate to="/" />} />
+          <Route path="/patient-dashboard/:userid/:patientid/viewPharmacists/:pharmacistUserId/:pharmacistid" element={sessionStorage.getItem('jwt') ? <ChatRoom patientView={true}/> : <Navigate to="/" />} />
+          <Route path="/pharmacist-dashboard/:userid/:pharmacistid/viewPatients/chatWithPatient/:patientUserId/:patientid" element={sessionStorage.getItem('jwt') ? <ChatRoom patientView={false}/> : <Navigate to="/" />} />
           <Route path="/ForgotPassword" element={<ForgotPassword />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/confirmation" element={<Confirmation />} />

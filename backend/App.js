@@ -106,6 +106,15 @@ app.put("/api/pharmacist/wallet/:id", updatePharmacistWallet);
 
 app.get("/api/patient/currentadress/:id", getPatientCurrentAddress);
 
+app.get("/getAllDoctors", async(req, res) => {
+  try{
+    const doctors = await mongoose.connection.db.collection('doctors').find({}).toArray();
+    res.status(200).json(doctors);
+  }catch(error){
+    res.status(500).json(error);
+  }
+});
+
 
 
 
