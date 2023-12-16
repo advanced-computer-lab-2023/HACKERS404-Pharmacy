@@ -45,7 +45,7 @@ const CheckoutOrder = () => {
   }, [patientid]);
 
 
-  useEffect(() => {
+ /* useEffect(() => {
     // Disable scrolling when the component mounts
     document.body.style.overflow = 'hidden';
   
@@ -53,7 +53,7 @@ const CheckoutOrder = () => {
     return () => {
       document.body.style.overflow = 'auto';
     };
-  }, []);
+  }, []);*/
 
 
   const handleOrderCheckout = async (id) => {

@@ -197,7 +197,7 @@ const removeOrder = async (req, res) => {
 
     
  
-    const removedOrder = await OrderModel.findByIdAndDelete(orderId);
+    const removedOrder = await OrderModel.findById(orderId);
 
     if (removedOrder) {
       cart.forEach(async (cart) => {
@@ -215,7 +215,9 @@ const removeOrder = async (req, res) => {
         await patient.save();
       }
 
-      return res.status(200).json({ message: 'Order removed successfully' });
+      removeOrder.Status = 'Cancelled';
+
+      return res.status(200).json({ message: 'Order cancelled successfully' });
 
     } else {
       // If the order with the given ID is not found, return a 404 status
@@ -457,7 +459,7 @@ const checkoutOrder = async (req, res) => {
       cartItems: cart,
       price: totalPrice(),
       patientid: patientId,
-      status: 'Pending',
+      status: 'Delivered',
     });
 
 

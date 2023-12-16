@@ -7,7 +7,10 @@ import {
   Button,
   Toolbar,
   Container,
-  Grid
+  Grid,
+  TextField,
+  Table,
+  TableBody,
 } from '@mui/material';
 import { AddCircleOutline, Person, LocalHospital,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
@@ -20,6 +23,8 @@ const Cartstable = () => {
     const [error, setError] = useState(null);
     const [dateFilter, setDateFilter] = useState('');
     const [medicineFilter, setMedicineFilter] = useState('');
+    const {userid, patientid } = useParams();
+    const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
 
     useEffect(() => {
         const fetchSales = async () => {
@@ -57,8 +62,8 @@ const Cartstable = () => {
     };
 
 
-    const filteredSalesData = salesData.filter((sales) => {
-        if (dateFilterFilter && !sales.name.includes(dateFilter)) {
+    const filteredSalesData = sales.filter((sales) => {
+        if (dateFilter && !sales.name.includes(dateFilter)) {
             return false;
         }
         if (medicineFilter && !sales.medicineName.includes(medicineFilter)) {
