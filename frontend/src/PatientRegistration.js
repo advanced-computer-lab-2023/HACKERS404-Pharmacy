@@ -72,7 +72,7 @@ function PatientRegistration() {
 
   return (
      <div >
-  <Container maxWidth="sm" style={{ margin: '150px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+  <Container maxWidth="sm" style={{ margin: '100px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
 
     <form onSubmit={handleSubmit}>
       <Grid container spacing={3}>
@@ -93,10 +93,9 @@ function PatientRegistration() {
           <TextField label="Date of Birth" name="dateOfBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
         </Grid>
         <Grid item xs={6}>
-          <FormControl fullWidth required>
-            <InputLabel id="gender-label">Gender</InputLabel>
-            <Select labelId="gender-label" name="gender" onChange={handleChange} displayEmpty value={formData.gender}>
-              <MenuItem value=""><em>Select</em></MenuItem>
+          <FormControl fullWidth required >
+            <Select  onChange={handleChange} displayEmpty value={formData.gender}>
+              <MenuItem value=""><em>Select Gender</em></MenuItem>
               <MenuItem value="male">Male</MenuItem>
               <MenuItem value="female">Female</MenuItem>
               <MenuItem value="other">Other</MenuItem>
@@ -104,13 +103,13 @@ function PatientRegistration() {
           </FormControl>
         </Grid>
         <Grid item xs={6}>
-          <TextField label="Mobile Number" name="mobileNumber" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField label="Mobile Number" name="mobileNumber" required onChange={handleChange} fullWidth  />
         </Grid>
         <Grid item xs={6}>
-          <TextField label="Emergency Contact Full Name" name="emergencyContactFullName" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField label="Emergency Contact Name" name="emergencyContactFullName" required onChange={handleChange} fullWidth  />
         </Grid>
         <Grid item  xs={6}>
-          <TextField label="Emergency Contact Mobile Number" name="emergencyContactMobileNumber" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
+          <TextField label="Emergency Contact Number" name="emergencyContactMobileNumber" required onChange={handleChange} fullWidth  />
         </Grid>
         {/* Add other form fields similarly */}
         <Grid item>

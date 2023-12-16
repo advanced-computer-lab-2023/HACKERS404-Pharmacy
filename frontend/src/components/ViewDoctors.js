@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 
-import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ExitToApp ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
 
 const ViewDoctors = () => {
@@ -32,13 +32,13 @@ const ViewDoctors = () => {
                     startIcon={<PersonSearch />}
                     style={{ fontSize: '18px', marginRight: 900 }}
                 >
-                    Doctors
+                   Chat with Doctors
                 </Button>
 
                 <Button
                     color= "inherit"
-                    style={{ marginLeft: 200 }}
-                    startIcon={<AddCircleOutline />}
+                    style={{ marginLeft: 250 }}
+                    startIcon={<ExitToApp />}
                     component={RouterLink}
                     to={pharmacistDashboard}
                     onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -84,7 +84,7 @@ const ViewDoctors = () => {
               </Grid>
 
               <Grid item xs={9}>
-                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
+                <Container  style={{  marginTop: '80px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
                 <table style={{ width: '100%' }}>
                     <thead>
                       <tr >

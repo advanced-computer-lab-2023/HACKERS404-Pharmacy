@@ -20,7 +20,7 @@ const CheckoutOrder = () => {
   const {userid, patientid } = useParams();
   const [cart, setCart] = useState([]);
   const [error, setError] = useState(null);
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedMethod, setSelectedMethod] = useState(null);
   const [order, setOrder] = useState([]);
   const dummyId = '60f9b0b3f9b1f83f3c7c7b3a';
 

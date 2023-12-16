@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 
-import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ExitToApp ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
 
 
@@ -71,7 +71,7 @@ const Patienttable = () => {
         <Button
           color= "inherit"
           style={{ marginLeft: 250 }}
-          startIcon={<AddCircleOutline />}
+          startIcon={<ExitToApp />}
           component={RouterLink}
           to={AdminDashboard}
           onMouseOver={(e) => e.currentTarget.style.color = 'white'}

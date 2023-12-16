@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,Password } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, Person,  ExitToApp,Password } from '@mui/icons-material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 
@@ -74,7 +74,7 @@ function ForgotPassword() {
                 <Button
                   color= "inherit"
                   style={{ marginLeft: 130 }}
-                  startIcon={<AddCircleOutline />}
+                  startIcon={<ExitToApp />}
                   component={RouterLink}
                   to={Login}
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}

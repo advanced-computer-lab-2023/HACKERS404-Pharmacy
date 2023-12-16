@@ -9,7 +9,7 @@ import {
   Container,
   Grid
 } from '@mui/material';
-import { AddCircleOutline, Person, Medication,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, Medication,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart , Chat } from '@mui/icons-material';
 
 import './Button.css';
 
@@ -135,8 +135,8 @@ const PatientDashboard = () => {
             <span className="dashboard-button-label">Track My Order(s)</span>
           </a>
           <a href={viewPharmacists} className="dashboard-button">
-          <ManageAccounts className="dashboard-button-icon" />
-            <span className="dashboard-button-label">View Pharmacists</span>
+          <Chat className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Chat with Pharmacists</span>
           </a>
           <label>Wallet Balance:<br></br> {balance} EGP</label>
           <label>Current Address: <br></br>{Address} </label>

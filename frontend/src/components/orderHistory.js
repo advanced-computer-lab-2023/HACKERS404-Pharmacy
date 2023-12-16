@@ -56,17 +56,7 @@ const OrderTable = () => {
   return (
 
 <div
-    style={{
-      position: 'absolute',
-      top: '64px',
-      left: 0,
-      height: '100%',
-      width: '100%',
-      backgroundImage: `url(${image})`,
-      backgroundSize: 'cover',
-      backgroundPosition: 'center',
-      backgroundColor: '#f8f8f8',
-    }}
+  
   >
     <AppBar style={{ backgroundColor: '#0066ff' }}>
       <Toolbar>
@@ -94,7 +84,7 @@ const OrderTable = () => {
 
     {error && <p style={{ color: 'blue', fontSize: '18px', marginTop: '20px' }}>{error}</p>}
 
-    <table style={{ width: '70%', marginTop: '20px',marginLeft: '20px', borderRadius: '8px' }}>
+    <table style={{ width: '70%', marginTop: '80px',marginLeft: '20px', borderRadius: '8px' }}>
         <thead>
           <tr>
             <th>Order Number</th>
@@ -106,16 +96,29 @@ const OrderTable = () => {
           </tr>
         </thead>
         <tbody>
-          {orders.map((order) => (
-            <tr key={order._id} style={{ color:'#4d8aff' ,borderBottom: '1px solid #ddd', backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff' }}>
-              <td>{order.orderNumber}</td>
-              <td>{order.date}</td>
-              <td>{order.address}</td>
-              <td>{order.cartItems}</td>
-              <td>{order.status}</td>
+          {Array.isArray(orders) && orders.length > 0 ? (
+            orders.map((order, index) => (
+              <tr
+                key={order._id}
+                style={{
+                  color: '#4d8aff',
+                  borderBottom: '1px solid #ddd',
+                  backgroundColor: index % 2 === 0 ? '#f7faff' : '#e6efff',
+                }}
+              >
+                <td>{order.orderNumber}</td>
+                <td>{order.date}</td>
+                <td>{order.address}</td>
+                <td>{order.cartItems}</td>
+                <td>{order.status}</td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="5">No orders available</td>
             </tr>
-          ))}
-          </tbody>
+          )}
+        </tbody>
           </table>
 
         <div>

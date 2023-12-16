@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LockReset  ,ManageAccounts } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, Person,  LockReset  ,ExitToApp } from '@mui/icons-material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Confirmation from './Confirmation';
 
@@ -90,7 +90,7 @@ function ResetPassword() {
                 <Button
                   color= "inherit"
                   style={{ marginLeft: 130 }}
-                  startIcon={<AddCircleOutline />}
+                  startIcon={<ExitToApp />}
                   component={RouterLink}
                   to={Confirmation}
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}

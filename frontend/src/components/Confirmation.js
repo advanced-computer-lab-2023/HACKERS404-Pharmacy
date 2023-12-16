@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Check,  LocalHospital,ManageAccounts } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, Check,  ExitToApp,ManageAccounts } from '@mui/icons-material';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 
@@ -38,7 +38,7 @@ const Confirmation = () => {
                 <Button
                   color= "inherit"
                   style={{ marginLeft: 130 }}
-                  startIcon={<AddCircleOutline />}
+                  startIcon={<ExitToApp />}
                   component={RouterLink}
                   to={ForgotPassword}
                   onMouseOver={(e) => e.currentTarget.style.color = 'white'}

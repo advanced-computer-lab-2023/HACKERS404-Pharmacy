@@ -1,5 +1,5 @@
 import { AppBar, Typography, Button, Toolbar, Container } from '@mui/material';
-import { AddCircleOutline, Accessibility, Person, Medication, ManageAccounts } from '@mui/icons-material';
+import { AddCircleOutline, Accessibility, Person, Medication, ManageAccounts , Chat} from '@mui/icons-material';
 import {Link as RouterLink, useParams} from 'react-router-dom';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -100,13 +100,13 @@ function PharmacistDashboard() {
             </a>
 
             <a href={`/pharmacist-dashboard/${userid}/${pharmacistid}/viewPatients`} className="dashboard-button">
-            <Accessibility className="dashboard-button-icon" />
-            <span className="dashboard-button-label">View Patients</span>
+            <Chat className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Chat with Patients</span>
             </a>
 
             <a href={`/pharmacist-dashboard/${userid}/${pharmacistid}/viewDoctors`} className="dashboard-button">
-            <Accessibility className="dashboard-button-icon" />
-            <span className="dashboard-button-label">View Doctors</span>
+            <Chat className="dashboard-button-icon" />
+            <span className="dashboard-button-label">Chat with Doctors</span>
             </a>
             <br>
             </br>

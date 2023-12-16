@@ -1,7 +1,7 @@
 import React, { useState, useEffect} from 'react';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
-import { AddCircleOutline, LocalPharmacy, Person,  LocalHospital,ManageAccounts } from '@mui/icons-material';
+import { AddCircleOutline, LocalPharmacy, Person,  ExitToApp,ManageAccounts } from '@mui/icons-material';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 
 
@@ -86,7 +86,7 @@ function ChangeMyPassword() {
                     <Button
                       color= "inherit"
                       style={{ marginLeft: 130 }}
-                      startIcon={<AddCircleOutline />}
+                      startIcon={<ExitToApp />}
                       component={RouterLink}
                       to={AdminDashboard}
                       onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -147,7 +147,7 @@ function ChangeMyPassword() {
               </Grid>
 
               <Grid item xs={6}>
-                <Container maxWidth="sm" style={{ marginTop: 150, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
+                <Container maxWidth="sm" style={{ marginTop: 110, marginLeft: 170, backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)' }}>       
                   <form onSubmit={handleSubmit}>
                     <Grid container spacing={3} direction="column">
                       <Grid item>

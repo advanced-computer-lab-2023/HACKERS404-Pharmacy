@@ -3,12 +3,17 @@ import { useParams, useNavigate, Link as RouterLink } from 'react-router-dom';
 import axios from 'axios';
 import { AppBar, Paper, Button, Toolbar, Container, Grid, TextField,CircularProgress, ListItemButton , Drawer, List, ListItem, ListItemText } from '@mui/material';
 
-import { AddCircleOutline, Person, LocalHospital,PersonSearch,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, Person, LocalHospital,PersonSearch,ExitToApp ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
 
 const ViewPharmacistsPatient = () => {
     const { userid, patientid } = useParams();
     const patientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+    const PatientDashboard = `/patient-dashboard/${userid}/${patientid}`;
+    const Medicine = `/patient-dashboard/${userid}/${patientid}/medicine`;
+    const Cart = `/patient-dashboard/${userid}/${patientid}/cart`;
+    const OrderTable = `/patient-dashboard/${userid}/${patientid}/order`;
+    const ChangeMyPassword = `/patient-dashboard/${userid}/${patientid}/chnageMyPassword`;
 
     const [pharmacists, setPharmacists] = useState([]);
     const [error, setError] = useState(null);
@@ -36,15 +41,15 @@ const ViewPharmacistsPatient = () => {
                 <Button
                     color="inherit"
                     startIcon={<PersonSearch />}
-                    style={{ fontSize: '18px', marginRight: 900 }}
+                    style={{ fontSize: '18px', marginRight: 800 }}
                 >
-                    Pharmacists
+                    Chat with Pharmacists
                 </Button>
 
                 <Button
                     color= "inherit"
-                    style={{ marginLeft: 200 }}
-                    startIcon={<AddCircleOutline />}
+                    style={{ marginLeft: 300 }}
+                    startIcon={<ExitToApp />}
                     component={RouterLink}
                     to={patientDashboard}
                     onMouseOver={(e) => e.currentTarget.style.color = 'white'}
@@ -57,30 +62,35 @@ const ViewPharmacistsPatient = () => {
 
             <Grid container spacing={12}>
             <Grid item xs={2}>
-                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '45%', marginLeft: '10%'}}>
+                  <Paper style={{ backgroundColor: '#f7fcfe' , color: 'black', marginTop: '80px', marginLeft: '10px'}}>
                     <List> 
                     <ListItem style={{color: 'white',fontFamily: 'Arial, sans-serif' }} >
                        <ListItemButton  style={{backgroundColor: '#000000'}}>
                           <ListItemText primary="Navigate" />
                         </ListItemButton>              
                       </ListItem>   
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={patientDashboard}>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={PatientDashboard}>
                         <ListItemButton>
                           <ListItemText primary="Dashboard" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/medicine`}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Medicine}>
                         <ListItemButton>
-                          <ListItemText primary="Medicines" />
+                          <ListItemText primary="Medicine" />
                         </ListItemButton>
                       </ListItem>
-                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/viewPharmacists`}>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={Cart}>
+                        <ListItemButton>
+                          <ListItemText primary="Cart" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem  style={{color: 'black', fontFamily: 'Arial, sans-serif' }} component={RouterLink} to={OrderTable}>
+                        <ListItemButton>
+                          <ListItemText primary="Order" />
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={ChangeMyPassword}>
                         <ListItemButton style={{backgroundColor: '#56cdf1'}}>
-                          <ListItemText primary="Pharmacists" />
-                        </ListItemButton>
-                      </ListItem>
-                      <ListItem style={{color: 'black', fontFamily: 'Arial, sans-serif' }}  component={RouterLink} to={`/patient-dashboard/${userid}/${patientid}/chnageMyPassword`}>
-                        <ListItemButton>
                           <ListItemText primary="Change Password" />
                         </ListItemButton>
                       </ListItem>
@@ -90,7 +100,7 @@ const ViewPharmacistsPatient = () => {
               </Grid>
 
               <Grid item xs={9}>
-                <Container  style={{  marginTop: '7%', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
+                <Container  style={{  marginTop: '80px', backgroundColor: '#f7fcfe', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowX:'auto', maxWidth:'100%' }}>       
                 <table style={{ width: '100%' }}>
                     <thead>
                       <tr >
@@ -98,7 +108,7 @@ const ViewPharmacistsPatient = () => {
                         <th >Email</th>
                         <th >Hourly Rate</th>
                         <th >Affiliation</th>
-                        <th >Action</th>
+                        <th >Chat</th>
                       </tr>
                     </thead>
                     <tbody>

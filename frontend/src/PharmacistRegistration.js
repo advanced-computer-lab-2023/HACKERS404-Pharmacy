@@ -79,42 +79,47 @@ function PharmacistRegistration() {
 
     return (
         <div >
-    <Container maxWidth="sm" style={{margin: '110px auto', backgroundColor: '#f8f8f8', padding: '3em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowY:'auto', maxHeight:'70vh' }}>       
+<Container maxWidth="md" style={{margin: '90px auto', backgroundColor: '#f8f8f8', padding: '2em', borderRadius: '15px', boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.1)', overflowY:'auto', maxHeight:'90vh' }}>       
 
         <form onSubmit={handleSubmit}>
         <Grid container spacing={3}>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Username" name="username" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Name" name="name" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Email" name="email" type="email" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Password" name="password" type="password" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Date of Birth" name="dateOfBirth" type="date" required onChange={handleChange} fullWidth InputLabelProps={{ shrink: true }} />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Hourly Rate" name="hourlyRate" type="number" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Affiliation (Hospital)" name="affiliation" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={4}>
             <TextField label="Educational Background" name="educationalBackground" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
-            <TextField type="file" label="ID Document" name="idDocument" required onChange={handleChange} fullWidth />
+            <Grid item xs={12}>
+            <label htmlFor="idDocument">ID Document</label>
+            <TextField type="file" id="idDocument" name="idDocument" required onChange={handleChange} fullWidth />
             </Grid>
-            <Grid item xs={6}>
-            <TextField type="file" label="Medical License" name="medicalLicense" required onChange={handleChange} fullWidth />  
+            <Grid item xs={12}>
+            <label htmlFor="MedicalLicense">Medical License</label>
+
+            <TextField type="file" id="MedicalLicense" name="medicalLicense" required onChange={handleChange} fullWidth />  
             </Grid>
-            <Grid item xs={6}>
-            <TextField type="file" label="Medical Degree" name="medicalDegree" required onChange={handleChange} fullWidth />
+            <Grid item xs={12}>
+            <label htmlFor="MedicalDegree">Medical Degree</label>
+
+            <TextField type="file" id="MedicalDegree" name="medicalDegree" required onChange={handleChange} fullWidth />
             </Grid>
             <Grid item xs={12}>
 
@@ -130,7 +135,6 @@ function PharmacistRegistration() {
                             textDecoration: 'none', 
                             display: 'inline-block', 
                             fontSize: '16px', 
-                            margin: '4px 0px', 
                             cursor: 'pointer',
                             transition: 'background-color 0.3s ease',
                             borderRadius: '4px',

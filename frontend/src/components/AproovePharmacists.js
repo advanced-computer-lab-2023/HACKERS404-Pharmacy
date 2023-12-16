@@ -9,7 +9,7 @@ import {
   Container,
   TableContainer,Paper, Table, TableHead, TableRow, TableCell, TableBody
 } from '@mui/material';
-import { AddCircleOutline, AddTask, LocalHospital,ShoppingCartCheckout,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
+import { AddCircleOutline, AddTask, LocalHospital,ExitToApp,ManageAccounts ,AddShoppingCart } from '@mui/icons-material';
 import '../Table.css';
 
 
@@ -73,7 +73,7 @@ const Pharmacisttable = () => {
           <Button
             color= "inherit"
             style={{ marginLeft: 200 }}
-            startIcon={<AddCircleOutline />}
+            startIcon={<ExitToApp />}
             component={RouterLink}
             to={AdminDashboard}
             onMouseOver={(e) => e.currentTarget.style.color = 'white'}

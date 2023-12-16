@@ -33,12 +33,12 @@ const ViewPatientsPharmacist = () => {
                     startIcon={<PersonSearch />}
                     style={{ fontSize: '18px', marginRight: 900 }}
                 >
-                    Patients
+                    Chat With Patients
                 </Button>
 
                 <Button
                     color= "inherit"
-                    style={{ marginLeft: 200 }}
+                    style={{ marginLeft: 250 }}
                     startIcon={<AddCircleOutline />}
                     component={RouterLink}
                     to={`/pharmacist-dashboard/${userid}/${pharmacistid}`}
@@ -97,7 +97,7 @@ const ViewPatientsPharmacist = () => {
                           <th>Emergency Contact Full Name</th>
                           <th>Emergency Contact Mobile Number</th>
                           <th>Emergency Contact Relation</th> {/* I have doubts about this one in particular. I think we should remove it. */}
-                          <th>Action</th>
+                          <th>Chat</th>
                         </tr>
                       </thead>
                       <tbody>
