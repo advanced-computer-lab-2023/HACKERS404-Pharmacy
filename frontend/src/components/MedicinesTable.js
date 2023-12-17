@@ -178,9 +178,6 @@ const MedicinesTable = () => {
         <button className="button-nice" id="AllButton" type="button" onClick={handleViewAll}>
           View All
         </button>
-        <Link to="/patient-dashboard/medicine/add">
-          <button className="button-nice">Add Medicine</button>
-        </Link>
 
         <table className='table-3d-effect' style={{ textAlign: 'center', marginTop: '20px' }}>
           <thead>
@@ -190,7 +187,6 @@ const MedicinesTable = () => {
               <th>Description</th>
               <th>Use</th>
               <th>Picture</th>
-              <th>Edit</th>
               <th>Show</th>
             </tr>
           </thead>
@@ -204,9 +200,7 @@ const MedicinesTable = () => {
                 <td>
                   <img src={image} alt={`Picture of ${medicine.Name}`} width="100" height="100" />
                 </td>
-                <td>
-                  <Link to={`/patient-dashboard/medicine/edit/${medicine._id}`} className='pretty-link'>edit</Link>
-                </td>
+            
                 <td>
                   <button className="button-nice" id="AllButton" type="button" onClick={() => handleShowMedicine(medicine)}>
                     show

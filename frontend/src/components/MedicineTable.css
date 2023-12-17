@@ -22,7 +22,7 @@
     cursor: pointer;
     border: none;
     border-radius: 5px;
-    background-color: #4CAF50; /* Green background color */
+    background-color: #2075c1; /* Green background color */
     color: #fff; /* White text color */
     transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition on hover */
   }
