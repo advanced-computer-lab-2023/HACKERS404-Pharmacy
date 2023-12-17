@@ -107,7 +107,10 @@ app.get("/api/patient/currentadress/:id", getPatientCurrentAddress);
 
 
 app.get("/api/pharmacist/sales", getSalesReport);
-app.put("/api/pharmacist/sales/filter", filterSalesReport)
+app.put("/api/pharmacist/sales/filter", filterSalesReport);
+
+app.get("/api/patient/getWalletBalance/:id", getPatientWallet);
+
 
 app.get("/api/patient/prescriptions/:id", getPrescriptions);
 app.get("/api/patient/wallet/:id", getPatientWallet);

@@ -293,7 +293,7 @@ const getOrders = async (req, res) => {
 
 const getCurrentOrders = async (req, res) => {
   try {
-    const patientId = req.params.patientId;
+    const patientId = req.params.id;
     const orders = await OrderModel.find({ patientid: patientId, status: 'Pending' || 'Processing' || 'Shipped' });
     res.status(200).json({ orders });
   } catch (error) {
