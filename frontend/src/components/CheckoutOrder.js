@@ -108,6 +108,9 @@ const CheckoutOrder = () => {
       await axios.put(`http://localhost:7000/api/patient/payOrderWithCreditCard/${id}`, {
         withCredentials: true,
       });
+
+      window.location = response.data.url;
+      
       // Refresh cart after incrementing
       const response = await axios.get(`http://localhost:7000/api/patient/Cart/${patientid}`, {
         withCredentials: true,

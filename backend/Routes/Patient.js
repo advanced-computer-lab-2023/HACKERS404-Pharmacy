@@ -575,9 +575,28 @@ const addPrescriptionMedicineToCart = async (req, res) => {
   }
 };
 
+const getPrescriptions = async (req, res) =>{
+  try{
+    const patientId = req.params.id;
+    const prescriptions = await PrescriptionModel.find({patientID: patientId});
+
+    if(!prescriptions){
+          return res.status(400).json('There are no Prescriptions')
+    }
+
+    return res.status(200).json({message: 'Prescriptions List: ', prescriptions})
+  }
+  catch(error){
+         console.error(error);
+         return res.status(500).json({ error: 'Internal Server Error' });
+
+  }
+  
+}
+
 
 module.exports = {registerPatient, getPatientWallet, getPatientCurrentAddress
   , createCart , getCart, removeItemFromCart, incrementCartAmount, decrementCartAmount
   ,createOrder, getOrders,removeOrder,  getOrderbyId,  getCurrentOrders, checkoutOrder
 , payOrderWithWallet, payOrderWithCreditCard, payOrderWithCashOnDelivery
-, getPatientMedicine, getMedicineAlternatives, addPrescriptionMedicineToCart};
+, getPatientMedicine, getMedicineAlternatives, addPrescriptionMedicineToCart, getPrescriptions};
