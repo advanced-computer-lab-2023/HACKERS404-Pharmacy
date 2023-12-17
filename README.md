@@ -50,15 +50,23 @@ And since Web Development is a crucial part in our current era, this course gave
 - Codes are formatted in VS Code using the Alt + Shift + F command.
 
 ## Screenshots
-
+1:Register Patient:
 ![WhatsApp Image 2023-12-17 at 5 28 56 AM](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/374003c4-64fe-443e-94b6-0fd04c462512)
+2:Patient Information:
 ![WhatsApp Image 2023-12-17 at 5 28 57 AM](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/a15f866d-2636-48b6-9e83-acddc6d3148c)
+3:Patient Dashboard:
 ![WhatsApp Image 2023-12-17 at 5 28 58 AM (1)](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/cce005bb-b869-4080-92b4-00426f32ab74)
+4:Pharmacist Information:
 ![WhatsApp Image 2023-12-17 at 5 28 58 AM](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/7659cd94-d7dc-4f58-ab06-6d4009af235d)
+5:Admin Dashboard:
 ![WhatsApp Image 2023-12-17 at 5 28 59 AM (1)](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/673a5c68-4bea-474b-989f-9746a97ab18b)
+6:Register Pharmacist:
 ![WhatsApp Image 2023-12-17 at 5 28 59 AM (2)](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/dac48ce2-7212-4eef-a211-74725c07f8df)
+7:Pharmacist Dashboard:
 ![WhatsApp Image 2023-12-17 at 5 28 59 AM (3)](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/1f40abdc-300b-482f-b00d-840f15e12b15)
+8:Login:
 ![WhatsApp Image 2023-12-17 at 5 28 59 AM](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/1481f741-9e7c-4a0d-a682-23878216c9aa)
+9:Admin:
 ![WhatsApp Image 2023-12-17 at 5 30 10 AM](https://github.com/advanced-computer-lab-2023/HACKERS404-Clinic/assets/121692175/406b9a21-195a-4ba8-a409-7a2c517eed07)
 
 
