@@ -81,7 +81,7 @@ function Administrator() {
   
           <Button
             color="inherit"
-            style={{ marginLeft: 95 }}
+            style={{ marginLeft: 270 }}
             startIcon={<ExitToApp />}
             component={RouterLink}
             to={AdminDashboard}
