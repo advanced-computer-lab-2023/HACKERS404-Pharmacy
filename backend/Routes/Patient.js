@@ -176,6 +176,9 @@ const decrementCartAmount = async (req, res) => {
       return res.status(404).send("Cart not found");
     }
     cart.amount -= 1;
+    if(cart.amount === 0){
+        await CartModel.findByIdAndDelete(cartId);
+    }
     await cart.save();
     res.status(200).send(cart);
   } catch (error) {
